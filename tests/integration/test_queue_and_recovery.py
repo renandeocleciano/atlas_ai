@@ -1,0 +1,163 @@
+"""Durability: job leases, crash recovery from PostgreSQL checkpoints, lost checkpoints."""
+
+from __future__ import annotations
+
+from collections import Counter
+from typing import Any
+
+import pytest
+from sqlalchemy import text
+
+from atlas.bootstrap import Container
+from atlas.domain.investigation import InvestigationStatus, WorkflowVariant
+from atlas.infrastructure.db import session_scope
+from investigation_worker.runner import run_job
+from tests.conftest import INCIDENT_A, INCIDENT_B
+from tests.integration.conftest import drain
+
+pytestmark = [pytest.mark.integration, pytest.mark.usefixtures("clean_investigations")]
+
+
+def enqueue(
+    container: Container,
+    incident: str = INCIDENT_B,
+    variant: WorkflowVariant = WorkflowVariant.MULTI_AGENT_RAG,
+) -> str:
+    row = container.investigations.create(
+        incident_id=incident,
+        variant=variant,
+        mode="demo",
+        requested_by="test",
+        max_attempts=3,
+        budget={},
+    )
+    return row.id
+
+
+def node_starts(db_url: str, investigation_id: str) -> Counter[str]:
+    with session_scope(db_url) as s:
+        rows = s.execute(
+            text(
+                "SELECT node FROM trace_events WHERE investigation_id = :i "
+                "AND event_type = 'node_started'"
+            ),
+            {"i": investigation_id},
+        ).scalars()
+        return Counter(rows)
+
+
+def test_a_job_is_claimed_by_exactly_one_worker(container: Container) -> None:
+    enqueue(container)
+    first = container.queue.claim("w1")
+    assert first is not None
+    assert container.queue.claim("w2") is None
+    assert container.queue.heartbeat(first.job_id, "w2") is False
+    assert container.queue.heartbeat(first.job_id, "w1") is True
+
+
+def test_expired_lease_is_reclaimed(container: Container, db_url: str) -> None:
+    enqueue(container)
+    first = container.queue.claim("w1")
+    assert first is not None
+    with session_scope(db_url) as s:
+        s.execute(text("UPDATE investigation_jobs SET lease_expires_at = now() - interval '1 s'"))
+    second = container.queue.claim("w2")
+    assert second is not None and second.job_id == first.job_id and second.attempt == 2
+
+
+def test_attempts_exhausted_marks_investigation_failed(container: Container, db_url: str) -> None:
+    investigation_id = enqueue(container)
+    with session_scope(db_url) as s:
+        s.execute(text("UPDATE investigation_jobs SET attempts = max_attempts"))
+    assert container.queue.claim("w1") is None
+    row = container.investigations.get(investigation_id)
+    assert row is not None and row.status == InvestigationStatus.FAILED.value
+
+
+def test_worker_crash_resumes_from_postgres_checkpoint(container: Container, db_url: str) -> None:
+    investigation_id = enqueue(container, INCIDENT_A)
+    real_reader = container.reader
+    crashed = {"done": False}
+
+    class CrashOnce:
+        def __getattr__(self, name: str) -> Any:
+            return getattr(real_reader, name)
+
+        def list_ledger_entries(self, *args: Any, **kwargs: Any) -> Any:
+            if not crashed["done"]:
+                crashed["done"] = True
+                raise ConnectionResetError("simulated worker/network failure")
+            return real_reader.list_ledger_entries(*args, **kwargs)
+
+    container.__dict__["reader"] = CrashOnce()  # Override the cached adapter.
+    job = container.queue.claim("w1")
+    assert job is not None
+    assert run_job(container, job, "w1") is InvestigationStatus.QUEUED  # Retry scheduled.
+
+    drain(container, "w2")
+    row = container.investigations.get(investigation_id)
+    assert row is not None and row.status == InvestigationStatus.COMPLETED.value
+    assert row.report is not None and row.report["hypotheses"][0]["code"] == (
+        "RETRY_WITHOUT_IDEMPOTENCY_KEY"
+    )
+    starts = node_starts(db_url, investigation_id)
+    assert starts["intake"] == 1 and starts["plan"] == 2  # Not repeated by the resume.
+    assert starts["telemetry"] == 1  # Finished sibling of the failed node was checkpointed.
+    assert starts["transaction"] == 2
+    with session_scope(db_url) as s:
+        resumed = s.execute(
+            text(
+                "SELECT count(*) FROM trace_events WHERE investigation_id = :i AND event_type = 'retry' "
+                "AND payload->>'resumed_from_checkpoint' = 'true'"
+            ),
+            {"i": investigation_id},
+        ).scalar()
+        approvals = s.execute(
+            text("SELECT count(*) FROM approval_requests WHERE investigation_id = :i"),
+            {"i": investigation_id},
+        ).scalar()
+    assert resumed == 1
+    assert approvals == 3
+
+
+def test_lost_checkpoint_restarts_cleanly(container: Container, db_url: str) -> None:
+    """If checkpoints are gone (e.g. table truncated), the job restarts from scratch, and the
+    idempotent writes (evidence, approvals) do not duplicate."""
+    investigation_id = enqueue(container, INCIDENT_A)
+    drain(container)
+    with session_scope(db_url) as s:
+        s.execute(text("DELETE FROM checkpoints WHERE thread_id = :i"), {"i": investigation_id})
+        s.execute(
+            text("DELETE FROM checkpoint_writes WHERE thread_id = :i"), {"i": investigation_id}
+        )
+        s.execute(
+            text("UPDATE investigations SET status = 'queued' WHERE id = :i"),
+            {"i": investigation_id},
+        )
+        s.execute(text("UPDATE investigation_jobs SET status = 'queued', attempts = 0"))
+        before = s.execute(text("SELECT count(*) FROM evidence_items")).scalar()
+    drain(container)
+    row = container.investigations.get(investigation_id)
+    assert row is not None and row.status == InvestigationStatus.COMPLETED.value
+    with session_scope(db_url) as s:
+        after = s.execute(text("SELECT count(*) FROM evidence_items")).scalar()
+        approvals = s.execute(text("SELECT count(*) FROM approval_requests")).scalar()
+    assert after == before
+    assert approvals == 3
+
+
+def test_cancel_running_investigation(container: Container) -> None:
+    investigation_id = enqueue(container)
+    job = container.queue.claim("w1")
+    assert job is not None
+    container.investigations.set_status(investigation_id, InvestigationStatus.RUNNING)
+    assert container.investigations.request_cancel(investigation_id) is True
+    assert run_job(container, job, "w1") is InvestigationStatus.CANCELLED
+
+
+def test_cancel_queued_investigation(container: Container) -> None:
+    investigation_id = enqueue(container)
+    container.investigations.request_cancel(investigation_id)
+    row = container.investigations.get(investigation_id)
+    assert row is not None and row.status == InvestigationStatus.CANCELLED.value
+    assert container.queue.claim("w1") is None

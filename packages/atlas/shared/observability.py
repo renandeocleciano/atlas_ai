@@ -9,7 +9,7 @@ from __future__ import annotations
 import logging
 import re
 import sys
-from collections.abc import Iterator, Mapping
+from collections.abc import Iterator, Mapping, MutableMapping
 from contextlib import contextmanager
 from contextvars import ContextVar
 from typing import Any
@@ -74,7 +74,7 @@ def bind_context(
             var.reset(token)
 
 
-def _add_context(_: Any, __: str, event_dict: dict[str, Any]) -> dict[str, Any]:
+def _add_context(_: Any, __: str, event_dict: MutableMapping[str, Any]) -> MutableMapping[str, Any]:
     if (cid := _correlation_id.get()) is not None:
         event_dict.setdefault("correlation_id", cid)
     if (iid := _investigation_id.get()) is not None:
@@ -82,7 +82,9 @@ def _add_context(_: Any, __: str, event_dict: dict[str, Any]) -> dict[str, Any]:
     return event_dict
 
 
-def _redact_processor(_: Any, __: str, event_dict: dict[str, Any]) -> dict[str, Any]:
+def _redact_processor(
+    _: Any, __: str, event_dict: MutableMapping[str, Any]
+) -> MutableMapping[str, Any]:
     return {k: redact(v) for k, v in event_dict.items()}
 
 

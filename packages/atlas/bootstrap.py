@@ -74,7 +74,10 @@ class Container:
     def classifier(self) -> IncidentClassifier | None:
         from atlas.fine_tuning.classifiers import build_classifier
 
-        return build_classifier(self.settings, self.gateway, self.settings.database_url)
+        built: IncidentClassifier | None = build_classifier(
+            self.settings, self.gateway, self.settings.database_url
+        )
+        return built
 
     def budget_limits(self) -> BudgetLimits:
         s = self.settings

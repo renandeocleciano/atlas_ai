@@ -2,12 +2,14 @@
 
 from __future__ import annotations
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 from atlas.domain.incidents import IncidentCategory, Severity
 
 
 class IncidentClassification(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
     category: IncidentCategory
     severity: Severity
     suspected_subsystem: str = Field(max_length=80)

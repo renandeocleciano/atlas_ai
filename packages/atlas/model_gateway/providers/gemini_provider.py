@@ -95,7 +95,7 @@ class GeminiProvider:
         try:
             response = self._client.models.embed_content(
                 model=model,
-                contents=texts,  # type: ignore[arg-type]
+                contents=texts,
                 config=types.EmbedContentConfig(output_dimensionality=dimensions),
             )
         except Exception as exc:

@@ -22,7 +22,7 @@ from atlas_api.schemas import (
 
 router = APIRouter(prefix="/api/v1/investigations", tags=["investigations"])
 
-MULTI_AGENT_TOPOLOGY = {
+MULTI_AGENT_TOPOLOGY: dict[str, list[Any]] = {
     "nodes": [
         "intake",
         "plan",
@@ -46,7 +46,7 @@ MULTI_AGENT_TOPOLOGY = {
         ("validate", "report"),
     ],
 }
-SINGLE_AGENT_TOPOLOGY = {
+SINGLE_AGENT_TOPOLOGY: dict[str, list[Any]] = {
     "nodes": ["intake", "single_agent", "report"],
     "edges": [("intake", "single_agent"), ("single_agent", "report")],
 }

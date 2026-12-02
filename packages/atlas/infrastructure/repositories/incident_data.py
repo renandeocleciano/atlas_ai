@@ -65,7 +65,7 @@ class SqlIncidentDataReader:
             return incident_from_row(row) if row else None
 
     def data_inventory(self, incident_id: str) -> dict[str, int]:
-        tables = {
+        tables: dict[str, Any] = {
             "logs": LogEntryRow,
             "spans": TraceSpanRow,
             "metrics": MetricSampleRow,

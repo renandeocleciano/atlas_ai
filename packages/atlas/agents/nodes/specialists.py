@@ -180,7 +180,7 @@ def telemetry_agent(deps: WorkflowDeps, state: dict[str, Any]) -> dict[str, Any]
         for log in logs.raw
         if log.level in {"WARN", "ERROR"}
     ][:20]
-    stats, errors = CallStats(), []
+    stats, errors = CallStats(), list[str]()
     hypotheses, provenance, exhausted = _interpret(
         deps, state, "telemetry", facts, samples, stats, errors
     )
@@ -232,7 +232,7 @@ def transaction_agent(deps: WorkflowDeps, state: dict[str, Any]) -> dict[str, An
         (p.evidence_id, f"{p.order_id} {p.status} key={p.idempotency_key} ref={p.provider_ref}")
         for p in payments.raw
     ][:20]
-    stats, errors = CallStats(), []
+    stats, errors = CallStats(), list[str]()
     hypotheses, provenance, exhausted = _interpret(
         deps, state, "transaction", facts, samples, stats, errors
     )

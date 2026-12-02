@@ -83,4 +83,4 @@ class SqlTraceRecorder:
                     TraceEventRow.event_type == TraceEventType.MODEL_CALL.value,
                 )
             ).one()
-            return int(row[0]), int(row[1]), Decimal(row[2])
+            return int(row[0]), int(row[1]), Decimal(row[2] if row[2] is not None else 0)

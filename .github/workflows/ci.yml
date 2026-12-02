@@ -1,0 +1,66 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    services:
+      db:
+        image: pgvector/pgvector:pg17
+        env:
+          POSTGRES_USER: atlas
+          POSTGRES_PASSWORD: atlas
+          POSTGRES_DB: atlas
+        ports: ["5442:5432"]
+        options: >-
+          --health-cmd "pg_isready -U atlas" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      ATLAS_MODE: demo
+      ATLAS_TEST_DATABASE_URL: postgresql+psycopg://atlas:atlas@localhost:5442/atlas_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.13"
+      - run: uv sync --frozen
+      - name: Lint
+        run: |
+          uv run ruff check packages apps/api workers tests
+          uv run ruff format --check packages apps/api workers tests
+          uv run lint-imports
+      - name: Type check
+        run: uv run mypy
+      - name: Unit and contract tests
+        run: uv run pytest tests/unit tests/contracts -q
+      - name: Integration and end-to-end tests
+        run: uv run pytest tests/integration tests/end_to_end -q
+      - name: Deterministic evaluations (demo mode, free)
+        run: |
+          uv run atlas migrate
+          uv run atlas seed
+          uv run atlas eval-rag
+          uv run atlas eval-investigations
+
+  web:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: apps/web/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm build

@@ -56,7 +56,15 @@ class AgentResult(BaseModel):
 
 
 # ---------------------------------------------------------------------- model output schemas
-class InvestigationPlanOutput(BaseModel):
+class _ModelOutput(BaseModel):
+    """Base for anything a model returns. Unknown fields are rejected so that a response in the
+    wrong shape fails validation (and gets one repair attempt) instead of silently parsing as an
+    empty answer."""
+
+    model_config = ConfigDict(extra="forbid")
+
+
+class InvestigationPlanOutput(_ModelOutput):
     """Supervisor planning output. Agents and queries are bounded; nothing here grants access."""
 
     objectives: list[str] = Field(min_length=1, max_length=6)
@@ -65,7 +73,7 @@ class InvestigationPlanOutput(BaseModel):
     rationale: str = Field(max_length=800)
 
 
-class HypothesisDraft(BaseModel):
+class HypothesisDraft(_ModelOutput):
     code: str = Field(pattern=r"^[A-Z][A-Z0-9_]{2,63}$")
     statement: str = Field(max_length=600)
     category: IncidentCategory
@@ -74,47 +82,47 @@ class HypothesisDraft(BaseModel):
     contradicting_evidence_ids: list[str] = Field(default_factory=list, max_length=10)
 
 
-class InterpretationOutput(BaseModel):
+class InterpretationOutput(_ModelOutput):
     hypotheses: list[HypothesisDraft] = Field(default_factory=list, max_length=5)
     open_questions: list[str] = Field(default_factory=list, max_length=5)
 
 
-class ConsolidationOutput(BaseModel):
+class ConsolidationOutput(_ModelOutput):
     hypotheses: list[HypothesisDraft] = Field(default_factory=list, max_length=5)
     missing_evidence: list[str] = Field(default_factory=list, max_length=5)
     additional_retrieval_queries: list[str] = Field(default_factory=list, max_length=3)
 
 
-class Challenge(BaseModel):
+class Challenge(_ModelOutput):
     hypothesis_code: str
     problem: str = Field(max_length=400)
     action: Literal["downgrade", "reject", "keep"]
 
 
-class ValidationOutput(BaseModel):
+class ValidationOutput(_ModelOutput):
     challenges: list[Challenge] = Field(default_factory=list, max_length=10)
     assessment: str = Field(max_length=800)
 
 
-class NarrativeRecommendation(BaseModel):
+class NarrativeRecommendation(_ModelOutput):
     title: str = Field(max_length=160)
     rationale: str = Field(max_length=600)
     evidence_ids: list[str] = Field(min_length=1, max_length=10)
     risk: str = Field(max_length=300)
 
 
-class ReportNarrativeOutput(BaseModel):
+class ReportNarrativeOutput(_ModelOutput):
     executive_summary: str = Field(max_length=1800)
     uncertainties: list[str] = Field(default_factory=list, max_length=8)
     recommendations: list[NarrativeRecommendation] = Field(default_factory=list, max_length=6)
 
 
-class ToolCallRequest(BaseModel):
+class ToolCallRequest(_ModelOutput):
     tool: str
     arguments: dict[str, Any] = Field(default_factory=dict)
 
 
-class SingleAgentStep(BaseModel):
+class SingleAgentStep(_ModelOutput):
     """One step of the single-agent baseline: either call tools or give the final answer."""
 
     thought: str = Field(max_length=600)

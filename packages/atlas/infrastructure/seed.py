@@ -42,7 +42,7 @@ def load_bundle(session: Session, directory: Path, dataset_version: str) -> str:
         return json.loads((directory / name).read_text())
 
     incident = read("incident.json")
-    incident_id = incident["id"]
+    incident_id = str(incident["id"])
     row = session.get(IncidentRow, incident_id)
     if row is None:
         row = IncidentRow(id=incident_id)

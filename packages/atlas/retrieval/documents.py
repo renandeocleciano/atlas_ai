@@ -100,10 +100,10 @@ def load_document(path: Path, root: Path) -> LoadedDocument:
         meta = {
             k: data[k] for k in ("title", "doc_type", "service", "version", "owner") if k in data
         }
-        body = {k: v for k, v in data.items() if k not in meta}
+        fields = {k: v for k, v in data.items() if k not in meta}
         sections = [
             Section(str(key), json.dumps(value, indent=2) if not isinstance(value, str) else value)
-            for key, value in body.items()
+            for key, value in fields.items()
         ]
     elif suffix == ".pdf":
         from pypdf import PdfReader

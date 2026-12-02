@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import builtins
 from typing import Any
 
 from sqlalchemy import select
@@ -136,7 +137,7 @@ class ApprovalRepository:
 
     def audit_entries(
         self, subject_id: str | None = None, limit: int = 200
-    ) -> list[dict[str, Any]]:
+    ) -> builtins.list[dict[str, Any]]:
         q = select(AuditLogRow).order_by(AuditLogRow.seq.desc()).limit(limit)
         if subject_id:
             q = q.where(AuditLogRow.subject_id == subject_id)

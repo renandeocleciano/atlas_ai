@@ -105,7 +105,7 @@ def analyze_payment_attempts(attempts: Sequence[PaymentAttempt]) -> list[Observa
                         details={"order_id": order_id, "distinct_keys": len(set(keys))},
                     )
                 )
-            elif len(captured) <= 1:
+            elif len(provider_refs) <= 1:  # Replays share one provider reference.
                 observations.append(
                     Observation(
                         code="IDEMPOTENT_RETRY_OK",
