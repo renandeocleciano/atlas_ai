@@ -5,7 +5,7 @@ UV := uv run
 .PHONY: help setup up down migrate seed data api worker web dev test test-unit test-integration \
         test-e2e test-live lint typecheck format evaluate eval-rag eval-investigations \
         ft-dataset ft-baseline ft-train-local ft-eval-local eval-classifier-live \
-        ft-submit-openai ft-submit-vertex ft-status evaluate-live clean
+        ft-submit-openai ft-submit-vertex ft-status evaluate-live-plan evaluate-live clean
 
 help:  ## Show targets
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN{FS=":.*?## "}{printf "  %-22s %s\n", $$1, $$2}'
@@ -77,8 +77,20 @@ eval-rag:
 eval-investigations:
 	$(UV) atlas eval-investigations
 
-evaluate-live:  ## PAID: all investigation variants with live models (asks for --confirm-cost)
-	ATLAS_MODE=live $(UV) atlas eval-investigations --repeats 3 --confirm-cost
+# Evaluation-wide ceilings for the paid run; override on the command line, e.g. LIVE_MAX_COST=1.5.
+LIVE_REPEATS ?= 3
+LIVE_MAX_REQUESTS ?= 400
+LIVE_MAX_TOKENS ?= 1500000
+LIVE_MAX_COST ?= 3.00
+LIVE_TIMEOUT_S ?= 300
+
+evaluate-live-plan:  ## FREE: dry run of the live evaluation (expected calls, tokens, cost; no network)
+	$(UV) atlas eval-investigations --dry-run --repeats $(LIVE_REPEATS)
+
+evaluate-live:  ## PAID: all variants with live models, bounded by LIVE_MAX_* ceilings
+	ATLAS_MODE=live $(UV) atlas eval-investigations --repeats $(LIVE_REPEATS) \
+		--max-requests $(LIVE_MAX_REQUESTS) --max-tokens $(LIVE_MAX_TOKENS) \
+		--max-cost $(LIVE_MAX_COST) --timeout-s $(LIVE_TIMEOUT_S) --confirm-cost
 
 # ---------------------------------------------------------------- fine-tuning
 ft-dataset:  ## Generate + validate the classifier dataset (deterministic)

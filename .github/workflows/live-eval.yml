@@ -1,0 +1,77 @@
+name: live-eval
+# Manually triggered only. Ordinary CI never calls paid APIs.
+# The default is a dry run (no network calls to model providers, no cost).
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run only (estimate calls and cost; no provider calls)"
+        type: boolean
+        default: true
+      repeats:
+        description: "Repeats per variant and scenario"
+        default: "3"
+      max_cost:
+        description: "Evaluation-wide cost ceiling in USD (paid run only)"
+        default: "3.00"
+      max_requests:
+        description: "Evaluation-wide model-call ceiling (paid run only)"
+        default: "400"
+      max_tokens:
+        description: "Evaluation-wide token ceiling (paid run only)"
+        default: "1500000"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: live-eval
+  cancel-in-progress: false
+
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    services:
+      db:
+        image: pgvector/pgvector:pg17
+        env:
+          POSTGRES_USER: atlas
+          POSTGRES_PASSWORD: atlas
+          POSTGRES_DB: atlas
+        ports: ["5442:5432"]
+        options: >-
+          --health-cmd "pg_isready -U atlas" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:  # Inputs reach the shell only as environment variables, never interpolated into scripts.
+      REPEATS: ${{ inputs.repeats }}
+      MAX_COST: ${{ inputs.max_cost }}
+      MAX_REQUESTS: ${{ inputs.max_requests }}
+      MAX_TOKENS: ${{ inputs.max_tokens }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.13"
+      - run: uv sync --frozen
+      - run: |
+          uv run atlas migrate
+          uv run atlas seed
+      - name: Dry run (free)
+        run: uv run atlas eval-investigations --dry-run --repeats "$REPEATS"
+      - name: Live evaluation (paid, bounded by the ceilings above)
+        if: ${{ !inputs.dry_run }}
+        env:
+          ATLAS_MODE: live
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: >-
+          uv run atlas eval-investigations --repeats "$REPEATS"
+          --max-requests "$MAX_REQUESTS" --max-tokens "$MAX_TOKENS"
+          --max-cost "$MAX_COST" --timeout-s 300 --confirm-cost
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: live-eval-${{ github.run_id }}
+          path: |
+            experiments/multi_agent/
+            artifacts/evaluations/
