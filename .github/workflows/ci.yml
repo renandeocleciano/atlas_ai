@@ -30,6 +30,8 @@ jobs:
         with:
           python-version: "3.13"
       - run: uv sync --frozen
+      - name: Use the documented .env (blank keys must mean demo mode)
+        run: cp .env.example .env
       - name: Lint
         run: |
           uv run ruff check packages apps/api workers tests
