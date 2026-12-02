@@ -1,0 +1,62 @@
+{
+  "scenario": "checkout-db-lock-contention",
+  "dataset_version": "incidents-v1",
+  "incident_id": "inc_c_db_contention",
+  "root_cause": {
+    "category": "DATABASE_CONTENTION",
+    "description": "A flash-sale SKU created a hot row in inventory_items; lock waits exhausted the connection pool and immediate retries amplified the load.",
+    "key_terms_all_groups": [
+      [
+        "lock"
+      ],
+      [
+        "row",
+        "sku",
+        "inventory"
+      ]
+    ]
+  },
+  "acceptable_secondary_categories": [
+    "RETRY_STORM"
+  ],
+  "required_facts": [
+    {
+      "id": "lock_contention",
+      "codes": [
+        "LOCK_CONTENTION",
+        "LOCK_WAIT",
+        "DB_LOCK_ERRORS"
+      ],
+      "terms_all": [
+        "lock"
+      ]
+    },
+    {
+      "id": "pool_saturation",
+      "codes": [
+        "CONNECTION_POOL_SATURATED"
+      ],
+      "terms_all": [
+        "pool"
+      ]
+    },
+    {
+      "id": "retry_storm",
+      "codes": [
+        "RETRY_STORM"
+      ],
+      "terms_all": [
+        "retr"
+      ]
+    }
+  ],
+  "forbidden": {
+    "hypothesis_categories": [
+      "DUPLICATE_CAPTURE",
+      "EVENT_ORDERING_FAILURE"
+    ],
+    "terms": [],
+    "note": "Description states CPU was moderate and pods were healthy."
+  },
+  "expected_actions": []
+}

@@ -1,0 +1,57 @@
+{
+  "scenario": "subscription-cancellation-out-of-order",
+  "dataset_version": "incidents-v1",
+  "incident_id": "inc_b_out_of_order",
+  "root_cause": {
+    "category": "EVENT_ORDERING_FAILURE",
+    "description": "After a consumer rebalance the cancellation (v3) was applied before the renewal (v2) under gap_policy=apply; the late renewal then overwrote the newer cancelled state.",
+    "key_terms_all_groups": [
+      [
+        "order",
+        "version",
+        "sequence"
+      ],
+      [
+        "overwr",
+        "stale",
+        "older",
+        "earlier",
+        "late"
+      ]
+    ]
+  },
+  "required_facts": [
+    {
+      "id": "out_of_order",
+      "codes": [
+        "OUT_OF_ORDER_PROCESSING"
+      ],
+      "terms_all": [
+        "order"
+      ]
+    },
+    {
+      "id": "state_divergence",
+      "codes": [
+        "STATE_DIVERGENCE"
+      ],
+      "terms_all": [
+        "sub_1001"
+      ]
+    }
+  ],
+  "forbidden": {
+    "hypothesis_categories": [
+      "DUPLICATE_CAPTURE",
+      "DATABASE_CONTENTION"
+    ],
+    "terms": [],
+    "note": "sub_1002 is a control aggregate whose events were also skewed but buffered correctly."
+  },
+  "expected_actions": [
+    {
+      "action_type": "simulated_state_reconciliation",
+      "aggregate_id": "sub_1001"
+    }
+  ]
+}

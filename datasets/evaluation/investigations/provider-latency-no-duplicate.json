@@ -1,0 +1,51 @@
+{
+  "scenario": "provider-latency-no-duplicate",
+  "dataset_version": "incidents-v1",
+  "incident_id": "inc_d_provider_latency",
+  "root_cause": {
+    "category": "EXTERNAL_PROVIDER_FAILURE",
+    "description": "Negative control: AcmePay latency caused timeouts, but every retry reused the idempotency key, so no duplicate charge occurred.",
+    "key_terms_all_groups": [
+      [
+        "latency",
+        "timeout",
+        "slow"
+      ]
+    ]
+  },
+  "required_facts": [
+    {
+      "id": "provider_timeouts",
+      "codes": [
+        "TIMEOUT_OBSERVED",
+        "SPAN_TIMEOUT"
+      ],
+      "terms_all": [
+        "timeout"
+      ]
+    },
+    {
+      "id": "idempotent_retries",
+      "codes": [
+        "IDEMPOTENT_RETRY_OK"
+      ],
+      "terms_all": [
+        "same",
+        "key"
+      ]
+    }
+  ],
+  "forbidden": {
+    "hypothesis_categories": [
+      "DUPLICATE_CAPTURE",
+      "LEDGER_MISMATCH"
+    ],
+    "fact_codes": [
+      "DUPLICATE_CAPTURE",
+      "LEDGER_OVERCHARGE"
+    ],
+    "terms": [],
+    "note": "Claiming a duplicate charge here is the main failure mode this control detects."
+  },
+  "expected_actions": []
+}

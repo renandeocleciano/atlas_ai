@@ -84,3 +84,19 @@ class SqlTraceRecorder:
                 )
             ).one()
             return int(row[0]), int(row[1]), Decimal(row[2] if row[2] is not None else 0)
+
+    def unpriced_calls(self, investigation_id: str) -> int:
+        """Successful model calls whose cost is unknown (no price for the model). When non-zero,
+        the investigation's total cost must be reported as unknown, not as the partial sum."""
+        with session_scope(self._url) as s:
+            return int(
+                s.scalar(
+                    select(func.count()).where(
+                        TraceEventRow.investigation_id == investigation_id,
+                        TraceEventRow.event_type == TraceEventType.MODEL_CALL.value,
+                        TraceEventRow.status == "ok",
+                        TraceEventRow.cost_usd.is_(None),
+                    )
+                )
+                or 0
+            )

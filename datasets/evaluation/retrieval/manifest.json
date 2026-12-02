@@ -1,0 +1,7 @@
+{
+  "dataset": "retrieval-queries",
+  "version": "retrieval-v1",
+  "queries": 32,
+  "labelling": "Hand-labelled against datasets/documents. Graded relevance per document: 2 = primary answer, 1 = useful supporting context. relevant_sections lists the section(s) that answer the query, when one does. Queries are phrased independently of the documents' wording where category=paraphrase.",
+  "limitations": "Small corpus (13 documents) and 32 queries, labelled by the author of the corpus. Treat absolute numbers as indicative; comparisons between configurations on the same set are the useful signal."
+}

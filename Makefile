@@ -5,7 +5,7 @@ UV := uv run
 .PHONY: help setup up down migrate seed data api worker web dev test test-unit test-integration \
         test-e2e test-live lint typecheck format evaluate eval-rag eval-investigations \
         ft-dataset ft-validate ft-baseline ft-train-local ft-eval-local eval-classifier-live \
-        ft-submit-openai ft-submit-vertex ft-status clean
+        ft-submit-openai ft-submit-vertex ft-status evaluate-live clean
 
 help:  ## Show targets
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN{FS=":.*?## "}{printf "  %-22s %s\n", $$1, $$2}'
@@ -76,6 +76,9 @@ eval-rag:
 
 eval-investigations:
 	$(UV) atlas eval-investigations
+
+evaluate-live:  ## PAID: all investigation variants with live models (asks for --confirm-cost)
+	ATLAS_MODE=live $(UV) atlas eval-investigations --repeats 3 --confirm-cost
 
 # ---------------------------------------------------------------- fine-tuning
 ft-dataset:  ## Generate + validate the classifier dataset (deterministic)
