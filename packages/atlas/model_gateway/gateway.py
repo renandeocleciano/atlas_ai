@@ -147,8 +147,17 @@ class ModelGateway:
         *,
         budget: Budget | None = None,
         observer: CallObserver | None = None,
+        model: str | None = None,
     ) -> ModelResult:
-        route = self.routing.route(request.task)
+        """Route ``request`` by task, or call exactly ``model`` (``provider:model``) when given.
+
+        A pinned model never falls back: evaluations that name a model must measure that model.
+        """
+        if model is not None:
+            pinned = ModelRef.parse(model)
+            route = Route(primary=pinned, fallbacks=(), allow_fallback=False, rationale="pinned")
+        else:
+            route = self.routing.route(request.task)
         targets = [route.primary] + (list(route.fallbacks) if route.allow_fallback else [])
         last_error: ModelError | None = None
         for index, target in enumerate(targets):
@@ -271,6 +280,10 @@ class ModelGateway:
                 f"output does not match {request.response_schema.__name__}: "
                 f"{exc.errors(include_url=False)[:5]}"
             ) from exc
+
+    def register_provider(self, name: str, provider: ModelProvider) -> None:
+        """Add a provider at runtime (e.g. a local MLX model loaded only when needed)."""
+        self.providers[name] = provider
 
     def embed(self, texts: list[str], model_ref: str, dimensions: int) -> list[list[float]]:
         ref = ModelRef.parse(model_ref)

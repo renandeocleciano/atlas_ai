@@ -16,7 +16,6 @@ it did not.
 from __future__ import annotations
 
 import json
-import pickle
 from pathlib import Path
 from typing import Any
 
@@ -39,10 +38,9 @@ class TfidfClassifier:
     backend = "tfidf"
 
     def __init__(self, artifact_dir: Path) -> None:
-        # The artifact is produced locally by `atlas ft-baseline`; never load pickles from
-        # untrusted sources.
-        with (artifact_dir / TFIDF_FILE).open("rb") as fh:
-            bundle: dict[str, Any] = pickle.load(fh)  # noqa: S301
+        from atlas.fine_tuning.baseline import load
+
+        bundle = load(artifact_dir)  # Verifies the recorded SHA-256 before unpickling.
         self._category = bundle["category"]
         self._severity = bundle["severity"]
         self.model = bundle.get("name", "tfidf-logreg")

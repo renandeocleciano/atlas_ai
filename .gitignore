@@ -33,4 +33,7 @@ artifacts/tmp/
 .DS_Store
 .idea/
 .vscode/
-artifacts/evaluations/
+datasets/fine_tuning/*/exports/
+
+# All generated artifacts (models, classifier pickles, evaluation outputs) are rebuilt locally.
+artifacts/

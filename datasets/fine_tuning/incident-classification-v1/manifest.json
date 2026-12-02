@@ -1,0 +1,127 @@
+{
+  "dataset_version": "incident-classification-v1",
+  "generator": "ft-dataset-gen-1",
+  "split_strategy": "group split by template family (3 train / 1 valid / 1 test per category)",
+  "splits": {
+    "train": {
+      "examples": 649,
+      "families": [
+        "dbc-1",
+        "dbc-2",
+        "dbc-3",
+        "dup-1",
+        "dup-2",
+        "dup-3",
+        "evo-1",
+        "evo-2",
+        "evo-3",
+        "ext-1",
+        "ext-2",
+        "ext-3",
+        "led-1",
+        "led-2",
+        "led-3",
+        "pto-1",
+        "pto-2",
+        "pto-3",
+        "rst-1",
+        "rst-2",
+        "rst-3",
+        "unk-1",
+        "unk-2",
+        "unk-3"
+      ],
+      "by_category": {
+        "DATABASE_CONTENTION": 84,
+        "DUPLICATE_CAPTURE": 84,
+        "EVENT_ORDERING_FAILURE": 84,
+        "EXTERNAL_PROVIDER_FAILURE": 84,
+        "LEDGER_MISMATCH": 84,
+        "PAYMENT_TIMEOUT": 73,
+        "RETRY_STORM": 84,
+        "UNKNOWN": 72
+      },
+      "by_kind": {
+        "ambiguous": 105,
+        "clean": 254,
+        "misleading": 133,
+        "ood": 72,
+        "partial": 85
+      },
+      "sha256": "c167ab5b1a51755c793669f914a68411c997ab8614a715640b7ba3a1d1d86b5f"
+    },
+    "valid": {
+      "examples": 224,
+      "families": [
+        "dbc-4",
+        "dup-4",
+        "evo-4",
+        "ext-4",
+        "led-4",
+        "pto-4",
+        "rst-4",
+        "unk-4"
+      ],
+      "by_category": {
+        "DATABASE_CONTENTION": 28,
+        "DUPLICATE_CAPTURE": 28,
+        "EVENT_ORDERING_FAILURE": 28,
+        "EXTERNAL_PROVIDER_FAILURE": 28,
+        "LEDGER_MISMATCH": 28,
+        "PAYMENT_TIMEOUT": 28,
+        "RETRY_STORM": 28,
+        "UNKNOWN": 28
+      },
+      "by_kind": {
+        "ambiguous": 38,
+        "clean": 93,
+        "misleading": 42,
+        "ood": 28,
+        "partial": 23
+      },
+      "sha256": "c503df033f96e8473e9704b0d21d517e00d592f24eeea7e0a4f8919654fce48a"
+    },
+    "test": {
+      "examples": 224,
+      "families": [
+        "dbc-5",
+        "dup-5",
+        "evo-5",
+        "ext-5",
+        "led-5",
+        "pto-5",
+        "rst-5",
+        "unk-5"
+      ],
+      "by_category": {
+        "DATABASE_CONTENTION": 28,
+        "DUPLICATE_CAPTURE": 28,
+        "EVENT_ORDERING_FAILURE": 28,
+        "EXTERNAL_PROVIDER_FAILURE": 28,
+        "LEDGER_MISMATCH": 28,
+        "PAYMENT_TIMEOUT": 28,
+        "RETRY_STORM": 28,
+        "UNKNOWN": 28
+      },
+      "by_kind": {
+        "ambiguous": 37,
+        "clean": 88,
+        "misleading": 47,
+        "ood": 28,
+        "partial": 24
+      },
+      "sha256": "b37ba25a1748ed2dd2d03b739fb6666a5b7f0c6228ec5fbe7165dc725e8b3aba"
+    }
+  },
+  "seed": 20261202,
+  "validation": {
+    "max_heldout_train_similarity": 0.312,
+    "max_scenario_similarity": 0.313,
+    "examples": {
+      "train": 649,
+      "valid": 224,
+      "test": 224
+    },
+    "needs_more_evidence_examples": 132
+  }
+}

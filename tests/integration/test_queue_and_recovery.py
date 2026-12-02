@@ -34,14 +34,13 @@ def enqueue(
     return row.id
 
 
-def node_starts(db_url: str, investigation_id: str) -> Counter[str]:
+def node_events(
+    db_url: str, investigation_id: str, event_type: str = "node_started"
+) -> Counter[str]:
     with session_scope(db_url) as s:
         rows = s.execute(
-            text(
-                "SELECT node FROM trace_events WHERE investigation_id = :i "
-                "AND event_type = 'node_started'"
-            ),
-            {"i": investigation_id},
+            text("SELECT node FROM trace_events WHERE investigation_id = :i AND event_type = :t"),
+            {"i": investigation_id, "t": event_type},
         ).scalars()
         return Counter(rows)
 
@@ -100,10 +99,14 @@ def test_worker_crash_resumes_from_postgres_checkpoint(container: Container, db_
     assert row.report is not None and row.report["hypotheses"][0]["code"] == (
         "RETRY_WITHOUT_IDEMPOTENCY_KEY"
     )
-    starts = node_starts(db_url, investigation_id)
-    assert starts["intake"] == 1 and starts["plan"] == 2  # Not repeated by the resume.
-    assert starts["telemetry"] == 1  # Finished sibling of the failed node was checkpointed.
-    assert starts["transaction"] == 2
+    starts = node_events(db_url, investigation_id, "node_started")
+    completed = node_events(db_url, investigation_id, "node_completed")
+    # Only the node that crashed ran twice; everything that had completed was restored from the
+    # checkpoint, including the sibling specialist that finished in the same super-step.
+    assert starts["transaction"] == completed["transaction"] + 1
+    for node in set(starts) - {"transaction"}:
+        assert starts[node] == completed[node], node
+    assert starts["intake"] == 1 and starts["telemetry"] == completed["telemetry"]
     with session_scope(db_url) as s:
         resumed = s.execute(
             text(

@@ -27,11 +27,13 @@ class Settings(BaseSettings):
     database_url: str = "postgresql+psycopg://atlas:atlas@localhost:5442/atlas"
     log_level: str = "INFO"
     log_json: bool = True
-    log_prompts: bool = False  # Prompts may contain incident data; off by default.
 
     # Provider credentials. Read without the ATLAS_ prefix too, as SDKs conventionally do.
     openai_api_key: SecretStr | None = Field(default=None, alias="OPENAI_API_KEY")
     gemini_api_key: SecretStr | None = Field(default=None, alias="GEMINI_API_KEY")
+    # Vertex AI (Gemini tuning only). Uses Application Default Credentials, never a key in .env.
+    gcp_project: str | None = Field(default=None, alias="GOOGLE_CLOUD_PROJECT")
+    gcp_location: str = "us-central1"
 
     # Model routing: path to the routing table (JSON). See config/model_routing.json.
     routing_file: str = "config/model_routing.json"

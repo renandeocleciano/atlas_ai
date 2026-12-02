@@ -199,7 +199,50 @@ def cmd_eval_investigations(args: argparse.Namespace) -> None:
     print(json.dumps(metrics["variants"], indent=2, default=str))
 
 
+def cmd_eval_report(args: argparse.Namespace) -> None:
+    from pathlib import Path
+
+    from sqlalchemy import select
+
+    from atlas.evaluation.report_md import render
+    from atlas.infrastructure.db import session_scope
+    from atlas.infrastructure.orm import EvaluationRunRow
+
+    settings = get_settings()
+    runs: dict[str, dict[str, Any] | None] = {}
+    with session_scope(settings.database_url) as s:
+        for kind in ("rag", "investigation", "classifier"):
+            q = select(EvaluationRunRow).where(EvaluationRunRow.kind == kind)
+            if args.run_ids:
+                q = q.where(EvaluationRunRow.id.in_(args.run_ids.split(",")))
+            row = s.scalars(q.order_by(EvaluationRunRow.completed_at.desc())).first()
+            runs[kind] = (
+                None
+                if row is None
+                else {
+                    "id": row.id,
+                    "mode": row.mode,
+                    "dataset_version": row.dataset_version,
+                    "config": row.config,
+                    "metrics": row.metrics,
+                    "completed_at": row.completed_at,
+                }
+            )
+    target = Path(args.output)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(render(runs) + "\n")
+    print(
+        f"wrote {target} from runs: "
+        + ", ".join(f"{k}={v['id'] if v else None}" for k, v in runs.items())
+    )
+
+
 def register(sub: Any) -> None:
+    p = sub.add_parser("eval-report", help="render docs/evaluations/RESULTS.md from persisted runs")
+    p.add_argument("--output", default="docs/evaluations/RESULTS.md")
+    p.add_argument("--run-ids", default=None, help="comma-separated run IDs to use")
+    p.set_defaults(fn=cmd_eval_report)
+
     p = sub.add_parser("eval-rag", help="retrieval evaluation (lexical/vector/hybrid/rerank)")
     p.add_argument("--embedding-model", default=None)
     p.add_argument("--name", default=None)

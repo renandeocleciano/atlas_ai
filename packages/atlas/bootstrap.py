@@ -24,7 +24,7 @@ from atlas.infrastructure.repositories.tracing import SqlTraceRecorder
 from atlas.model_gateway.budget import Budget, BudgetLimits
 from atlas.model_gateway.factory import build_gateway
 from atlas.model_gateway.gateway import ModelGateway
-from atlas.retrieval.search import HybridSearch, TermCoverageReranker
+from atlas.retrieval.search import HybridSearch, NoopReranker
 from atlas.shared.config import Settings
 
 
@@ -67,7 +67,10 @@ class Container:
             self.documents,
             self.embed,
             self.settings.embedding_model,
-            reranker=TermCoverageReranker(),
+            # Plain RRF. The term-coverage reranker improved MRR in the retrieval evaluation but
+            # lowered Recall@5 and promoted an instruction-flagged document into the top 5
+            # (docs/evaluations/RESULTS.md); agents consume the top-k, so recall wins.
+            reranker=NoopReranker(),
         )
 
     @cached_property

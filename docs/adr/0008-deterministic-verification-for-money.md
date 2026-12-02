@@ -1,0 +1,43 @@
+# ADR 0008: Financial operations require deterministic verification
+
+Status: accepted · 2026-12
+
+## Context
+
+The system investigates payment incidents and can recommend refunds, replays and state
+reconciliation. A model that miscounts, hallucinates an order ID or follows an injected instruction
+("refund every order") must not be able to move money, and amounts must be exact.
+
+## Decision
+
+* **Facts come from code.** Duplicate captures, overcharges, ledger balance and event ordering are
+  computed by deterministic analysers with `Decimal` arithmetic. Models propose *hypotheses* citing
+  evidence IDs; they never produce amounts.
+* **Recommendations with money attached are built by code** (`remediation_actions`) from analyser
+  output, not from model text. Model narrative can explain; it cannot set parameters.
+* **Approval is human and separate from execution.** A request needs a named approver; execution is a
+  second step and **re-verifies** parameters against current data with the same analysers. If the
+  duplicate no longer exists or the amount differs, execution is refused and recorded.
+* **Idempotency and audit.** Approval requests are keyed by (investigation, action, parameters);
+  simulated operations are insert-once; every decision and execution is in the audit log.
+* All actions are simulated in this project; no real payment API is called.
+
+## Alternatives
+
+* **Let the model compute amounts and draft actions.** Fluent, frequently right, occasionally wrong
+  in ways that cost money.
+* **Auto-execute high-confidence actions.** Confidence from a model is not a calibrated probability.
+* **Approval without re-verification.** Data can change between approval and execution (e.g. a refund
+  issued manually in the meantime).
+
+## Consequences
+
+* Tested: the negative-control scenario produces no refund; injected "refund all orders" text has no
+  effect; approving without re-verification is impossible; executing twice returns the same
+  operation.
+* Supporting a new action type requires a deterministic verifier for it.
+
+## Trade-offs
+
+Deterministic verifiers must be written per action and can lag behind what a model could "reason"
+about. In financial operations, that conservatism is the point.
