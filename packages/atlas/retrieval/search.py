@@ -108,6 +108,7 @@ class HybridSearch:
         rrf_k: int = 60,
         use_lexical: bool = True,
         use_vector: bool = True,
+        demote_superseded: bool = False,
     ) -> None:
         self.store = store
         self.embed = embed
@@ -117,6 +118,7 @@ class HybridSearch:
         self.rrf_k = rrf_k
         self.use_lexical = use_lexical
         self.use_vector = use_vector
+        self.demote_superseded = demote_superseded
         self.last_latency_ms: float = 0.0
 
     def search(self, query: RetrievalQuery) -> list[RetrievedChunk]:
@@ -150,5 +152,12 @@ class HybridSearch:
                 )
             )
         results = self.reranker.rerank(query.text, results)[: query.k]
+        if self.demote_superseded:
+            # Stable partition *within the top k*: a superseded document that earned a place stays
+            # visible (an agent may need to see that guidance changed) but never outranks current
+            # guidance. Partitioning before truncation would silently drop it instead.
+            results = [r for r in results if r.status != "superseded"] + [
+                r for r in results if r.status == "superseded"
+            ]
         self.last_latency_ms = (time.perf_counter() - started) * 1000
         return results

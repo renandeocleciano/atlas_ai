@@ -51,9 +51,18 @@ def expected_state(events: Sequence[DomainEvent]) -> dict[str, Any]:
     if reducer is None:
         return {}
     state: dict[str, Any] = {}
-    for event in sorted(events, key=lambda e: e.aggregate_version):
+    for event in _first_delivery_per_version(events):
         state = reducer(state, event)
     return state
+
+
+def _first_delivery_per_version(events: Sequence[DomainEvent]) -> list[DomainEvent]:
+    """One event per aggregate version, in version order: the copy applied first (redeliveries of
+    a version are ignored, as an idempotent consumer would)."""
+    first: dict[int, DomainEvent] = {}
+    for event in sorted(events, key=lambda e: (e.processed_ts is None, e.processed_ts, e.id)):
+        first.setdefault(event.aggregate_version, event)
+    return [first[v] for v in sorted(first)]
 
 
 def analyze_event_ordering(
@@ -70,8 +79,27 @@ def analyze_event_ordering(
     for event in events:
         groups[(event.aggregate_type, event.aggregate_id)].append(event)
 
-    for (agg_type, agg_id), group in sorted(groups.items()):
-        by_version = sorted(group, key=lambda e: e.aggregate_version)
+    for (agg_type, agg_id), all_deliveries in sorted(groups.items()):
+        group = _first_delivery_per_version(all_deliveries)
+        copies = [e for e in all_deliveries if e not in group]
+        if copies:
+            observations.append(
+                Observation(
+                    code="DUPLICATE_DELIVERY",
+                    statement=(
+                        f"{agg_type} {agg_id}: versions "
+                        f"{sorted({e.aggregate_version for e in copies})} were delivered more than "
+                        "once (at-least-once delivery); only the first application of each version "
+                        "is used for ordering and state."
+                    ),
+                    evidence_ids=[e.evidence_id for e in copies],
+                    details={
+                        "aggregate_id": agg_id,
+                        "redelivered_versions": sorted({e.aggregate_version for e in copies}),
+                    },
+                )
+            )
+        by_version = group
         versions = [e.aggregate_version for e in by_version]
 
         # Gaps: a version that was never received at all.

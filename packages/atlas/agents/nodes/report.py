@@ -21,7 +21,7 @@ from atlas.agents.nodes.risk import ground_hypotheses
 from atlas.agents.prompts import report_prompt, system_prompt
 from atlas.agents.runtime import WorkflowDeps, call_model
 from atlas.agents.state import documents_from, facts_from
-from atlas.domain.evidence import Evidence
+from atlas.domain.evidence import Evidence, Finding, ground_findings
 from atlas.domain.incidents import IncidentCategory, Severity
 from atlas.domain.report import (
     ActionType,
@@ -39,10 +39,17 @@ from atlas.shared.clock import utc_now
 _ORDER = {"high": 0, "medium": 1, "low": 2}
 
 
+# Facts computed by deterministic analysers. Only these can parameterise an action; a fact asserted
+# by a model (the single-agent baseline) can be reported but never moves money.
+ANALYSER_AGENTS = frozenset({"telemetry", "transaction"})
+
+
 def remediation_actions(facts: list[dict[str, Any]]) -> list[Recommendation]:
     """Deterministic, parameterised actions. Every one requires human approval."""
     actions: list[Recommendation] = []
     for fact in facts:
+        if fact.get("agent") not in ANALYSER_AGENTS:
+            continue
         d = fact.get("details", {})
         if fact["code"] == "DUPLICATE_CAPTURE":
             actions.append(
@@ -90,6 +97,25 @@ def remediation_actions(facts: list[dict[str, Any]]) -> list[Recommendation]:
                 )
             )
     return actions
+
+
+def ground_facts(
+    facts: list[dict[str, Any]], known: set[str]
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    grounding = ground_findings([Finding.model_validate(f) for f in facts], known)
+    accepted = {(f.code, tuple(f.evidence_ids)) for f in grounding.accepted}
+    kept = [f for f in facts if (f["code"], tuple(f["evidence_ids"])) in accepted]
+    rejected = [
+        {
+            "stage": "report",
+            "code": f.code,
+            "agent": f.agent,
+            "problem": issue.problem,
+            "statement": f.statement,
+        }
+        for f, issue in zip(grounding.rejected, grounding.issues, strict=True)
+    ]
+    return kept, rejected
 
 
 def _fallback_narrative(
@@ -161,11 +187,15 @@ def _citations(
 def report(deps: WorkflowDeps, state: dict[str, Any]) -> dict[str, Any]:
     investigation_id = state["investigation_id"]
     results = state.get("agent_results", [])
-    facts = facts_from(results)
     documents = documents_from(results)
     known = set(state.get("evidence_ids", []))
-    # Grounding applies to every variant, including those without the validation agent.
-    hypotheses, rejected = ground_hypotheses(state.get("hypotheses", []), known, "report")
+    # Grounding applies to every variant, including those without the validation agent, and to
+    # facts as well as hypotheses: analyser facts always pass; model-asserted facts may not.
+    facts, rejected = ground_facts(facts_from(results), known)
+    hypotheses, rejected_hypotheses = ground_hypotheses(
+        state.get("hypotheses", []), known, "report"
+    )
+    rejected += rejected_hypotheses
     hypotheses.sort(key=lambda h: _ORDER.get(h["confidence"], 3))
     partial = bool(state.get("budget_exhausted"))
     actions = remediation_actions(facts)

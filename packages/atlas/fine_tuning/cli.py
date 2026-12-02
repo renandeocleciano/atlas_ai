@@ -273,9 +273,12 @@ def cmd_eval_classifier(args: argparse.Namespace) -> None:
 
     settings = get_settings()
     backends = [b.strip() for b in args.backends.split(",") if b.strip()]
-    test = _load("test")
+    test = _load(args.split)
     if args.limit:
-        test = test[: args.limit]
+        # Evenly spaced, not the first N: splits are ordered by family, so a prefix would
+        # sample one or two families only.
+        step = max(1, len(test) // args.limit)
+        test = test[::step][: args.limit]
     paid = [b for b in backends if b in PAID_BACKENDS]
     if paid:
         _confirm(args, f"Backends {paid} call paid APIs: {len(test)} classifications each.")
@@ -382,7 +385,11 @@ def cmd_eval_classifier(args: argparse.Namespace) -> None:
             "backends": backends,
             "models": models,
             "test_examples": len(test),
-            "split": "test (held-out template families)",
+            "split": {
+                "test": "test (held-out template families)",
+                "valid": "valid (held-out families; used only for LoRA checkpoint selection)",
+                "train": "train (families seen in training: memorisation check, not generalisation)",
+            }[args.split],
         },
         metrics=metrics,
         details=details,
@@ -418,6 +425,7 @@ def register(sub: Any) -> None:
     sub.add_parser("ft-status", help="poll cloud fine-tuning jobs").set_defaults(fn=cmd_ft_status)
 
     p = sub.add_parser("eval-classifier", help="compare classifier backends on the test split")
+    p.add_argument("--split", choices=["test", "valid", "train"], default="test")
     p.add_argument("--backends", default="tfidf")
     p.add_argument("--model", default=None, help="pin an API model, e.g. openai:gpt-5-mini")
     p.add_argument("--base-model", default="mlx-community/Qwen2.5-0.5B-Instruct-4bit")

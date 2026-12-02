@@ -114,3 +114,50 @@ def test_flagged_chunks_are_persisted(db_url: str) -> None:
             .all()
         )
     assert "untrusted/vendor-status-notes.md" in flagged
+
+
+def test_finetuned_backend_ignores_newer_non_finetuned_registry_entries(
+    container: Container, db_url: str, tmp_path: Path
+) -> None:
+    """Re-training the TF-IDF baseline (e.g. `make seed`) must not hide the fine-tuned model."""
+    from atlas.fine_tuning.llm_classifier import build_llm_classifier
+    from atlas.fine_tuning.registry import ModelRegistry
+
+    registry = ModelRegistry(db_url)
+    adapter = tmp_path / "adapter"
+    adapter.mkdir()
+    registry.upsert(
+        "mlx-lora-test",
+        task="incident_classification",
+        provider="mlx",
+        model_id="mlx-lora-test",
+        status="succeeded",
+        base_model="base/model",
+        job_id="mlx-lora-test",
+        artifact_uri=str(adapter),
+        dataset_version="v-test",
+        metadata={},
+    )
+    registry.upsert(
+        "tfidf-logreg-test",
+        task="incident_classification",
+        provider="local",
+        model_id="tfidf-logreg",
+        status="succeeded",
+        base_model=None,
+        job_id=None,
+        artifact_uri="artifacts/classifiers",
+        dataset_version="v-test",
+        metadata={},
+    )  # Newer than the LoRA entry.
+    try:
+        classifier = build_llm_classifier(
+            container.settings, container.gateway, db_url, "llm-finetuned"
+        )
+        assert classifier is not None
+        assert classifier.model_ref == "mlx:lora"
+    finally:
+        from sqlalchemy import text
+
+        with session_scope(db_url) as s:
+            s.execute(text("DELETE FROM model_registry WHERE name LIKE '%-test'"))

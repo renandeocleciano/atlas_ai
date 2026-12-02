@@ -181,6 +181,7 @@ class InMemoryChunkStore:
                         lexical_rank=None,
                         vector_rank=None,
                         flagged_instructions=detect_injection(c.content),
+                        status=doc.metadata.get("status"),
                     )
                 )
         self.vectors = embed([f"{c.section or ''}\n{c.content}" for c in self.chunks])

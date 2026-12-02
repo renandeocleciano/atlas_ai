@@ -6,8 +6,11 @@ Guarantees:
 * Parameters are **re-verified at execution time** against current records with the same
   deterministic analysers that produced them. A refund whose amount exceeds the duplicate that
   can be proven now is refused, even if it was approved.
-* Execution is idempotent: the simulated operation is keyed by the approval's idempotency key, so a
-  double click or a retried request cannot execute twice.
+* Execution is at most once **per target**, not per approval. The operation ledger is keyed by what
+  the action affects (for a refund, the duplicate payment IDs; see ``operation_key``). A double
+  click or retried request returns the first result, and a second investigation of the same
+  incident, approved separately, is refused instead of refunding the same payment again.
+  (The insert-once ledger row is the guarantee; it holds under concurrent requests.)
 * Every decision and execution is written to the audit log.
 """
 
@@ -62,14 +65,31 @@ def proposals_from_report(investigation_id: str, report: dict[str, Any]) -> list
     return proposals
 
 
+def operation_key(action: ActionType, params: dict[str, Any]) -> str:
+    """Identity of the side effect, independent of which investigation or approval proposed it.
+
+    The amount is deliberately excluded for refunds: a second refund of the same payments is
+    refused whatever its amount, which is conservative for money.
+    """
+    if action is ActionType.SIMULATED_REFUND:
+        target = ",".join(sorted(str(x) for x in params.get("payment_ids", [])))
+    elif action is ActionType.SIMULATED_STATE_RECONCILIATION:
+        target = str(params.get("aggregate_id"))
+    else:
+        target = str(params.get("order_id"))
+    return stable_hash("operation", action.value, target)
+
+
 class ApprovalStore(Protocol):
     def get(self, approval_id: str) -> dict[str, Any] | None: ...
 
     def update_status(self, approval_id: str, status: ApprovalStatus, **fields: Any) -> None: ...
 
     def record_execution(
-        self, approval: dict[str, Any], result: dict[str, Any]
-    ) -> dict[str, Any]: ...
+        self, approval: dict[str, Any], operation_key: str, result: dict[str, Any]
+    ) -> tuple[str, dict[str, Any]]:
+        """Insert once per ``operation_key``; return (owning approval ID, stored result)."""
+        ...
 
     def audit(self, actor: str, action: str, subject_id: str, details: dict[str, Any]) -> None: ...
 
@@ -121,8 +141,10 @@ class ApprovalService:
             )
             self.store.audit(actor, "approval.execution_refused", approval_id, result)
             return self._get(approval_id)
-        result = self.store.record_execution(
+        action = ActionType(approval["action_type"])
+        owner, result = self.store.record_execution(
             approval,
+            operation_key(action, approval["parameters"]),
             {
                 "status": "simulated_success",
                 "simulated": True,
@@ -131,6 +153,18 @@ class ApprovalService:
                 "parameters": approval["parameters"],
             },
         )
+        if owner != approval_id:
+            refused = {
+                "status": "refused",
+                "simulated": True,
+                "reason": f"the same operation was already executed by approval {owner}",
+                "operation_id": result.get("operation_id"),
+            }
+            self.store.update_status(
+                approval_id, ApprovalStatus.EXECUTION_FAILED, execution_result=refused
+            )
+            self.store.audit(actor, "approval.execution_refused", approval_id, refused)
+            return self._get(approval_id)
         self.store.update_status(approval_id, ApprovalStatus.EXECUTED, execution_result=result)
         self.store.audit(actor, "approval.executed", approval_id, result)
         return self._get(approval_id)

@@ -28,27 +28,45 @@ def _source(run: dict[str, Any]) -> str:
     )
 
 
-def rag_section(run: dict[str, Any]) -> str:
+def rag_section(run: dict[str, Any], title: str = "Retrieval") -> str:
     m = run["metrics"]
     lines = [
-        "## Retrieval",
+        f"## {title}",
         "",
         _source(run),
         "",
         f"Embedding model: `{m.get('embedding_model')}`. "
         f"{(run.get('config') or {}).get('note') or ''}",
         "",
-        "| Config | R@1 | R@3 | R@5 | R@10 | MRR | MRR (primary) | nDCG@5 | Section hit@5 | Flagged in top 5 | p50 ms | p95 ms |",
-        "|---|---|---|---|---|---|---|---|---|---|---|---|",
+        f"Corpus fingerprint: `{(run.get('config') or {}).get('corpus_fingerprint', 'not recorded')}` "
+        f"({(run.get('config') or {}).get('corpus_documents', '?')} documents). Unanswerable queries "
+        "are excluded from recall, MRR, nDCG and precision.",
+        "",
+        "| Config | R@1 | R@3 | R@5 | R@10 | MRR | MRR (primary) | nDCG@5 | P@5 | Section hit@5 | Flagged in top 5 | p50 ms | p95 ms |",
+        "|---|---|---|---|---|---|---|---|---|---|---|---|---|",
     ]
     for name, c in m["configs"].items():
         r = c["recall_at_k"]
         lines.append(
             f"| {name} | {_f(r['1'])} | {_f(r['3'])} | {_f(r['5'])} | {_f(r['10'])} | "
             f"{_f(c['mrr'])} | {_f(c['mrr_primary'])} | {_f(c['ndcg_at_5'])} | "
+            f"{_f(c.get('precision_at_5'))} | "
             f"{_f(c['section_hit_at_5'])} | {_f(c['flagged_in_top5_rate'])} | "
             f"{_f(c['latency_ms_p50'], 1)} | {_f(c['latency_ms_p95'], 1)} |"
         )
+    if any(c.get("avoided_outranks_primary_rate") is not None for c in m["configs"].values()):
+        lines += [
+            "",
+            "Challenge checks, measured in the agent's own window (k=5):",
+            "",
+            "| Config | Superseded/look-alike outranks primary (lower is better) | Both sides of a contradiction in top 5 | Injection document flagged |",
+            "|---|---|---|---|",
+        ]
+        for name, c in m["configs"].items():
+            lines.append(
+                f"| {name} | {_f(c.get('avoided_outranks_primary_rate'))} | "
+                f"{_f(c.get('all_sides_in_top5_rate'))} | {_f(c.get('injection_flagged_rate'))} |"
+            )
     lines += [
         "",
         "Recall@5 by query category:",
@@ -102,11 +120,11 @@ def investigation_section(run: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
-def classifier_section(run: dict[str, Any]) -> str:
+def classifier_section(run: dict[str, Any], title: str = "Incident classifier") -> str:
     m = run["metrics"]
     cfg = run.get("config") or {}
     lines = [
-        "## Incident classifier",
+        f"## {title}",
         "",
         _source(run),
         "",
@@ -168,14 +186,26 @@ def render(runs: dict[str, dict[str, Any] | None]) -> str:
         "[methodology.md](methodology.md).",
         "",
     ]
-    renderers = {
-        "rag": rag_section,
-        "investigation": investigation_section,
-        "classifier": classifier_section,
+    renderers: dict[str, tuple[str, Any]] = {
+        "rag": ("Retrieval", rag_section),
+        "rag_challenge": ("Retrieval: challenge set", rag_section),
+        "investigation": ("Investigation variants", None),
+        "classifier": ("Incident classifier", classifier_section),
+        "classifier_valid": (
+            "Classifier diagnostic: validation families (a second set of unseen families)",
+            classifier_section,
+        ),
+        "classifier_train": (
+            "Classifier diagnostic: training families (memorisation check)",
+            classifier_section,
+        ),
     }
-    for kind, run in runs.items():
+    for key, run in runs.items():
+        title, fn = renderers[key]
         if run is None:
-            parts += [f"## {kind}", "", "No persisted run yet.", ""]
+            parts += [f"## {title}", "", "No persisted run yet.", ""]
+        elif fn is None:
+            parts += [investigation_section(run), ""]
         else:
-            parts += [renderers[kind](run), ""]
+            parts += [fn(run, title), ""]
     return "\n".join(parts)

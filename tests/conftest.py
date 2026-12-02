@@ -20,7 +20,7 @@ from atlas.model_gateway.budget import Budget, BudgetLimits
 from atlas.model_gateway.gateway import ModelGateway, RetryPolicy, RoutingTable
 from atlas.model_gateway.pricing import PriceTable
 from atlas.model_gateway.providers.local import DeterministicProvider, HashEmbedder
-from atlas.retrieval.search import HybridSearch, TermCoverageReranker
+from atlas.retrieval.search import HybridSearch, NoopReranker
 from atlas.synthetic.incidents import Bundle, generate_all
 from atlas.synthetic.memory import InMemoryChunkStore, InMemoryIncidentData
 
@@ -54,7 +54,10 @@ def chunk_store() -> InMemoryChunkStore:
 
 @pytest.fixture(scope="session")
 def search(chunk_store: InMemoryChunkStore) -> HybridSearch:
-    return HybridSearch(chunk_store, _embed, "local:hash-768", reranker=TermCoverageReranker())
+    # Same ranking as production (bootstrap.Container.search).
+    return HybridSearch(
+        chunk_store, _embed, "local:hash-768", reranker=NoopReranker(), demote_superseded=True
+    )
 
 
 def demo_gateway(**providers: Any) -> ModelGateway:
@@ -94,6 +97,7 @@ def run_workflow(reader: InMemoryIncidentData, search: HybridSearch) -> RunWorkf
         budget: BudgetLimits | None = None,
         search_override: Any = "default",
         reader_override: Any = None,
+        classifier: Any = None,
         thread: str = "t1",
     ) -> tuple[dict[str, Any], NullRecorder]:
         recorder = NullRecorder()
@@ -103,6 +107,7 @@ def run_workflow(reader: InMemoryIncidentData, search: HybridSearch) -> RunWorkf
             gateway=gateway or demo_gateway(),
             budget=Budget(budget or limits()),
             search=search if search_override == "default" else search_override,
+            classifier=classifier,
             evidence_lookup=lambda _, ids: {
                 k: recorder.evidence[k] for k in ids if k in recorder.evidence
             },

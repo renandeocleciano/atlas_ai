@@ -164,3 +164,70 @@ def test_cancel_queued_investigation(container: Container) -> None:
     row = container.investigations.get(investigation_id)
     assert row is not None and row.status == InvestigationStatus.CANCELLED.value
     assert container.queue.claim("w1") is None
+
+
+def test_concurrent_execution_of_the_same_refund_runs_once(
+    container: Container, db_url: str
+) -> None:
+    """Two approvals (from two investigations) for the same refund, executed at the same moment from
+    separate threads: the insert-once operation ledger lets exactly one through."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    from atlas.application.approvals import ApprovalService
+    from atlas.infrastructure.repositories.approvals import ApprovalRepository
+
+    first, second = enqueue(container, INCIDENT_A), enqueue(container, INCIDENT_A)
+    drain(container)
+    repo = ApprovalRepository(db_url)
+    service = ApprovalService(repo, container.reader)
+    refunds = [
+        next(a for a in repo.list(investigation_id=i) if a["action_type"] == "simulated_refund")
+        for i in (first, second)
+    ]
+    for approval in refunds:
+        service.decide(approval["id"], approver="alice", approve=True, note=None)
+
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        results = list(
+            pool.map(
+                lambda a: service.execute(a["id"], actor="ops"),
+                [refunds[0], refunds[1], refunds[0], refunds[1]],
+            )
+        )
+
+    statuses = sorted({r["id"]: r["status"] for r in results}.values())
+    assert statuses == ["executed", "execution_failed"]
+    with session_scope(db_url) as s:
+        operations = s.execute(
+            text("SELECT count(*) FROM simulated_operations WHERE approval_id = ANY(:ids)"),
+            {"ids": [a["id"] for a in refunds]},
+        ).scalar_one()
+    assert operations == 1
+
+
+def test_corrupted_checkpoint_fails_visibly_and_never_reports_stale_state(
+    container: Container, db_url: str
+) -> None:
+    """Checkpoint blobs that cannot be deserialised are never trusted: every attempt fails on load,
+    the investigation ends ``failed`` with the cause recorded, and no report is produced. Recovery is
+    the documented procedure (delete the thread's checkpoints and requeue), which
+    ``test_lost_checkpoint_restarts_cleanly`` proves restarts cleanly."""
+    investigation_id = enqueue(container, INCIDENT_A)
+    drain(container)
+    with session_scope(db_url) as s:
+        corrupted = s.execute(
+            text("UPDATE checkpoint_blobs SET blob = '\\xdeadbeef'::bytea WHERE thread_id = :i"),
+            {"i": investigation_id},
+        ).rowcount
+        s.execute(
+            text("UPDATE investigations SET status = 'queued', report = NULL WHERE id = :i"),
+            {"i": investigation_id},
+        )
+        s.execute(text("UPDATE investigation_jobs SET status = 'queued', attempts = 0"))
+    assert corrupted > 0
+    drain(container)
+    row = container.investigations.get(investigation_id)
+    assert row is not None
+    assert row.status == InvestigationStatus.FAILED.value
+    assert row.error and "unexpected end of file" in row.error
+    assert row.report is None

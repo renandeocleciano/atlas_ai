@@ -373,3 +373,79 @@ def test_single_agent_tool_loop_and_grounding(run_workflow: RunWorkflow) -> None
     assert any(c["code"] == "MADE_UP" for c in report.rejected_claims)
     tool_events = [e for e in recorder.events if e.event_type == "tool_call"]
     assert [e.status for e in tool_events if e.agent == "single_agent"] == ["ok", "rejected"]
+
+
+def test_single_agent_facts_are_grounded_and_never_drive_actions(run_workflow: RunWorkflow) -> None:
+    """The single-agent baseline may *assert* facts. They are model output, so they are grounded
+    like any claim, reported as model-asserted, and never turned into money-moving actions (which
+    need analyser details such as the duplicate payment IDs)."""
+
+    def scripted(request: ModelRequest, n: int) -> BaseModel | Exception:
+        if n == 1:
+            return SingleAgentStep(
+                thought="payments",
+                tool_calls=[ToolCallRequest(tool="get_payment_attempts", arguments={})],
+            )
+        return SingleAgentStep(
+            thought="done",
+            final=ConsolidationOutput(hypotheses=[]),
+            facts=[
+                HypothesisDraft(
+                    code="DUPLICATE_CAPTURE",
+                    statement="order 4115 was captured twice",
+                    category=IncidentCategory.DUPLICATE_CAPTURE,
+                    confidence=Confidence.HIGH,
+                    supporting_evidence_ids=["payment:pa_a_00001"],
+                ),
+                HypothesisDraft(
+                    code="INVENTED",
+                    statement="the ledger lost a row",
+                    category=IncidentCategory.LEDGER_MISMATCH,
+                    confidence=Confidence.HIGH,
+                    supporting_evidence_ids=["ledger:does_not_exist"],
+                ),
+            ],
+        )
+
+    final, _ = run_workflow(
+        INCIDENT_A,
+        WorkflowVariant.SINGLE_AGENT_RAG,
+        gateway=gateway_with(ProgrammableProvider({TaskType.SINGLE_AGENT_INVESTIGATION: scripted})),
+    )
+    report = report_of(final)
+    codes = [f.code for f in report.confirmed_facts]
+    assert codes == ["DUPLICATE_CAPTURE"]  # Grounded: the fabricated citation is rejected.
+    assert any(c["code"] == "INVENTED" for c in report.rejected_claims)
+    assert report.recommendations == [] or all(
+        r.action_type is None for r in report.recommendations
+    )
+
+
+def test_model_backed_classifier_is_traced_and_budgeted(run_workflow: RunWorkflow) -> None:
+    from atlas.domain.classification import IncidentClassification
+    from atlas.domain.incidents import Severity
+    from atlas.fine_tuning.llm_classifier import LlmClassifier
+
+    def classify(request: ModelRequest, n: int) -> BaseModel:
+        return IncidentClassification(
+            category=IncidentCategory.DUPLICATE_CAPTURE,
+            severity=Severity.SEV2,
+            suspected_subsystem="payments-api",
+            explanation="double capture",
+            uncertainty_indicators=[],
+            needs_more_evidence=False,
+        )
+
+    gateway = gateway_with(ProgrammableProvider({TaskType.CLASSIFY_INCIDENT: classify}))
+    classifier = LlmClassifier(gateway, backend="llm-base", system="Classify the incident.")
+    final, recorder = run_workflow(
+        INCIDENT_A,
+        WorkflowVariant.MULTI_AGENT_RAG_CLASSIFIER,
+        gateway=gateway,
+        classifier=classifier,
+        budget=limits(max_model_calls=1),  # The classification alone uses the whole budget.
+    )
+    calls = [e for e in recorder.events if e.event_type == "model_call"]
+    assert calls[0].node == "intake" and calls[0].payload["task"] == "classify_incident"
+    assert final["classification"]["backend"] == "llm-base"
+    assert report_of(final).is_partial is True  # Later calls were refused by the shared budget.

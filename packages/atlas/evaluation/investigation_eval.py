@@ -169,6 +169,10 @@ def aggregate(runs: list[dict[str, Any]]) -> dict[str, Any]:
 RunFn = Callable[[str, WorkflowVariant], dict[str, Any]]
 
 
+class EvaluationBudgetExhaustedError(RuntimeError):
+    """Raised by a run function when the evaluation-wide ceiling leaves no room for another run."""
+
+
 def evaluate(
     references: dict[str, dict[str, Any]],
     variants: list[WorkflowVariant],
@@ -179,10 +183,15 @@ def evaluate(
     log: Callable[[str], None] = lambda _: None,
 ) -> tuple[dict[str, Any], list[dict[str, Any]]]:
     """``run(incident_id, variant)`` executes one investigation and returns a dict with keys
-    ``status, report, known_evidence, latency_s, tokens, model_calls, cost_usd, investigation_id``."""
+    ``status, report, known_evidence, latency_s, tokens, model_calls, cost_usd, investigation_id``.
+
+    Runs are interleaved (repeat → scenario → variant) so that if an evaluation-wide budget stops
+    the evaluation early, every variant has been run on the same scenarios.
+    """
     per_variant: dict[str, Any] = {}
     per_scenario: list[dict[str, Any]] = []
     details: list[dict[str, Any]] = []
+    active: list[WorkflowVariant] = []
     for variant in variants:
         if mode == "demo" and variant in DEMO_UNSUPPORTED:
             per_variant[variant.value] = {
@@ -190,12 +199,19 @@ def evaluate(
                 "skipped_reason": "requires a live LLM provider (no deterministic policy for "
                 "free-form tool use); run `make evaluate-live` with --confirm-cost",
             }
-            continue
-        runs = []
+        else:
+            active.append(variant)
+    runs: dict[str, list[dict[str, Any]]] = {v.value: [] for v in active}
+    stopped: str | None = None
+    for repeat in range(repeats):
         for slug, reference in references.items():
-            for repeat in range(repeats):
+            for variant in active:
                 log(f"{variant.value} / {slug} (#{repeat + 1})")
-                outcome = run(reference["incident_id"], variant)
+                try:
+                    outcome = run(reference["incident_id"], variant)
+                except EvaluationBudgetExhaustedError as exc:
+                    stopped = str(exc)
+                    break
                 score = None
                 if outcome["status"] == "completed" and outcome["report"] is not None:
                     report = InvestigationReport.model_validate(outcome["report"])
@@ -213,12 +229,13 @@ def evaluate(
                     "score": score,
                     "error": outcome.get("error"),
                 }
-                runs.append(record)
+                runs[variant.value].append(record)
                 details.append(record)
                 per_scenario.append(
                     {
                         "variant": variant.value,
                         "scenario": slug,
+                        "repeat": repeat,
                         "status": outcome["status"],
                         "root_cause_correct": bool(score and score["root_cause_correct"]),
                         "fact_recall": score["fact_recall"] if score else 0.0,
@@ -228,5 +245,16 @@ def evaluate(
                         "tokens": outcome["tokens"],
                     }
                 )
-        per_variant[variant.value] = aggregate(runs)
-    return {"variants": per_variant, "per_scenario": per_scenario}, details
+            if stopped:
+                break
+        if stopped:
+            break
+    for variant in active:
+        if runs[variant.value]:
+            per_variant[variant.value] = aggregate(runs[variant.value])
+        else:  # Never 0.0 scores for a variant that did not run.
+            per_variant[variant.value] = {"runs": 0, "skipped_reason": f"not run: {stopped}"}
+    metrics: dict[str, Any] = {"variants": per_variant, "per_scenario": per_scenario}
+    if stopped:
+        metrics["stopped_early"] = stopped
+    return metrics, details

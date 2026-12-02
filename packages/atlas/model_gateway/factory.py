@@ -30,7 +30,7 @@ def build_gateway(settings: Settings, policies: dict[TaskType, Policy]) -> Model
         providers=providers,
         routing=RoutingTable.load(settings.routing_file, settings.mode.value),
         prices=PriceTable.load(settings.pricing_file),
-        retry=RetryPolicy(),
+        retry=RetryPolicy(max_attempts=settings.model_max_attempts),
         timeout_s=settings.model_timeout_seconds,
         embedders=embedders,
     )

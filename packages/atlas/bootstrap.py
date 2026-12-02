@@ -71,6 +71,10 @@ class Container:
             # lowered Recall@5 and promoted an instruction-flagged document into the top 5
             # (docs/evaluations/RESULTS.md); agents consume the top-k, so recall wins.
             reranker=NoopReranker(),
+            # Superseded documents rank after current ones (ADR 0009): without this, a 2023
+            # runbook advising fresh idempotency keys outranked the current one for half the
+            # queries that test it.
+            demote_superseded=True,
         )
 
     @cached_property

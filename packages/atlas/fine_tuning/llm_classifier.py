@@ -61,7 +61,7 @@ class LlmClassifier:
     def model(self) -> str | None:
         return self.model_ref
 
-    def predict_text(self, text: str) -> Prediction:
+    def predict_text(self, text: str, *, budget: Any = None, observer: Any = None) -> Prediction:
         request = ModelRequest(
             task=TaskType.CLASSIFY_INCIDENT,
             system=self.system,
@@ -73,7 +73,9 @@ class LlmClassifier:
         )
         started = time.perf_counter()
         try:
-            result = self.gateway.generate(request, model=self.model_ref)
+            result = self.gateway.generate(
+                request, budget=budget, observer=observer, model=self.model_ref
+            )
         except ModelError as exc:
             return Prediction(
                 None, (time.perf_counter() - started) * 1000, 0, 0, None, self.model_ref, exc.code
@@ -90,8 +92,17 @@ class LlmClassifier:
             error=None,
         )
 
-    def classify(self, incident: Incident, context: str | None = None) -> ClassificationOutcome:
-        p = self.predict_text(f"{incident.title}\n{incident.description}")
+    def classify(
+        self,
+        incident: Incident,
+        context: str | None = None,
+        *,
+        budget: Any = None,
+        observer: Any = None,
+    ) -> ClassificationOutcome:
+        p = self.predict_text(
+            f"{incident.title}\n{incident.description}", budget=budget, observer=observer
+        )
         return ClassificationOutcome(
             classification=p.classification,
             backend=self.backend,
@@ -126,6 +137,10 @@ def fine_tuned(gateway: ModelGateway, model: str, backend: str) -> LlmClassifier
     return LlmClassifier(gateway, backend=backend, system=FINE_TUNED_SYSTEM, model=model)
 
 
+# Vertex-tuned endpoints are not wired into the gateway yet, so they are not selectable here.
+FINE_TUNED_PROVIDERS = ("mlx", "openai")
+
+
 def build_llm_classifier(
     settings: Settings, gateway: ModelGateway, database_url: str, backend: str
 ) -> LlmClassifier | None:
@@ -139,7 +154,15 @@ def build_llm_classifier(
 
     from atlas.fine_tuning.registry import ModelRegistry
 
-    entry = ModelRegistry(database_url).latest_usable(TASK)
+    # Only fine-tuned providers qualify: the registry also tracks the TF-IDF baseline (provider
+    # "local"), and re-training it must not shadow the fine-tuned model.
+    registry = ModelRegistry(database_url)
+    candidates = [
+        e
+        for provider in FINE_TUNED_PROVIDERS
+        if (e := registry.latest_usable(TASK, provider=provider)) is not None
+    ]
+    entry = max(candidates, key=lambda e: str(e["updated_at"]), default=None)
     if entry is None:
         log.warning("no_fine_tuned_classifier_registered")
         return None

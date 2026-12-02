@@ -158,6 +158,7 @@ class SqlDocumentStore:
             lexical_rank=None,
             vector_rank=None,
             flagged_instructions=list(c.flagged_instructions or []),
+            status=(d.metadata_ or {}).get("status"),
         )
 
     def lexical_search(

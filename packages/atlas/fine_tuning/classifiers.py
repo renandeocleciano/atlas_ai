@@ -62,7 +62,14 @@ class TfidfClassifier:
             needs_more_evidence=uncertain,
         )
 
-    def classify(self, incident: Incident, context: str | None = None) -> ClassificationOutcome:
+    def classify(
+        self,
+        incident: Incident,
+        context: str | None = None,
+        *,
+        budget: Any = None,
+        observer: Any = None,
+    ) -> ClassificationOutcome:
         return ClassificationOutcome(
             classification=self.predict_text(incident_text(incident)),
             backend=self.backend,

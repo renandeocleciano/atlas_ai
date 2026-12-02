@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from datetime import UTC, datetime
+from typing import Any
 
 import pytest
 
@@ -178,3 +179,88 @@ def test_classification_report_penalises_invalid_output() -> None:
     assert r["valid_output_rate"] == 0.75
     assert r["confusion"]["matrix"] == [[1, 0, 1], [1, 1, 0]]
     assert r["per_class"]["A"]["precision"] == 0.5 and r["per_class"]["A"]["recall"] == 0.5
+
+
+def test_evaluation_limits_tighten_each_run_and_stop_when_spent() -> None:
+    from atlas.evaluation.cli import _EvaluationLimits
+    from atlas.evaluation.investigation_eval import EvaluationBudgetExhaustedError
+
+    limits = _EvaluationLimits(requests=10, tokens=None, cost=0.05)
+    assert limits.overrides(30)["max_model_calls"] == 10
+    limits.add(calls=6, tokens=1000, cost=0.02)
+    first = limits.overrides(30)
+    assert first["max_model_calls"] == 4 and abs(first["max_cost_usd"] - 0.03) < 1e-9
+    assert first["max_total_tokens"] is None and first["max_wall_seconds"] == 30
+    limits.add(calls=4, tokens=1000, cost=None)  # Unknown cost is tracked, never assumed zero.
+    assert limits.unknown_cost_calls == 4
+    with pytest.raises(EvaluationBudgetExhaustedError, match="requests"):
+        limits.overrides(30)
+
+
+def test_evaluation_interleaves_variants_and_reports_early_stop() -> None:
+    from atlas.domain.investigation import WorkflowVariant
+    from atlas.evaluation.investigation_eval import EvaluationBudgetExhaustedError, evaluate
+
+    references = {
+        "s1": {"incident_id": "inc_1"},
+        "s2": {"incident_id": "inc_2"},
+    }
+    order: list[tuple[str, str]] = []
+
+    def run(incident_id: str, variant: WorkflowVariant) -> dict[str, Any]:
+        if len(order) == 3:
+            raise EvaluationBudgetExhaustedError("evaluation-wide cost_usd ceiling reached")
+        order.append((incident_id, variant.value))
+        return {
+            "investigation_id": f"i{len(order)}",
+            "status": "failed",
+            "report": None,
+            "known_evidence": set(),
+            "latency_s": 0.1,
+            "tokens": 0,
+            "model_calls": 0,
+            "cost_usd": 0.0,
+        }
+
+    variants = [WorkflowVariant.SINGLE_AGENT_RAG, WorkflowVariant.MULTI_AGENT_RAG]
+    metrics, _ = evaluate(references, variants, run, mode="live", repeats=2)
+    # Scenario-major order: both variants see s1 before either sees s2.
+    assert order == [
+        ("inc_1", "single_agent_rag"),
+        ("inc_1", "multi_agent_rag"),
+        ("inc_2", "single_agent_rag"),
+    ]
+    assert "ceiling reached" in metrics["stopped_early"]
+    assert metrics["variants"]["single_agent_rag"]["runs"] == 2
+    assert metrics["variants"]["multi_agent_rag"]["runs"] == 1
+
+    order.clear()
+    order.extend([("x", "y")] * 3)  # Budget already spent: nothing runs.
+    metrics, _ = evaluate(references, variants, run, mode="live", repeats=1)
+    assert metrics["variants"]["single_agent_rag"] == {
+        "runs": 0,
+        "skipped_reason": "not run: evaluation-wide cost_usd ceiling reached",
+    }
+
+
+def test_estimating_provider_prices_with_live_routes_and_never_calls_out() -> None:
+    from atlas.evaluation.live_plan import EstimatingProvider, estimating_gateway
+    from atlas.model_gateway.types import ModelRequest, TaskType
+    from atlas.shared.config import Settings
+
+    gateway = estimating_gateway(Settings())
+    assert all(isinstance(p, EstimatingProvider) for p in gateway.providers.values())
+    request = ModelRequest(
+        task=TaskType.SINGLE_AGENT_INVESTIGATION,
+        system="s" * 400,
+        prompt="p" * 3600,
+        context={"step": 1},
+        max_output_tokens=3000,
+    )
+    from atlas.agents.contracts import SingleAgentStep
+
+    request.response_schema = SingleAgentStep
+    result = gateway.generate(request)
+    assert result.model == "gpt-5-mini" or result.model.endswith("gpt-5-mini")
+    assert result.usage.input_tokens == 1000 and result.usage.output_tokens == 3000
+    assert result.cost_usd is not None and float(result.cost_usd) > 0

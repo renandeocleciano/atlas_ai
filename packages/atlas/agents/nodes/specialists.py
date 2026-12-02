@@ -317,6 +317,7 @@ def retrieval_agent(deps: WorkflowDeps, state: dict[str, Any]) -> dict[str, Any]
                 "vector_rank": chunk.vector_rank,
                 "matched_terms": chunk.matched_terms,
                 "flagged_instructions": chunk.flagged_instructions,
+                "status": chunk.status,
                 "query": query,
             }
     return _finish(

@@ -99,13 +99,16 @@ class ApprovalRepository:
             for key, value in fields.items():
                 setattr(row, key, value)
 
-    def record_execution(self, approval: dict[str, Any], result: dict[str, Any]) -> dict[str, Any]:
-        """Insert-once by idempotency key; a repeat returns the first execution's result."""
+    def record_execution(
+        self, approval: dict[str, Any], operation_key: str, result: dict[str, Any]
+    ) -> tuple[str, dict[str, Any]]:
+        """Insert once per operation key (the column keeps its original name). A repeat, including
+        a concurrent one, gets the first execution's owner and result."""
         with session_scope(self._url) as s:
             s.execute(
                 insert(SimulatedOperationRow)
                 .values(
-                    idempotency_key=approval["idempotency_key"],
+                    idempotency_key=operation_key,
                     approval_id=approval["id"],
                     action_type=approval["action_type"],
                     parameters=approval["parameters"],
@@ -113,9 +116,9 @@ class ApprovalRepository:
                 )
                 .on_conflict_do_nothing(index_elements=["idempotency_key"])
             )
-            row = s.get(SimulatedOperationRow, approval["idempotency_key"])
+            row = s.get(SimulatedOperationRow, operation_key)
             assert row is not None
-            return dict(row.result)
+            return str(row.approval_id), dict(row.result)
 
     def audit(self, actor: str, action: str, subject_id: str, details: dict[str, Any]) -> None:
         with session_scope(self._url) as s:

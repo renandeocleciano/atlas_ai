@@ -164,3 +164,24 @@ def test_timeline_is_sorted_and_bounded() -> None:
     items = build_timeline(logs, [], limit=10)
     assert len(items) == 10
     assert [i.ts for i in items] == sorted(i.ts for i in items)
+
+
+def test_redelivered_event_is_not_reported_as_out_of_order() -> None:
+    """At-least-once delivery: version 2 is delivered again after version 3. An idempotent consumer
+    ignores the copy, so this is a duplicate delivery, not out-of-order processing."""
+    redelivered = sub_event(2, "SubscriptionRenewed", 2, 20).model_copy(update={"id": "e2-copy"})
+    events = [
+        sub_event(1, "SubscriptionCreated", 0, 0),
+        sub_event(2, "SubscriptionRenewed", 2, 3),
+        sub_event(3, "SubscriptionCancelled", 4, 5, effective="period_end"),
+        redelivered,
+    ]
+    obs = analyze_event_ordering(
+        events, [("subscription", "s1", {"status": "cancel_at_period_end"}, "snapshot:x")]
+    )
+    codes = {o.code for o in obs}
+    assert "OUT_OF_ORDER_PROCESSING" not in codes
+    assert "STATE_DIVERGENCE" not in codes
+    duplicate = next(o for o in obs if o.code == "DUPLICATE_DELIVERY")
+    assert duplicate.details["redelivered_versions"] == [2]
+    assert "event:e2-copy" in duplicate.evidence_ids

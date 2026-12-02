@@ -167,3 +167,29 @@ def test_retrieval_endpoint_modes(client: TestClient) -> None:
         )
         assert r.status_code == 200, r.text
         assert len(r.json()["results"]) == 3
+
+
+def test_same_refund_cannot_execute_twice_across_investigations(client: TestClient) -> None:
+    """Re-investigating an incident proposes the same refund again. Approving and executing both
+    must not refund the same duplicate payment twice: execution is keyed by the money it moves."""
+    executed = []
+    for _ in range(2):
+        investigation_id = run(client, INCIDENT_A)
+        approvals = client.get(
+            "/api/v1/approvals", params={"investigation_id": investigation_id}
+        ).json()
+        refund = next(a for a in approvals if a["action_type"] == "simulated_refund")
+        client.post(
+            f"/api/v1/approvals/{refund['id']}/decision",
+            json={"approver": "alice", "approve": True},
+        )
+        r = client.post(f"/api/v1/approvals/{refund['id']}/execute", json={"actor": "ops"})
+        assert r.status_code == 200, r.text
+        executed.append(r.json())
+
+    first, second = executed
+    assert first["status"] == "executed"
+    assert first["execution_result"]["status"] == "simulated_success"
+    assert second["status"] == "execution_failed"
+    assert second["execution_result"]["status"] == "refused"
+    assert first["id"] in second["execution_result"]["reason"]

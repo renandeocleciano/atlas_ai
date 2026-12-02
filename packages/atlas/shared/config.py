@@ -51,6 +51,7 @@ class Settings(BaseSettings):
     max_wall_seconds: int = 600
     max_supervisor_rounds: int = 2
     model_timeout_seconds: float = 60.0
+    model_max_attempts: int = Field(default=3, ge=1, le=5)  # Per call, including the first.
 
     # Worker.
     worker_poll_seconds: float = 1.0

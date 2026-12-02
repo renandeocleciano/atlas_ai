@@ -17,7 +17,7 @@ from atlas.agents.contracts import (
     InvestigationPlanOutput,
 )
 from atlas.agents.prompts import consolidate_prompt, plan_prompt, system_prompt
-from atlas.agents.runtime import WorkflowDeps, call_model
+from atlas.agents.runtime import WorkflowDeps, call_model, model_call_observer
 from atlas.agents.state import documents_from, facts_from, specialist_hypotheses
 from atlas.application.tools import invoke_tool
 from atlas.domain.investigation import WorkflowVariant
@@ -42,7 +42,11 @@ def intake(deps: WorkflowDeps, state: dict[str, Any]) -> dict[str, Any]:
     if variant is WorkflowVariant.MULTI_AGENT_RAG_CLASSIFIER and deps.classifier is not None:
         from atlas.domain.incidents import Incident
 
-        outcome = deps.classifier.classify(Incident.model_validate(record["incident"]))
+        outcome = deps.classifier.classify(
+            Incident.model_validate(record["incident"]),
+            budget=deps.budget,
+            observer=model_call_observer(deps, state["investigation_id"], "supervisor", "intake"),
+        )
         update["classification"] = outcome.model_dump(mode="json")
         update["provenance"] = [
             {"step": "classifier", "provider": outcome.backend, "model": outcome.model or "n/a"}

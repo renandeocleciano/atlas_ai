@@ -43,7 +43,10 @@ def db_url(tmp_path_factory: pytest.TempPathFactory) -> Iterator[str]:
             conn.execute(f'DROP DATABASE IF EXISTS "{name}" WITH (FORCE)')
             conn.execute(f'CREATE DATABASE "{name}"')
     except psycopg.OperationalError as exc:
-        pytest.skip(f"PostgreSQL not reachable at {admin} ({exc}); run `make up`")
+        message = f"PostgreSQL not reachable at {admin} ({exc}); run `make up`"
+        if os.environ.get("ATLAS_REQUIRE_DB") == "1":  # CI: a missing database is a failure.
+            pytest.fail(message)
+        pytest.skip(message)
 
     os.environ["ATLAS_DATABASE_URL"] = TEST_URL
     os.environ["ATLAS_MODE"] = "demo"

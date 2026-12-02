@@ -75,8 +75,10 @@ def single_agent(deps: WorkflowDeps, state: dict[str, Any]) -> dict[str, Any]:
                     kind=StatementKind.FACT,
                     statement=f.statement,
                     evidence_ids=f.supporting_evidence_ids,
-                    confidence=Confidence.HIGH,
+                    # Model-asserted, not computed: grounded in the report, never used for actions.
+                    confidence=Confidence.MEDIUM,
                     agent="single_agent",
+                    details={"source": "model_asserted"},
                 )
                 for f in output.facts
             ]

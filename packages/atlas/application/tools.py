@@ -321,7 +321,8 @@ def _search_documents(ctx: ToolContext, args: SearchDocumentsArgs) -> ToolResult
             id=c.evidence_id,
             kind=EvidenceKind.DOCUMENT,
             source=c.source_path,
-            summary=f"{c.title} § {c.section or c.chunk_index} (v{c.version})",
+            summary=f"{c.title} § {c.section or c.chunk_index} (v{c.version})"
+            + (" [superseded]" if c.status == "superseded" else ""),
             excerpt=c.content[:600],
             collected_by="retrieval",
             metadata={
@@ -331,6 +332,7 @@ def _search_documents(ctx: ToolContext, args: SearchDocumentsArgs) -> ToolResult
                 "matched_terms": c.matched_terms,
                 "doc_type": c.doc_type,
                 "flagged_instructions": c.flagged_instructions,
+                "status": c.status,
                 "query": args.query,
             },
         )

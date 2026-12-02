@@ -91,18 +91,10 @@ class CallStats:
         self.provider, self.model = result.provider, result.model
 
 
-def call_model[T: BaseModel](
-    deps: WorkflowDeps,
-    *,
-    investigation_id: str,
-    agent: str,
-    node: str,
-    request: ModelRequest,
-    schema: type[T],
-    stats: CallStats | None = None,
-) -> tuple[T, ModelResult]:
-    """Call the gateway, trace every attempt, and return the validated output."""
-    request.response_schema = schema
+def model_call_observer(
+    deps: WorkflowDeps, investigation_id: str, agent: str, node: str
+) -> Callable[[CallRecord], None]:
+    """Record every provider attempt as a ``model_call`` trace event."""
 
     def observe(record: CallRecord) -> None:
         deps.recorder.record(
@@ -127,6 +119,24 @@ def call_model[T: BaseModel](
                 },
             )
         )
+
+    return observe
+
+
+def call_model[T: BaseModel](
+    deps: WorkflowDeps,
+    *,
+    investigation_id: str,
+    agent: str,
+    node: str,
+    request: ModelRequest,
+    schema: type[T],
+    stats: CallStats | None = None,
+) -> tuple[T, ModelResult]:
+    """Call the gateway, trace every attempt, and return the validated output."""
+    request.response_schema = schema
+
+    observe = model_call_observer(deps, investigation_id, agent, node)
 
     try:
         result = deps.gateway.generate(request, budget=deps.budget, observer=observe)

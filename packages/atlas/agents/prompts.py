@@ -116,7 +116,12 @@ def consolidate_prompt(
     docs = "\n".join(
         render_untrusted(
             d["evidence_id"],
-            f"{d['title']} § {d.get('section') or ''}\n{d['excerpt']}",
+            (
+                "[SUPERSEDED: historical guidance, do not follow] "
+                if d.get("status") == "superseded"
+                else ""
+            )
+            + f"{d['title']} § {d.get('section') or ''}\n{d['excerpt']}",
             max_chars=700,
         )
         for d in documents[:8]

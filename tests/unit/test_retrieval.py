@@ -1,11 +1,12 @@
 from __future__ import annotations
 
 from pathlib import Path
+from typing import Any
 
 from atlas.application.ports import RetrievalQuery, RetrievedChunk
 from atlas.retrieval.documents import chunk_document, load_document
-from atlas.retrieval.search import Candidate, HybridSearch, reciprocal_rank_fusion
-from tests.conftest import ROOT
+from atlas.retrieval.search import Candidate, HybridSearch, NoopReranker, reciprocal_rank_fusion
+from tests.conftest import ROOT, _embed
 
 
 def chunk(cid: str) -> RetrievedChunk:
@@ -90,3 +91,26 @@ def test_injected_document_is_flagged(search: HybridSearch) -> None:
 def test_metadata_filter(search: HybridSearch) -> None:
     results = search.search(RetrievalQuery(text="lock contention", doc_types=["postmortem"], k=5))
     assert results and all(r.doc_type == "postmortem" for r in results)
+
+
+def test_superseded_guidance_never_outranks_current(chunk_store: Any) -> None:
+    """Regression for the retrieval challenge set: without demotion, the 2023 runbook (advising a
+    fresh idempotency key per retry, the cause of scenario A) outranked the current runbook."""
+    query = RetrievalQuery(text="card provider timeouts runbook retry procedure", k=10)
+    plain = HybridSearch(chunk_store, _embed, "local:hash-768", reranker=NoopReranker())
+    aware = HybridSearch(
+        chunk_store, _embed, "local:hash-768", reranker=NoopReranker(), demote_superseded=True
+    )
+    old, current = (
+        "runbooks/payments-provider-timeouts-2023.md",
+        "runbooks/payments-provider-timeouts.md",
+    )
+
+    def first(results: list[Any], path: str) -> int:
+        return next(i for i, r in enumerate(results) if r.source_path == path)
+
+    plain_results, aware_results = plain.search(query), aware.search(query)
+    assert first(plain_results, old) < first(plain_results, current)  # The problem, measured.
+    assert first(aware_results, current) < first(aware_results, old)  # Fixed, still retrievable.
+    assert {r.source_path for r in aware_results} == {r.source_path for r in plain_results}
+    assert all(r.status == "superseded" for r in aware_results if r.source_path == old)

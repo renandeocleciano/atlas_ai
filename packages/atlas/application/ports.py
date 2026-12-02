@@ -100,6 +100,8 @@ class RetrievedChunk(BaseModel):
     vector_rank: int | None
     matched_terms: list[str] = Field(default_factory=list)
     flagged_instructions: list[str] = Field(default_factory=list)
+    # Front-matter lifecycle status, e.g. "superseded". None means current.
+    status: str | None = None
 
     @property
     def evidence_id(self) -> str:
@@ -122,7 +124,18 @@ class IncidentClassifier(Protocol):
     @property
     def backend(self) -> str: ...
 
-    def classify(self, incident: Incident, context: str | None = None) -> ClassificationOutcome: ...
+    def classify(
+        self,
+        incident: Incident,
+        context: str | None = None,
+        *,
+        budget: Any = None,
+        observer: Any = None,
+    ) -> ClassificationOutcome:
+        """``budget`` and ``observer`` are the investigation's model budget and call observer, so
+        model-backed classifiers are traced and budgeted like any other call. Backends that make
+        no model calls ignore them."""
+        ...
 
 
 class CancellationProbe(Protocol):
