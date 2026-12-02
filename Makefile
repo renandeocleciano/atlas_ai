@@ -4,7 +4,7 @@ UV := uv run
 
 .PHONY: help setup up down migrate seed data api worker web dev test test-unit test-integration \
         test-e2e test-live lint typecheck format evaluate eval-rag eval-investigations \
-        ft-dataset ft-validate ft-baseline ft-train-local ft-eval-local eval-classifier-live \
+        ft-dataset ft-baseline ft-train-local ft-eval-local eval-classifier-live \
         ft-submit-openai ft-submit-vertex ft-status evaluate-live clean
 
 help:  ## Show targets

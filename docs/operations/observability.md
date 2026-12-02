@@ -14,6 +14,7 @@ dashboard's workflow graph, timeline and trace explorer read:
 | `tool_call` | tool, validated arguments, status (`ok` / `rejected` / `error`), evidence IDs returned, truncation |
 | `retrieval` | query, result chunk IDs, scores, ranks, latency |
 | `grounding` | claims accepted and rejected by grounding / critique, with the reason |
+| `budget` | a model call refused because a limit was reached: reason, task, usage and limits at that moment |
 | `state_transition` | investigation status changes (queued, running, completed, cancelled, ...) |
 | `retry` | job attempt, `resumed_from_checkpoint` |
 

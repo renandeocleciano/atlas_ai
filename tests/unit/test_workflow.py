@@ -268,9 +268,13 @@ def test_no_validation_variant_skips_critic(run_workflow: RunWorkflow) -> None:
 
 
 def test_budget_exhaustion_yields_partial_report(run_workflow: RunWorkflow) -> None:
-    final, _ = run_workflow(INCIDENT_A, budget=limits(max_model_calls=2))
+    final, recorder = run_workflow(INCIDENT_A, budget=limits(max_model_calls=2))
     report = report_of(final)
     assert report.is_partial is True
+    budget_events = [e for e in recorder.events if e.event_type == "budget"]
+    assert budget_events, "budget exhaustion must be visible in the trace"
+    assert "model call budget exhausted" in budget_events[0].payload["reason"]
+    assert budget_events[0].payload["usage"]["calls"] == 2
     assert report.confirmed_facts  # Facts do not need model calls.
     assert "budget" in report.executive_summary.lower()
 

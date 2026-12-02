@@ -28,7 +28,7 @@ from atlas.application.tracing import TraceEvent, TraceEventType
 from atlas.domain.evidence import Evidence
 from atlas.model_gateway.budget import Budget
 from atlas.model_gateway.gateway import CallRecord, ModelGateway
-from atlas.model_gateway.types import ModelRequest, ModelResult
+from atlas.model_gateway.types import BudgetExceededError, ModelRequest, ModelResult
 from atlas.shared.observability import get_logger, get_tracer
 
 log = get_logger(__name__)
@@ -128,7 +128,25 @@ def call_model[T: BaseModel](
             )
         )
 
-    result = deps.gateway.generate(request, budget=deps.budget, observer=observe)
+    try:
+        result = deps.gateway.generate(request, budget=deps.budget, observer=observe)
+    except BudgetExceededError as exc:
+        # The refused call never reaches a provider, so it leaves no model_call event; record why.
+        deps.recorder.record(
+            TraceEvent(
+                investigation_id=investigation_id,
+                event_type=TraceEventType.BUDGET,
+                node=node,
+                agent=agent,
+                status="exhausted",
+                payload={
+                    "task": request.task.value,
+                    "reason": str(exc),
+                    "usage": deps.budget.snapshot(),
+                },
+            )
+        )
+        raise
     if stats is not None:
         stats.add(result)
     assert isinstance(result.parsed, schema)

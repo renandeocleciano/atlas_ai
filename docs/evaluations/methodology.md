@@ -65,5 +65,12 @@ platform, git commit) and a JSON artifact with per-item details. `atlas eval-rep
 * **Metrics:** accuracy, macro precision/recall/F1, per-class F1, confusion matrix (with an
   `<invalid>` column), valid-output rate, severity accuracy, abstention (`needs_more_evidence`)
   accuracy, accuracy per difficulty kind, latency mean/p95, tokens, cost per classification.
+* **Abstention for TF-IDF** is a confidence-margin heuristic (top probability < 0.5 or margin
+  < 0.15), not a model trained on `needs_more_evidence`. The LLM backends learn or are prompted for
+  the label, so abstention accuracy is not like for like across backend types.
+* **Effective sample size:** each category's test examples come from a single held-out family, so
+  errors are correlated within a category. Treat per-class results as 8 family-level observations,
+  not 224 independent ones. More families per category with cross-validation over families is the
+  planned fix.
 * **Model selection:** LoRA checkpoints are selected by validation loss (validation families),
   never by test results.
