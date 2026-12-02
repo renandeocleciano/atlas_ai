@@ -1,0 +1,117 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+  Atlas palette. Deep slate-navy instead of neutral black; colour carries meaning:
+  fact = teal (observed), hypothesis = amber (inferred), recommendation = violet (proposed).
+*/
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-plex-sans);
+  --font-mono: var(--font-plex-mono);
+  --font-heading: var(--font-plex-sans);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-fact: var(--fact);
+  --color-hypothesis: var(--hypothesis);
+  --color-recommendation: var(--recommendation);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-danger: var(--danger);
+  --color-info: var(--info);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+}
+
+:root,
+.dark {
+  --background: #0e1621;
+  --foreground: #dce6f0;
+  --surface: #152131;
+  --surface-2: #1b2a3d;
+  --card: #152131;
+  --card-foreground: #dce6f0;
+  --popover: #1b2a3d;
+  --popover-foreground: #dce6f0;
+  --primary: #4fd1c5;
+  --primary-foreground: #08201d;
+  --secondary: #1b2a3d;
+  --secondary-foreground: #dce6f0;
+  --muted: #1b2a3d;
+  --muted-foreground: #8aa0b6;
+  --accent: #213349;
+  --accent-foreground: #dce6f0;
+  --destructive: #f06a6a;
+  --border: #24364a;
+  --input: #2c4058;
+  --ring: #4fd1c5;
+  --fact: #4fd1c5;
+  --hypothesis: #f2b544;
+  --recommendation: #a78bfa;
+  --ok: #5fd38d;
+  --warn: #f2b544;
+  --danger: #f06a6a;
+  --info: #6aa8f0;
+  --radius: 0.5rem;
+  color-scheme: dark;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "ss02", "tnum";
+  }
+  html {
+    @apply font-sans;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* The signature: facts have solid edges, hypotheses dashed, recommendations dotted. */
+@layer components {
+  .edge-fact {
+    border-left: 3px solid var(--fact);
+  }
+  .edge-hypothesis {
+    border-left: 3px dashed var(--hypothesis);
+  }
+  .edge-recommendation {
+    border-left: 3px dotted var(--recommendation);
+  }
+}
