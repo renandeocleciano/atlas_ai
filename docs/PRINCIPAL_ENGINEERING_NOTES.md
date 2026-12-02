@@ -56,7 +56,7 @@ fluent but wrong refund.
 | Invalid model output | One repair attempt with the validation error, then the node degrades to facts only | workflow tests with `ProgrammableProvider` |
 | Fabricated citation | Grounding drops the claim and records it as rejected | grounding tests |
 | Runaway cost or loop | Per-investigation call, token, cost and wall-clock budgets; bounded rounds and steps; partial report on exhaustion | budget tests |
-| Double execution of an approved refund | Deterministic `operation_id`, an idempotent executor, re-verification before execution | e2e approval tests |
+| Double execution of an approved refund, including across re-investigations of the same incident | Execution ledger keyed by operation target (insert-once), re-verification before execution | `test_same_refund_cannot_execute_twice_across_investigations`, `test_concurrent_execution_of_the_same_refund_runs_once` |
 | Prompt injection in logs or documents | Detection, neutralisation, no write tools, grounding, human approval | injection tests over a seeded log line and a vendor document |
 
 The crash-resume test taught me something. It originally asserted exact node-start counts (for
@@ -126,7 +126,7 @@ All numbers: [evaluations/RESULTS.md](evaluations/RESULTS.md), generated from pe
   organisations, and Vertex needs a GCP project and a bucket. The adapters, the cost confirmation and
   the registry polling exist and are unit-tested at the boundary. Inference against a tuned Vertex
   endpoint is not wired.
-* **Small synthetic data.** Four scenarios, 13 documents, 32 retrieval queries and 224 classifier test
+* **Small synthetic data.** Four scenarios, 15 documents, 47 retrieval queries (32 + 15 challenge) and 224 classifier test
   examples. Confidence intervals would be wide. The value of these evaluations is catching
   regressions and wrong design choices (the reranker), not predicting production accuracy.
 * **Analyser assumptions.** For example, one provider reference per real capture means a replayed

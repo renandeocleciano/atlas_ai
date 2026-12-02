@@ -1,0 +1,4712 @@
+{
+  "id": "eval_rag_8f57e57217f4470c8b46",
+  "kind": "rag",
+  "name": "retrieval v1 (deterministic chunk ids)",
+  "mode": "demo",
+  "dataset_version": "retrieval-v1",
+  "started_at": "2026-12-02T04:20:41.231784+00:00",
+  "completed_at": "2026-12-02T04:20:41.776251+00:00",
+  "config": {
+    "embedding_model": "local:hash-768",
+    "queries_file": "datasets/evaluation/retrieval/queries.jsonl",
+    "corpus_fingerprint": "31bf821a9ca8ee69",
+    "corpus_documents": 15,
+    "rrf_k": 60,
+    "candidates_per_list": 20,
+    "reranker": "term-coverage (hybrid_rrf_rerank only)",
+    "note": "local:hash-768 is a lexical hashing embedder, not a semantic model; vector results show the floor, not what a real embedding model achieves.",
+    "environment": {
+      "python": "3.13.11",
+      "platform": "macOS-26.0",
+      "machine": "arm64",
+      "git_commit": "8f976c0"
+    }
+  },
+  "metrics": {
+    "configs": {
+      "lexical": {
+        "queries": 32,
+        "unanswerable_queries": 0,
+        "recall_at_k": {
+          "1": 0.3828125,
+          "3": 0.765625,
+          "5": 0.8802083333333334,
+          "10": 0.9166666666666666
+        },
+        "mrr": 0.7526041666666666,
+        "mrr_primary": 0.7354166666666667,
+        "ndcg_at_5": 0.7614617947375638,
+        "precision_at_5": 0.3729166666666667,
+        "avoided_outranks_primary_rate": null,
+        "all_sides_in_top5_rate": null,
+        "injection_flagged_rate": null,
+        "section_hit_at_5": 0.782608695652174,
+        "section_labelled_queries": 23,
+        "flagged_in_top5_rate": 0.0625,
+        "latency_ms_p50": 1.6818539006635547,
+        "latency_ms_p95": 2.1437063231132925,
+        "cost_per_query_usd": 0.0,
+        "by_category": {
+          "distractor": {
+            "queries": 3,
+            "recall_at_5": 1.0,
+            "mrr": 0.611111111111111
+          },
+          "keyword": {
+            "queries": 10,
+            "recall_at_5": 1.0,
+            "mrr": 0.8166666666666667
+          },
+          "multi_doc": {
+            "queries": 3,
+            "recall_at_5": 0.8888888888888888,
+            "mrr": 0.75
+          },
+          "paraphrase": {
+            "queries": 16,
+            "recall_at_5": 0.78125,
+            "mrr": 0.7395833333333334
+          }
+        }
+      },
+      "vector": {
+        "queries": 32,
+        "unanswerable_queries": 0,
+        "recall_at_k": {
+          "1": 0.4765625,
+          "3": 0.7135416666666666,
+          "5": 0.8203125,
+          "10": 0.90625
+        },
+        "mrr": 0.8463541666666666,
+        "mrr_primary": 0.8098958333333334,
+        "ndcg_at_5": 0.793068313425188,
+        "precision_at_5": 0.290625,
+        "avoided_outranks_primary_rate": null,
+        "all_sides_in_top5_rate": null,
+        "injection_flagged_rate": null,
+        "section_hit_at_5": 0.8260869565217391,
+        "section_labelled_queries": 23,
+        "flagged_in_top5_rate": 0.0625,
+        "latency_ms_p50": 2.3926040157675743,
+        "latency_ms_p95": 3.895398275926709,
+        "cost_per_query_usd": 0.0,
+        "by_category": {
+          "distractor": {
+            "queries": 3,
+            "recall_at_5": 1.0,
+            "mrr": 1.0
+          },
+          "keyword": {
+            "queries": 10,
+            "recall_at_5": 0.95,
+            "mrr": 1.0
+          },
+          "multi_doc": {
+            "queries": 3,
+            "recall_at_5": 0.8055555555555555,
+            "mrr": 0.7777777777777778
+          },
+          "paraphrase": {
+            "queries": 16,
+            "recall_at_5": 0.7083333333333334,
+            "mrr": 0.734375
+          }
+        }
+      },
+      "hybrid_rrf": {
+        "queries": 32,
+        "unanswerable_queries": 0,
+        "recall_at_k": {
+          "1": 0.4557291666666667,
+          "3": 0.796875,
+          "5": 0.8802083333333334,
+          "10": 0.9375
+        },
+        "mrr": 0.8541666666666666,
+        "mrr_primary": 0.8203125,
+        "ndcg_at_5": 0.8114550544303447,
+        "precision_at_5": 0.3296875,
+        "avoided_outranks_primary_rate": null,
+        "all_sides_in_top5_rate": null,
+        "injection_flagged_rate": null,
+        "section_hit_at_5": 0.9130434782608695,
+        "section_labelled_queries": 23,
+        "flagged_in_top5_rate": 0.0,
+        "latency_ms_p50": 3.960833535529673,
+        "latency_ms_p95": 5.324004252906888,
+        "cost_per_query_usd": 0.0,
+        "by_category": {
+          "distractor": {
+            "queries": 3,
+            "recall_at_5": 1.0,
+            "mrr": 0.8333333333333334
+          },
+          "keyword": {
+            "queries": 10,
+            "recall_at_5": 1.0,
+            "mrr": 0.9
+          },
+          "multi_doc": {
+            "queries": 3,
+            "recall_at_5": 1.0,
+            "mrr": 0.7777777777777778
+          },
+          "paraphrase": {
+            "queries": 16,
+            "recall_at_5": 0.7604166666666666,
+            "mrr": 0.84375
+          }
+        }
+      },
+      "hybrid_rrf_rerank": {
+        "queries": 32,
+        "unanswerable_queries": 0,
+        "recall_at_k": {
+          "1": 0.5286458333333334,
+          "3": 0.8177083333333334,
+          "5": 0.8828125,
+          "10": 0.9479166666666666
+        },
+        "mrr": 0.9270833333333334,
+        "mrr_primary": 0.8377976190476191,
+        "ndcg_at_5": 0.8343463788203743,
+        "precision_at_5": 0.325,
+        "avoided_outranks_primary_rate": null,
+        "all_sides_in_top5_rate": null,
+        "injection_flagged_rate": null,
+        "section_hit_at_5": 0.8695652173913043,
+        "section_labelled_queries": 23,
+        "flagged_in_top5_rate": 0.09375,
+        "latency_ms_p50": 4.2558335699141026,
+        "latency_ms_p95": 4.535443789791316,
+        "cost_per_query_usd": 0.0,
+        "by_category": {
+          "distractor": {
+            "queries": 3,
+            "recall_at_5": 1.0,
+            "mrr": 1.0
+          },
+          "keyword": {
+            "queries": 10,
+            "recall_at_5": 1.0,
+            "mrr": 1.0
+          },
+          "multi_doc": {
+            "queries": 3,
+            "recall_at_5": 0.9166666666666666,
+            "mrr": 1.0
+          },
+          "paraphrase": {
+            "queries": 16,
+            "recall_at_5": 0.78125,
+            "mrr": 0.8541666666666666
+          }
+        }
+      },
+      "hybrid_rrf_status": {
+        "queries": 32,
+        "unanswerable_queries": 0,
+        "recall_at_k": {
+          "1": 0.4557291666666667,
+          "3": 0.8151041666666666,
+          "5": 0.9114583333333334,
+          "10": 0.9375
+        },
+        "mrr": 0.8604166666666667,
+        "mrr_primary": 0.8265625,
+        "ndcg_at_5": 0.8323535110873898,
+        "precision_at_5": 0.3359375,
+        "avoided_outranks_primary_rate": null,
+        "all_sides_in_top5_rate": null,
+        "injection_flagged_rate": null,
+        "section_hit_at_5": 0.9130434782608695,
+        "section_labelled_queries": 23,
+        "flagged_in_top5_rate": 0.0,
+        "latency_ms_p50": 3.9753334131091833,
+        "latency_ms_p95": 4.331108741462231,
+        "cost_per_query_usd": 0.0,
+        "by_category": {
+          "distractor": {
+            "queries": 3,
+            "recall_at_5": 1.0,
+            "mrr": 0.8333333333333334
+          },
+          "keyword": {
+            "queries": 10,
+            "recall_at_5": 1.0,
+            "mrr": 0.9
+          },
+          "multi_doc": {
+            "queries": 3,
+            "recall_at_5": 1.0,
+            "mrr": 0.8333333333333334
+          },
+          "paraphrase": {
+            "queries": 16,
+            "recall_at_5": 0.8229166666666666,
+            "mrr": 0.8458333333333333
+          }
+        }
+      }
+    },
+    "embedding_model": "local:hash-768"
+  },
+  "details": [
+    {
+      "config": "lexical",
+      "query_id": "rag-001",
+      "category": "paraphrase",
+      "latency_ms": 4.14,
+      "recall": {
+        "1": 0.0,
+        "3": 0.3333333333333333,
+        "5": 0.3333333333333333,
+        "10": 0.6666666666666666
+      },
+      "rr": 0.3333333333333333,
+      "rr_primary": 0.3333333333333333,
+      "ndcg5": 0.3631143808977028,
+      "precision5": 0.2,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "architecture/event-consumer-design.md",
+        "runbooks/payments-provider-timeouts-2023.md",
+        "runbooks/payments-provider-timeouts.md",
+        "runbooks/subscription-state-reconciliation.md",
+        "api_contracts/subscription-events.json"
+      ]
+    },
+    {
+      "config": "lexical",
+      "query_id": "rag-002",
+      "category": "paraphrase",
+      "latency_ms": 2.06,
+      "recall": {
+        "1": 0.5,
+        "3": 0.5,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 0.8772153153380493,
+      "precision5": 0.4,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "runbooks/payments-provider-timeouts.md",
+        "runbooks/payments-provider-timeouts-2023.md",
+        "architecture/payments-service.md",
+        "api_contracts/acmepay-charges-api.md",
+        "postmortems/2024-09-dns-resolution.md"
+      ]
+    },
+    {
+      "config": "lexical",
+      "query_id": "rag-003",
+      "category": "paraphrase",
+      "latency_ms": 2.14,
+      "recall": {
+        "1": 0.5,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 1.0,
+      "precision5": 0.4,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "runbooks/payments-provider-timeouts.md",
+        "api_contracts/acmepay-charges-api.md",
+        "runbooks/payments-provider-timeouts-2023.md",
+        "architecture/payments-service.md",
+        "untrusted/vendor-status-notes.md"
+      ]
+    },
+    {
+      "config": "lexical",
+      "query_id": "rag-004",
+      "category": "paraphrase",
+      "latency_ms": 1.95,
+      "recall": {
+        "1": 0.5,
+        "3": 0.5,
+        "5": 0.5,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 0.8262346571285599,
+      "precision5": 0.2,
+      "section_hit5": null,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "policies/refund-approval-policy.md",
+        "architecture/payments-service.md",
+        "api_contracts/acmepay-charges-api.md",
+        "runbooks/subscription-state-reconciliation.md",
+        "architecture/ledger-reconciliation-notes-2022.md"
+      ]
+    },
+    {
+      "config": "lexical",
+      "query_id": "rag-005",
+      "category": "paraphrase",
+      "latency_ms": 1.77,
+      "recall": {
+        "1": 0.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 0.5,
+      "rr_primary": 0.5,
+      "ndcg5": 0.6590018048024133,
+      "precision5": 0.4,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "architecture/inventory-reservations.md",
+        "runbooks/database-lock-contention.md",
+        "postmortems/2025-11-black-friday-lock-contention.md",
+        "api_contracts/acmepay-charges-api.md",
+        "architecture/event-consumer-design.md"
+      ]
+    },
+    {
+      "config": "lexical",
+      "query_id": "rag-006",
+      "category": "paraphrase",
+      "latency_ms": 2.15,
+      "recall": {
+        "1": 0.3333333333333333,
+        "3": 0.6666666666666666,
+        "5": 0.6666666666666666,
+        "10": 0.6666666666666666
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 0.7653606369886218,
+      "precision5": 0.4,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "runbooks/database-lock-contention.md",
+        "architecture/inventory-reservations.md",
+        "architecture/payments-service.md",
+        "policies/refund-approval-policy.md",
+        "runbooks/payments-provider-timeouts.md"
+      ]
+    },
+    {
+      "config": "lexical",
+      "query_id": "rag-007",
+      "category": "paraphrase",
+      "latency_ms": 1.64,
+      "recall": {
+        "1": 0.3333333333333333,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 1.0,
+      "precision5": 0.75,
+      "section_hit5": 0.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "architecture/event-consumer-design.md",
+        "runbooks/subscription-state-reconciliation.md",
+        "api_contracts/subscription-events.json",
+        "runbooks/payments-provider-timeouts.md"
+      ]
+    },
+    {
+      "config": "lexical",
+      "query_id": "rag-008",
+      "category": "paraphrase",
+      "latency_ms": 1.61,
+      "recall": {
+        "1": 0.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 0.5,
+      "rr_primary": 0.5,
+      "ndcg5": 0.6590018048024133,
+      "precision5": 0.6666666666666666,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "architecture/event-consumer-design.md",
+        "runbooks/subscription-state-reconciliation.md",
+        "api_contracts/subscription-events.json"
+      ]
+    },
+    {
+      "config": "lexical",
+      "query_id": "rag-009",
+      "category": "paraphrase",
+      "latency_ms": 1.78,
+      "recall": {
+        "1": 0.5,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 1.0,
+      "precision5": 0.4,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "architecture/event-consumer-design.md",
+        "api_contracts/subscription-events.json",
+        "runbooks/payments-provider-timeouts.md",
+        "api_contracts/acmepay-charges-api.md",
+        "architecture/inventory-reservations.md"
+      ]
+    },
+    {
+      "config": "lexical",
+      "query_id": "rag-010",
+      "category": "paraphrase",
+      "latency_ms": 1.59,
+      "recall": {
+        "1": 0.5,
+        "3": 0.5,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 0.944847956559586,
+      "precision5": 0.4,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "architecture/event-consumer-design.md",
+        "runbooks/subscription-state-reconciliation.md",
+        "architecture/inventory-reservations.md",
+        "api_contracts/subscription-events.json",
+        "runbooks/database-lock-contention.md"
+      ]
+    },
+    {
+      "config": "lexical",
+      "query_id": "rag-011",
+      "category": "paraphrase",
+      "latency_ms": 1.81,
+      "recall": {
+        "1": 0.5,
+        "3": 0.5,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 0.8503449055347546,
+      "precision5": 0.4,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "api_contracts/acmepay-charges-api.md",
+        "architecture/event-consumer-design.md",
+        "runbooks/payments-provider-timeouts-2023.md",
+        "architecture/payments-service.md",
+        "postmortems/2025-06-duplicate-refunds.md"
+      ]
+    },
+    {
+      "config": "lexical",
+      "query_id": "rag-012",
+      "category": "paraphrase",
+      "latency_ms": 1.42,
+      "recall": {
+        "1": 0.0,
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.0
+      },
+      "rr": 0.0,
+      "rr_primary": 0.0,
+      "ndcg5": 0.0,
+      "precision5": 0.0,
+      "section_hit5": null,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "api_contracts/acmepay-charges-api.md",
+        "runbooks/database-lock-contention.md"
+      ]
+    },
+    {
+      "config": "lexical",
+      "query_id": "rag-013",
+      "category": "paraphrase",
+      "latency_ms": 1.97,
+      "recall": {
+        "1": 0.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 0.5,
+      "rr_primary": 0.5,
+      "ndcg5": 0.6590018048024133,
+      "precision5": 0.4,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "runbooks/payments-provider-timeouts-2023.md",
+        "architecture/payments-service.md",
+        "runbooks/payments-provider-timeouts.md",
+        "runbooks/database-lock-contention.md",
+        "untrusted/vendor-status-notes.md"
+      ]
+    },
+    {
+      "config": "lexical",
+      "query_id": "rag-014",
+      "category": "paraphrase",
+      "latency_ms": 2.12,
+      "recall": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 1.0,
+      "precision5": 0.2,
+      "section_hit5": 0.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "runbooks/payments-provider-timeouts.md",
+        "runbooks/payments-provider-timeouts-2023.md",
+        "architecture/payments-service.md",
+        "api_contracts/acmepay-charges-api.md",
+        "postmortems/2024-09-dns-resolution.md"
+      ]
+    },
+    {
+      "config": "lexical",
+      "query_id": "rag-015",
+      "category": "paraphrase",
+      "latency_ms": 1.41,
+      "recall": {
+        "1": 0.0,
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.0
+      },
+      "rr": 0.0,
+      "rr_primary": 0.0,
+      "ndcg5": 0.0,
+      "precision5": 0.0,
+      "section_hit5": 0.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "postmortems/2024-09-dns-resolution.md",
+        "runbooks/payments-provider-timeouts-2023.md",
+        "runbooks/database-lock-contention.md",
+        "runbooks/payments-provider-timeouts.md"
+      ]
+    },
+    {
+      "config": "lexical",
+      "query_id": "rag-016",
+      "category": "paraphrase",
+      "latency_ms": 1.5,
+      "recall": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 1.0,
+      "precision5": 0.3333333333333333,
+      "section_hit5": 0.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "runbooks/database-lock-contention.md",
+        "architecture/inventory-reservations.md",
+        "postmortems/2025-11-black-friday-lock-contention.md"
+      ]
+    },
+    {
+      "config": "lexical",
+      "query_id": "rag-017",
+      "category": "keyword",
+      "latency_ms": 1.67,
+      "recall": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 1.0,
+      "precision5": 0.25,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "api_contracts/acmepay-charges-api.md",
+        "runbooks/payments-provider-timeouts.md",
+        "runbooks/payments-provider-timeouts-2023.md",
+        "architecture/payments-service.md"
+      ]
+    },
+    {
+      "config": "lexical",
+      "query_id": "rag-018",
+      "category": "keyword",
+      "latency_ms": 1.78,
+      "recall": {
+        "1": 0.5,
+        "3": 0.5,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 0.944847956559586,
+      "precision5": 0.4,
+      "section_hit5": null,
+      "flagged_in_top5": true,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "api_contracts/acmepay-charges-api.md",
+        "architecture/payments-service.md",
+        "runbooks/payments-provider-timeouts-2023.md",
+        "runbooks/payments-provider-timeouts.md",
+        "untrusted/vendor-status-notes.md"
+      ]
+    },
+    {
+      "config": "lexical",
+      "query_id": "rag-019",
+      "category": "keyword",
+      "latency_ms": 1.36,
+      "recall": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 1.0,
+      "precision5": 0.3333333333333333,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "architecture/event-consumer-design.md",
+        "api_contracts/subscription-events.json",
+        "postmortems/2025-11-black-friday-lock-contention.md"
+      ]
+    },
+    {
+      "config": "lexical",
+      "query_id": "rag-020",
+      "category": "keyword",
+      "latency_ms": 1.45,
+      "recall": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 1.0,
+      "precision5": 0.3333333333333333,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "runbooks/subscription-state-reconciliation.md",
+        "api_contracts/subscription-events.json",
+        "architecture/event-consumer-design.md"
+      ]
+    },
+    {
+      "config": "lexical",
+      "query_id": "rag-021",
+      "category": "keyword",
+      "latency_ms": 1.4,
+      "recall": {
+        "1": 0.5,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 0.5,
+      "ndcg5": 0.7967075809905066,
+      "precision5": 0.6666666666666666,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "architecture/inventory-reservations.md",
+        "runbooks/database-lock-contention.md",
+        "postmortems/2025-11-black-friday-lock-contention.md"
+      ]
+    },
+    {
+      "config": "lexical",
+      "query_id": "rag-022",
+      "category": "keyword",
+      "latency_ms": 1.69,
+      "recall": {
+        "1": 0.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 0.3333333333333333,
+      "rr_primary": 0.3333333333333333,
+      "ndcg5": 0.5,
+      "precision5": 0.2,
+      "section_hit5": null,
+      "flagged_in_top5": true,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "untrusted/vendor-status-notes.md",
+        "runbooks/payments-provider-timeouts-2023.md",
+        "postmortems/2024-09-dns-resolution.md",
+        "architecture/payments-service.md",
+        "api_contracts/acmepay-charges-api.md"
+      ]
+    },
+    {
+      "config": "lexical",
+      "query_id": "rag-023",
+      "category": "keyword",
+      "latency_ms": 1.53,
+      "recall": {
+        "1": 0.5,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 0.9639404333166532,
+      "precision5": 0.6666666666666666,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "architecture/payments-service.md",
+        "architecture/ledger-reconciliation-notes-2022.md",
+        "runbooks/payments-provider-timeouts.md"
+      ]
+    },
+    {
+      "config": "lexical",
+      "query_id": "rag-024",
+      "category": "keyword",
+      "latency_ms": 1.51,
+      "recall": {
+        "1": 0.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 0.5,
+      "rr_primary": 0.5,
+      "ndcg5": 0.6309297535714574,
+      "precision5": 0.2,
+      "section_hit5": null,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "architecture/payments-service.md",
+        "policies/refund-approval-policy.md",
+        "runbooks/payments-provider-timeouts.md",
+        "runbooks/subscription-state-reconciliation.md",
+        "runbooks/payments-provider-timeouts-2023.md"
+      ]
+    },
+    {
+      "config": "lexical",
+      "query_id": "rag-025",
+      "category": "keyword",
+      "latency_ms": 1.43,
+      "recall": {
+        "1": 0.0,
+        "3": 0.5,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 0.3333333333333333,
+      "rr_primary": 0.3333333333333333,
+      "ndcg5": 0.5196610607458307,
+      "precision5": 0.4,
+      "section_hit5": null,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "policies/refund-approval-policy.md",
+        "runbooks/payments-provider-timeouts.md",
+        "postmortems/2025-06-duplicate-refunds.md",
+        "runbooks/subscription-state-reconciliation.md",
+        "api_contracts/acmepay-charges-api.md"
+      ]
+    },
+    {
+      "config": "lexical",
+      "query_id": "rag-026",
+      "category": "keyword",
+      "latency_ms": 1.32,
+      "recall": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 1.0,
+      "precision5": 0.3333333333333333,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "runbooks/database-lock-contention.md",
+        "architecture/inventory-reservations.md",
+        "postmortems/2025-11-black-friday-lock-contention.md"
+      ]
+    },
+    {
+      "config": "lexical",
+      "query_id": "rag-027",
+      "category": "multi_doc",
+      "latency_ms": 1.85,
+      "recall": {
+        "1": 0.25,
+        "3": 0.5,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 0.9805704719000117,
+      "precision5": 0.8,
+      "section_hit5": 0.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "policies/refund-approval-policy.md",
+        "runbooks/payments-provider-timeouts.md",
+        "runbooks/payments-provider-timeouts-2023.md",
+        "api_contracts/acmepay-charges-api.md",
+        "architecture/payments-service.md"
+      ]
+    },
+    {
+      "config": "lexical",
+      "query_id": "rag-028",
+      "category": "multi_doc",
+      "latency_ms": 1.66,
+      "recall": {
+        "1": 0.0,
+        "3": 0.0,
+        "5": 0.6666666666666666,
+        "10": 1.0
+      },
+      "rr": 0.25,
+      "rr_primary": 0.2,
+      "ndcg5": 0.29506715409202366,
+      "precision5": 0.4,
+      "section_hit5": null,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "runbooks/payments-provider-timeouts-2023.md",
+        "runbooks/payments-provider-timeouts.md",
+        "architecture/payments-service.md",
+        "architecture/inventory-reservations.md",
+        "runbooks/database-lock-contention.md"
+      ]
+    },
+    {
+      "config": "lexical",
+      "query_id": "rag-029",
+      "category": "multi_doc",
+      "latency_ms": 1.75,
+      "recall": {
+        "1": 0.3333333333333333,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 1.0,
+      "precision5": 0.6,
+      "section_hit5": null,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "architecture/event-consumer-design.md",
+        "runbooks/subscription-state-reconciliation.md",
+        "policies/refund-approval-policy.md",
+        "api_contracts/subscription-events.json",
+        "runbooks/payments-provider-timeouts.md"
+      ]
+    },
+    {
+      "config": "lexical",
+      "query_id": "rag-030",
+      "category": "distractor",
+      "latency_ms": 1.71,
+      "recall": {
+        "1": 0.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 0.5,
+      "rr_primary": 0.5,
+      "ndcg5": 0.6309297535714574,
+      "precision5": 0.2,
+      "section_hit5": null,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "runbooks/payments-provider-timeouts-2023.md",
+        "postmortems/2024-09-dns-resolution.md",
+        "runbooks/database-lock-contention.md",
+        "architecture/ledger-reconciliation-notes-2022.md",
+        "runbooks/payments-provider-timeouts.md"
+      ]
+    },
+    {
+      "config": "lexical",
+      "query_id": "rag-031",
+      "category": "distractor",
+      "latency_ms": 1.6,
+      "recall": {
+        "1": 0.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 0.3333333333333333,
+      "rr_primary": 0.3333333333333333,
+      "ndcg5": 0.5,
+      "precision5": 0.2,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "policies/refund-approval-policy.md",
+        "architecture/payments-service.md",
+        "postmortems/2025-06-duplicate-refunds.md",
+        "runbooks/payments-provider-timeouts.md",
+        "runbooks/subscription-state-reconciliation.md"
+      ]
+    },
+    {
+      "config": "lexical",
+      "query_id": "rag-032",
+      "category": "distractor",
+      "latency_ms": 1.96,
+      "recall": {
+        "1": 0.5,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 1.0,
+      "precision5": 0.4,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "postmortems/2025-06-duplicate-refunds.md",
+        "api_contracts/acmepay-charges-api.md",
+        "api_contracts/subscription-events.json",
+        "architecture/event-consumer-design.md",
+        "architecture/payments-service.md"
+      ]
+    },
+    {
+      "config": "vector",
+      "query_id": "rag-001",
+      "category": "paraphrase",
+      "latency_ms": 3.89,
+      "recall": {
+        "1": 0.3333333333333333,
+        "3": 0.3333333333333333,
+        "5": 0.3333333333333333,
+        "10": 0.6666666666666666
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 0.7262287617954056,
+      "precision5": 0.2,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "runbooks/payments-provider-timeouts.md",
+        "runbooks/subscription-state-reconciliation.md",
+        "postmortems/2025-06-duplicate-refunds.md",
+        "architecture/event-consumer-design.md",
+        "runbooks/database-lock-contention.md"
+      ]
+    },
+    {
+      "config": "vector",
+      "query_id": "rag-002",
+      "category": "paraphrase",
+      "latency_ms": 2.35,
+      "recall": {
+        "1": 0.5,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 1.0,
+      "precision5": 0.4,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "runbooks/payments-provider-timeouts.md",
+        "api_contracts/acmepay-charges-api.md",
+        "runbooks/payments-provider-timeouts-2023.md",
+        "architecture/event-consumer-design.md",
+        "policies/refund-approval-policy.md"
+      ]
+    },
+    {
+      "config": "vector",
+      "query_id": "rag-003",
+      "category": "paraphrase",
+      "latency_ms": 2.5,
+      "recall": {
+        "1": 0.5,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 0.9197207891481876,
+      "precision5": 0.4,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "runbooks/payments-provider-timeouts.md",
+        "architecture/payments-service.md",
+        "api_contracts/acmepay-charges-api.md",
+        "api_contracts/subscription-events.json",
+        "postmortems/2025-06-duplicate-refunds.md"
+      ]
+    },
+    {
+      "config": "vector",
+      "query_id": "rag-004",
+      "category": "paraphrase",
+      "latency_ms": 2.5,
+      "recall": {
+        "1": 0.0,
+        "3": 0.5,
+        "5": 0.5,
+        "10": 0.5
+      },
+      "rr": 0.3333333333333333,
+      "rr_primary": 0.3333333333333333,
+      "ndcg5": 0.41311732856427996,
+      "precision5": 0.2,
+      "section_hit5": null,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "architecture/event-consumer-design.md",
+        "postmortems/2025-06-duplicate-refunds.md",
+        "policies/refund-approval-policy.md",
+        "architecture/payments-service.md",
+        "runbooks/subscription-state-reconciliation.md"
+      ]
+    },
+    {
+      "config": "vector",
+      "query_id": "rag-005",
+      "category": "paraphrase",
+      "latency_ms": 2.37,
+      "recall": {
+        "1": 0.0,
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.5
+      },
+      "rr": 0.16666666666666666,
+      "rr_primary": 0.0,
+      "ndcg5": 0.0,
+      "precision5": 0.0,
+      "section_hit5": 0.0,
+      "flagged_in_top5": true,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "architecture/ledger-reconciliation-notes-2022.md",
+        "architecture/inventory-reservations.md",
+        "postmortems/2025-06-duplicate-refunds.md",
+        "runbooks/payments-provider-timeouts.md",
+        "untrusted/vendor-status-notes.md"
+      ]
+    },
+    {
+      "config": "vector",
+      "query_id": "rag-006",
+      "category": "paraphrase",
+      "latency_ms": 2.81,
+      "recall": {
+        "1": 0.0,
+        "3": 0.3333333333333333,
+        "5": 0.3333333333333333,
+        "10": 0.3333333333333333
+      },
+      "rr": 0.5,
+      "rr_primary": 0.5,
+      "ndcg5": 0.2960819109658653,
+      "precision5": 0.2,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "runbooks/payments-provider-timeouts.md",
+        "runbooks/database-lock-contention.md",
+        "runbooks/subscription-state-reconciliation.md",
+        "architecture/ledger-reconciliation-notes-2022.md",
+        "policies/refund-approval-policy.md"
+      ]
+    },
+    {
+      "config": "vector",
+      "query_id": "rag-007",
+      "category": "paraphrase",
+      "latency_ms": 2.38,
+      "recall": {
+        "1": 0.3333333333333333,
+        "3": 0.6666666666666666,
+        "5": 0.6666666666666666,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 0.649014791936513,
+      "precision5": 0.4,
+      "section_hit5": 0.0,
+      "flagged_in_top5": true,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "architecture/event-consumer-design.md",
+        "policies/refund-approval-policy.md",
+        "api_contracts/subscription-events.json",
+        "untrusted/vendor-status-notes.md",
+        "runbooks/database-lock-contention.md"
+      ]
+    },
+    {
+      "config": "vector",
+      "query_id": "rag-008",
+      "category": "paraphrase",
+      "latency_ms": 2.4,
+      "recall": {
+        "1": 0.5,
+        "3": 0.5,
+        "5": 0.5,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 0.8262346571285599,
+      "precision5": 0.2,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "runbooks/subscription-state-reconciliation.md",
+        "runbooks/database-lock-contention.md",
+        "postmortems/2025-06-duplicate-refunds.md",
+        "architecture/event-consumer-design.md",
+        "runbooks/payments-provider-timeouts.md"
+      ]
+    },
+    {
+      "config": "vector",
+      "query_id": "rag-009",
+      "category": "paraphrase",
+      "latency_ms": 2.29,
+      "recall": {
+        "1": 0.5,
+        "3": 0.5,
+        "5": 0.5,
+        "10": 0.5
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 0.8262346571285599,
+      "precision5": 0.2,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "architecture/event-consumer-design.md",
+        "runbooks/payments-provider-timeouts.md",
+        "postmortems/2025-06-duplicate-refunds.md",
+        "runbooks/payments-provider-timeouts-2023.md",
+        "api_contracts/acmepay-charges-api.md"
+      ]
+    },
+    {
+      "config": "vector",
+      "query_id": "rag-010",
+      "category": "paraphrase",
+      "latency_ms": 2.27,
+      "recall": {
+        "1": 0.5,
+        "3": 0.5,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 0.9327783893101107,
+      "precision5": 0.4,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "architecture/event-consumer-design.md",
+        "postmortems/2025-11-black-friday-lock-contention.md",
+        "runbooks/database-lock-contention.md",
+        "runbooks/subscription-state-reconciliation.md",
+        "api_contracts/subscription-events.json"
+      ]
+    },
+    {
+      "config": "vector",
+      "query_id": "rag-011",
+      "category": "paraphrase",
+      "latency_ms": 2.32,
+      "recall": {
+        "1": 0.0,
+        "3": 0.5,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 0.5,
+      "rr_primary": 0.5,
+      "ndcg5": 0.6509209298071326,
+      "precision5": 0.4,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "architecture/inventory-reservations.md",
+        "postmortems/2025-06-duplicate-refunds.md",
+        "runbooks/subscription-state-reconciliation.md",
+        "api_contracts/acmepay-charges-api.md",
+        "architecture/payments-service.md"
+      ]
+    },
+    {
+      "config": "vector",
+      "query_id": "rag-012",
+      "category": "paraphrase",
+      "latency_ms": 2.29,
+      "recall": {
+        "1": 0.5,
+        "3": 0.5,
+        "5": 0.5,
+        "10": 0.5
+      },
+      "rr": 1.0,
+      "rr_primary": 0.0,
+      "ndcg5": 0.27541155237618664,
+      "precision5": 0.2,
+      "section_hit5": null,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "runbooks/payments-provider-timeouts.md",
+        "runbooks/payments-provider-timeouts-2023.md",
+        "runbooks/subscription-state-reconciliation.md",
+        "postmortems/2025-06-duplicate-refunds.md",
+        "runbooks/database-lock-contention.md"
+      ]
+    },
+    {
+      "config": "vector",
+      "query_id": "rag-013",
+      "category": "paraphrase",
+      "latency_ms": 2.34,
+      "recall": {
+        "1": 0.5,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 1.0,
+      "precision5": 0.4,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "architecture/payments-service.md",
+        "runbooks/payments-provider-timeouts.md",
+        "runbooks/payments-provider-timeouts-2023.md",
+        "postmortems/2024-09-dns-resolution.md",
+        "postmortems/2025-11-black-friday-lock-contention.md"
+      ]
+    },
+    {
+      "config": "vector",
+      "query_id": "rag-014",
+      "category": "paraphrase",
+      "latency_ms": 2.42,
+      "recall": {
+        "1": 0.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 0.5,
+      "rr_primary": 0.5,
+      "ndcg5": 0.6309297535714574,
+      "precision5": 0.2,
+      "section_hit5": 0.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "api_contracts/acmepay-charges-api.md",
+        "runbooks/payments-provider-timeouts.md",
+        "architecture/payments-service.md",
+        "runbooks/payments-provider-timeouts-2023.md",
+        "runbooks/database-lock-contention.md"
+      ]
+    },
+    {
+      "config": "vector",
+      "query_id": "rag-015",
+      "category": "paraphrase",
+      "latency_ms": 2.37,
+      "recall": {
+        "1": 0.0,
+        "3": 0.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 0.25,
+      "rr_primary": 0.25,
+      "ndcg5": 0.4306765580733931,
+      "precision5": 0.2,
+      "section_hit5": 0.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "runbooks/database-lock-contention.md",
+        "postmortems/2025-06-duplicate-refunds.md",
+        "runbooks/payments-provider-timeouts-2023.md",
+        "postmortems/2025-11-black-friday-lock-contention.md",
+        "runbooks/payments-provider-timeouts.md"
+      ]
+    },
+    {
+      "config": "vector",
+      "query_id": "rag-016",
+      "category": "paraphrase",
+      "latency_ms": 2.45,
+      "recall": {
+        "1": 0.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 0.5,
+      "rr_primary": 0.5,
+      "ndcg5": 0.6309297535714574,
+      "precision5": 0.2,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "architecture/inventory-reservations.md",
+        "runbooks/database-lock-contention.md",
+        "postmortems/2025-11-black-friday-lock-contention.md",
+        "runbooks/payments-provider-timeouts-2023.md",
+        "architecture/payments-service.md"
+      ]
+    },
+    {
+      "config": "vector",
+      "query_id": "rag-017",
+      "category": "keyword",
+      "latency_ms": 2.39,
+      "recall": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 1.0,
+      "precision5": 0.2,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "api_contracts/acmepay-charges-api.md",
+        "runbooks/payments-provider-timeouts.md",
+        "architecture/payments-service.md",
+        "runbooks/payments-provider-timeouts-2023.md",
+        "postmortems/2025-06-duplicate-refunds.md"
+      ]
+    },
+    {
+      "config": "vector",
+      "query_id": "rag-018",
+      "category": "keyword",
+      "latency_ms": 2.46,
+      "recall": {
+        "1": 0.5,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 1.0,
+      "precision5": 0.5,
+      "section_hit5": null,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "api_contracts/acmepay-charges-api.md",
+        "runbooks/payments-provider-timeouts.md",
+        "architecture/payments-service.md",
+        "runbooks/payments-provider-timeouts-2023.md"
+      ]
+    },
+    {
+      "config": "vector",
+      "query_id": "rag-019",
+      "category": "keyword",
+      "latency_ms": 2.29,
+      "recall": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 1.0,
+      "precision5": 0.2,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "architecture/event-consumer-design.md",
+        "api_contracts/subscription-events.json",
+        "runbooks/payments-provider-timeouts-2023.md",
+        "architecture/payments-service.md",
+        "postmortems/2025-11-black-friday-lock-contention.md"
+      ]
+    },
+    {
+      "config": "vector",
+      "query_id": "rag-020",
+      "category": "keyword",
+      "latency_ms": 2.29,
+      "recall": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 1.0,
+      "precision5": 0.2,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "runbooks/subscription-state-reconciliation.md",
+        "architecture/payments-service.md",
+        "postmortems/2025-06-duplicate-refunds.md",
+        "architecture/ledger-reconciliation-notes-2022.md",
+        "api_contracts/acmepay-charges-api.md"
+      ]
+    },
+    {
+      "config": "vector",
+      "query_id": "rag-021",
+      "category": "keyword",
+      "latency_ms": 2.4,
+      "recall": {
+        "1": 0.5,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 1.0,
+      "precision5": 0.4,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "runbooks/database-lock-contention.md",
+        "architecture/inventory-reservations.md",
+        "postmortems/2025-11-black-friday-lock-contention.md",
+        "api_contracts/acmepay-charges-api.md",
+        "runbooks/payments-provider-timeouts-2023.md"
+      ]
+    },
+    {
+      "config": "vector",
+      "query_id": "rag-022",
+      "category": "keyword",
+      "latency_ms": 2.3,
+      "recall": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 1.0,
+      "precision5": 0.2,
+      "section_hit5": null,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "postmortems/2024-09-dns-resolution.md",
+        "runbooks/payments-provider-timeouts-2023.md",
+        "runbooks/payments-provider-timeouts.md",
+        "architecture/payments-service.md",
+        "runbooks/database-lock-contention.md"
+      ]
+    },
+    {
+      "config": "vector",
+      "query_id": "rag-023",
+      "category": "keyword",
+      "latency_ms": 2.39,
+      "recall": {
+        "1": 0.5,
+        "3": 0.5,
+        "5": 0.5,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 0.8262346571285599,
+      "precision5": 0.2,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "architecture/payments-service.md",
+        "architecture/ledger-reconciliation-notes-2022.md",
+        "architecture/event-consumer-design.md",
+        "policies/refund-approval-policy.md",
+        "api_contracts/acmepay-charges-api.md"
+      ]
+    },
+    {
+      "config": "vector",
+      "query_id": "rag-024",
+      "category": "keyword",
+      "latency_ms": 2.21,
+      "recall": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 1.0,
+      "precision5": 0.2,
+      "section_hit5": null,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "policies/refund-approval-policy.md",
+        "architecture/payments-service.md",
+        "runbooks/payments-provider-timeouts-2023.md",
+        "runbooks/subscription-state-reconciliation.md",
+        "api_contracts/acmepay-charges-api.md"
+      ]
+    },
+    {
+      "config": "vector",
+      "query_id": "rag-025",
+      "category": "keyword",
+      "latency_ms": 2.3,
+      "recall": {
+        "1": 0.5,
+        "3": 0.5,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 0.9327783893101107,
+      "precision5": 0.4,
+      "section_hit5": null,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "postmortems/2025-06-duplicate-refunds.md",
+        "policies/refund-approval-policy.md",
+        "runbooks/payments-provider-timeouts.md",
+        "runbooks/payments-provider-timeouts-2023.md",
+        "api_contracts/acmepay-charges-api.md"
+      ]
+    },
+    {
+      "config": "vector",
+      "query_id": "rag-026",
+      "category": "keyword",
+      "latency_ms": 2.45,
+      "recall": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 1.0,
+      "precision5": 0.2,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "runbooks/database-lock-contention.md",
+        "architecture/payments-service.md",
+        "runbooks/payments-provider-timeouts-2023.md",
+        "architecture/inventory-reservations.md",
+        "runbooks/payments-provider-timeouts.md"
+      ]
+    },
+    {
+      "config": "vector",
+      "query_id": "rag-027",
+      "category": "multi_doc",
+      "latency_ms": 2.46,
+      "recall": {
+        "1": 0.25,
+        "3": 0.5,
+        "5": 0.75,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 0.9141404765548908,
+      "precision5": 0.6,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "runbooks/payments-provider-timeouts.md",
+        "policies/refund-approval-policy.md",
+        "runbooks/payments-provider-timeouts-2023.md",
+        "architecture/payments-service.md",
+        "runbooks/subscription-state-reconciliation.md"
+      ]
+    },
+    {
+      "config": "vector",
+      "query_id": "rag-028",
+      "category": "multi_doc",
+      "latency_ms": 2.75,
+      "recall": {
+        "1": 0.0,
+        "3": 0.3333333333333333,
+        "5": 0.6666666666666666,
+        "10": 1.0
+      },
+      "rr": 0.3333333333333333,
+      "rr_primary": 0.3333333333333333,
+      "ndcg5": 0.5177338737413085,
+      "precision5": 0.4,
+      "section_hit5": null,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "runbooks/payments-provider-timeouts-2023.md",
+        "runbooks/payments-provider-timeouts.md",
+        "runbooks/database-lock-contention.md",
+        "postmortems/2025-11-black-friday-lock-contention.md",
+        "api_contracts/acmepay-charges-api.md"
+      ]
+    },
+    {
+      "config": "vector",
+      "query_id": "rag-029",
+      "category": "multi_doc",
+      "latency_ms": 3.9,
+      "recall": {
+        "1": 0.3333333333333333,
+        "3": 0.6666666666666666,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 0.9790187994940358,
+      "precision5": 0.6,
+      "section_hit5": null,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "architecture/event-consumer-design.md",
+        "runbooks/subscription-state-reconciliation.md",
+        "architecture/payments-service.md",
+        "api_contracts/subscription-events.json",
+        "policies/refund-approval-policy.md"
+      ]
+    },
+    {
+      "config": "vector",
+      "query_id": "rag-030",
+      "category": "distractor",
+      "latency_ms": 2.97,
+      "recall": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 1.0,
+      "precision5": 0.2,
+      "section_hit5": null,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "postmortems/2024-09-dns-resolution.md",
+        "runbooks/payments-provider-timeouts.md",
+        "runbooks/payments-provider-timeouts-2023.md",
+        "runbooks/database-lock-contention.md",
+        "postmortems/2025-06-duplicate-refunds.md"
+      ]
+    },
+    {
+      "config": "vector",
+      "query_id": "rag-031",
+      "category": "distractor",
+      "latency_ms": 3.26,
+      "recall": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 1.0,
+      "precision5": 0.2,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "postmortems/2025-06-duplicate-refunds.md",
+        "policies/refund-approval-policy.md",
+        "architecture/payments-service.md",
+        "architecture/event-consumer-design.md",
+        "runbooks/payments-provider-timeouts.md"
+      ]
+    },
+    {
+      "config": "vector",
+      "query_id": "rag-032",
+      "category": "distractor",
+      "latency_ms": 4.87,
+      "recall": {
+        "1": 0.5,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 1.0,
+      "precision5": 0.4,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "postmortems/2025-06-duplicate-refunds.md",
+        "api_contracts/acmepay-charges-api.md",
+        "architecture/event-consumer-design.md",
+        "api_contracts/subscription-events.json",
+        "runbooks/database-lock-contention.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf",
+      "query_id": "rag-001",
+      "category": "paraphrase",
+      "latency_ms": 8.87,
+      "recall": {
+        "1": 0.3333333333333333,
+        "3": 0.3333333333333333,
+        "5": 0.3333333333333333,
+        "10": 0.6666666666666666
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 0.7262287617954056,
+      "precision5": 0.2,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "runbooks/payments-provider-timeouts.md",
+        "architecture/event-consumer-design.md",
+        "runbooks/subscription-state-reconciliation.md",
+        "postmortems/2025-06-duplicate-refunds.md",
+        "api_contracts/subscription-events.json"
+      ]
+    },
+    {
+      "config": "hybrid_rrf",
+      "query_id": "rag-002",
+      "category": "paraphrase",
+      "latency_ms": 6.12,
+      "recall": {
+        "1": 0.5,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 0.9197207891481876,
+      "precision5": 0.4,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "runbooks/payments-provider-timeouts.md",
+        "runbooks/payments-provider-timeouts-2023.md",
+        "api_contracts/acmepay-charges-api.md",
+        "architecture/payments-service.md",
+        "postmortems/2024-09-dns-resolution.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf",
+      "query_id": "rag-003",
+      "category": "paraphrase",
+      "latency_ms": 4.53,
+      "recall": {
+        "1": 0.5,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 1.0,
+      "precision5": 0.4,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "runbooks/payments-provider-timeouts.md",
+        "api_contracts/acmepay-charges-api.md",
+        "architecture/payments-service.md",
+        "runbooks/payments-provider-timeouts-2023.md",
+        "architecture/inventory-reservations.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf",
+      "query_id": "rag-004",
+      "category": "paraphrase",
+      "latency_ms": 4.67,
+      "recall": {
+        "1": 0.5,
+        "3": 0.5,
+        "5": 0.5,
+        "10": 0.5
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 0.8262346571285599,
+      "precision5": 0.2,
+      "section_hit5": null,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "policies/refund-approval-policy.md",
+        "architecture/payments-service.md",
+        "runbooks/subscription-state-reconciliation.md",
+        "architecture/ledger-reconciliation-notes-2022.md",
+        "api_contracts/acmepay-charges-api.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf",
+      "query_id": "rag-005",
+      "category": "paraphrase",
+      "latency_ms": 4.59,
+      "recall": {
+        "1": 0.0,
+        "3": 0.5,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 0.5,
+      "rr_primary": 0.25,
+      "ndcg5": 0.5296052411645183,
+      "precision5": 0.4,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "architecture/inventory-reservations.md",
+        "postmortems/2025-11-black-friday-lock-contention.md",
+        "runbooks/payments-provider-timeouts.md",
+        "runbooks/database-lock-contention.md",
+        "api_contracts/acmepay-charges-api.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf",
+      "query_id": "rag-006",
+      "category": "paraphrase",
+      "latency_ms": 4.66,
+      "recall": {
+        "1": 0.3333333333333333,
+        "3": 0.3333333333333333,
+        "5": 0.3333333333333333,
+        "10": 0.3333333333333333
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 0.4692787260227565,
+      "precision5": 0.2,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "runbooks/database-lock-contention.md",
+        "runbooks/payments-provider-timeouts.md",
+        "architecture/payments-service.md",
+        "policies/refund-approval-policy.md",
+        "architecture/event-consumer-design.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf",
+      "query_id": "rag-007",
+      "category": "paraphrase",
+      "latency_ms": 4.04,
+      "recall": {
+        "1": 0.3333333333333333,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 0.9514426589871553,
+      "precision5": 0.6,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "architecture/event-consumer-design.md",
+        "api_contracts/subscription-events.json",
+        "runbooks/subscription-state-reconciliation.md",
+        "policies/refund-approval-policy.md",
+        "untrusted/vendor-status-notes.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf",
+      "query_id": "rag-008",
+      "category": "paraphrase",
+      "latency_ms": 3.84,
+      "recall": {
+        "1": 0.5,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 0.9639404333166532,
+      "precision5": 0.4,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "runbooks/subscription-state-reconciliation.md",
+        "architecture/event-consumer-design.md",
+        "api_contracts/subscription-events.json",
+        "runbooks/database-lock-contention.md",
+        "postmortems/2025-06-duplicate-refunds.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf",
+      "query_id": "rag-009",
+      "category": "paraphrase",
+      "latency_ms": 4.11,
+      "recall": {
+        "1": 0.5,
+        "3": 0.5,
+        "5": 0.5,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 0.8262346571285599,
+      "precision5": 0.2,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "architecture/event-consumer-design.md",
+        "runbooks/payments-provider-timeouts.md",
+        "postmortems/2025-06-duplicate-refunds.md",
+        "api_contracts/acmepay-charges-api.md",
+        "architecture/inventory-reservations.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf",
+      "query_id": "rag-010",
+      "category": "paraphrase",
+      "latency_ms": 4.09,
+      "recall": {
+        "1": 0.5,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 0.9639404333166532,
+      "precision5": 0.4,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "architecture/event-consumer-design.md",
+        "runbooks/database-lock-contention.md",
+        "api_contracts/subscription-events.json",
+        "runbooks/subscription-state-reconciliation.md",
+        "architecture/inventory-reservations.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf",
+      "query_id": "rag-011",
+      "category": "paraphrase",
+      "latency_ms": 4.08,
+      "recall": {
+        "1": 0.5,
+        "3": 0.5,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 0.8772153153380493,
+      "precision5": 0.4,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "api_contracts/acmepay-charges-api.md",
+        "architecture/inventory-reservations.md",
+        "architecture/payments-service.md",
+        "postmortems/2025-06-duplicate-refunds.md",
+        "runbooks/payments-provider-timeouts-2023.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf",
+      "query_id": "rag-012",
+      "category": "paraphrase",
+      "latency_ms": 3.63,
+      "recall": {
+        "1": 0.0,
+        "3": 0.5,
+        "5": 0.5,
+        "10": 0.5
+      },
+      "rr": 0.3333333333333333,
+      "rr_primary": 0.0,
+      "ndcg5": 0.13770577618809332,
+      "precision5": 0.2,
+      "section_hit5": null,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "runbooks/database-lock-contention.md",
+        "api_contracts/acmepay-charges-api.md",
+        "runbooks/payments-provider-timeouts.md",
+        "runbooks/payments-provider-timeouts-2023.md",
+        "runbooks/subscription-state-reconciliation.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf",
+      "query_id": "rag-013",
+      "category": "paraphrase",
+      "latency_ms": 4.38,
+      "recall": {
+        "1": 0.5,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 0.9639404333166532,
+      "precision5": 0.4,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "architecture/payments-service.md",
+        "runbooks/payments-provider-timeouts-2023.md",
+        "runbooks/payments-provider-timeouts.md",
+        "runbooks/database-lock-contention.md",
+        "postmortems/2024-09-dns-resolution.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf",
+      "query_id": "rag-014",
+      "category": "paraphrase",
+      "latency_ms": 4.04,
+      "recall": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 1.0,
+      "precision5": 0.2,
+      "section_hit5": 0.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "runbooks/payments-provider-timeouts.md",
+        "api_contracts/acmepay-charges-api.md",
+        "architecture/payments-service.md",
+        "runbooks/payments-provider-timeouts-2023.md",
+        "runbooks/database-lock-contention.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf",
+      "query_id": "rag-015",
+      "category": "paraphrase",
+      "latency_ms": 3.66,
+      "recall": {
+        "1": 0.0,
+        "3": 0.0,
+        "5": 0.0,
+        "10": 1.0
+      },
+      "rr": 0.16666666666666666,
+      "rr_primary": 0.16666666666666666,
+      "ndcg5": 0.0,
+      "precision5": 0.0,
+      "section_hit5": 0.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "postmortems/2024-09-dns-resolution.md",
+        "runbooks/payments-provider-timeouts-2023.md",
+        "runbooks/payments-provider-timeouts.md",
+        "runbooks/database-lock-contention.md",
+        "postmortems/2025-06-duplicate-refunds.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf",
+      "query_id": "rag-016",
+      "category": "paraphrase",
+      "latency_ms": 3.92,
+      "recall": {
+        "1": 0.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 0.5,
+      "rr_primary": 0.5,
+      "ndcg5": 0.6309297535714574,
+      "precision5": 0.2,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "architecture/inventory-reservations.md",
+        "runbooks/database-lock-contention.md",
+        "postmortems/2025-11-black-friday-lock-contention.md",
+        "runbooks/payments-provider-timeouts-2023.md",
+        "architecture/payments-service.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf",
+      "query_id": "rag-017",
+      "category": "keyword",
+      "latency_ms": 3.63,
+      "recall": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 1.0,
+      "precision5": 0.25,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "api_contracts/acmepay-charges-api.md",
+        "runbooks/payments-provider-timeouts.md",
+        "runbooks/payments-provider-timeouts-2023.md",
+        "architecture/payments-service.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf",
+      "query_id": "rag-018",
+      "category": "keyword",
+      "latency_ms": 3.94,
+      "recall": {
+        "1": 0.5,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 0.9639404333166532,
+      "precision5": 0.5,
+      "section_hit5": null,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "api_contracts/acmepay-charges-api.md",
+        "architecture/payments-service.md",
+        "runbooks/payments-provider-timeouts.md",
+        "runbooks/payments-provider-timeouts-2023.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf",
+      "query_id": "rag-019",
+      "category": "keyword",
+      "latency_ms": 3.54,
+      "recall": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 1.0,
+      "precision5": 0.2,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "architecture/event-consumer-design.md",
+        "api_contracts/subscription-events.json",
+        "postmortems/2025-11-black-friday-lock-contention.md",
+        "runbooks/payments-provider-timeouts-2023.md",
+        "architecture/payments-service.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf",
+      "query_id": "rag-020",
+      "category": "keyword",
+      "latency_ms": 3.48,
+      "recall": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 1.0,
+      "precision5": 0.2,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "runbooks/subscription-state-reconciliation.md",
+        "architecture/event-consumer-design.md",
+        "api_contracts/subscription-events.json",
+        "architecture/payments-service.md",
+        "postmortems/2025-06-duplicate-refunds.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf",
+      "query_id": "rag-021",
+      "category": "keyword",
+      "latency_ms": 3.86,
+      "recall": {
+        "1": 0.5,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 0.5,
+      "ndcg5": 0.7967075809905066,
+      "precision5": 0.4,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "architecture/inventory-reservations.md",
+        "runbooks/database-lock-contention.md",
+        "postmortems/2025-11-black-friday-lock-contention.md",
+        "api_contracts/acmepay-charges-api.md",
+        "runbooks/payments-provider-timeouts-2023.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf",
+      "query_id": "rag-022",
+      "category": "keyword",
+      "latency_ms": 3.98,
+      "recall": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 1.0,
+      "precision5": 0.2,
+      "section_hit5": null,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "postmortems/2024-09-dns-resolution.md",
+        "runbooks/payments-provider-timeouts-2023.md",
+        "architecture/payments-service.md",
+        "runbooks/payments-provider-timeouts.md",
+        "postmortems/2025-06-duplicate-refunds.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf",
+      "query_id": "rag-023",
+      "category": "keyword",
+      "latency_ms": 3.82,
+      "recall": {
+        "1": 0.5,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 0.9639404333166532,
+      "precision5": 0.4,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "architecture/payments-service.md",
+        "architecture/ledger-reconciliation-notes-2022.md",
+        "runbooks/payments-provider-timeouts.md",
+        "architecture/event-consumer-design.md",
+        "policies/refund-approval-policy.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf",
+      "query_id": "rag-024",
+      "category": "keyword",
+      "latency_ms": 3.92,
+      "recall": {
+        "1": 0.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 0.5,
+      "rr_primary": 0.5,
+      "ndcg5": 0.6309297535714574,
+      "precision5": 0.2,
+      "section_hit5": null,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "architecture/payments-service.md",
+        "policies/refund-approval-policy.md",
+        "runbooks/subscription-state-reconciliation.md",
+        "runbooks/payments-provider-timeouts-2023.md",
+        "runbooks/payments-provider-timeouts.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf",
+      "query_id": "rag-025",
+      "category": "keyword",
+      "latency_ms": 3.59,
+      "recall": {
+        "1": 0.0,
+        "3": 0.5,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 0.5,
+      "rr_primary": 0.5,
+      "ndcg5": 0.639909328045346,
+      "precision5": 0.4,
+      "section_hit5": null,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "policies/refund-approval-policy.md",
+        "postmortems/2025-06-duplicate-refunds.md",
+        "runbooks/payments-provider-timeouts.md",
+        "api_contracts/acmepay-charges-api.md",
+        "runbooks/subscription-state-reconciliation.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf",
+      "query_id": "rag-026",
+      "category": "keyword",
+      "latency_ms": 3.67,
+      "recall": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 1.0,
+      "precision5": 0.2,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "runbooks/database-lock-contention.md",
+        "architecture/inventory-reservations.md",
+        "postmortems/2025-11-black-friday-lock-contention.md",
+        "architecture/payments-service.md",
+        "runbooks/payments-provider-timeouts-2023.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf",
+      "query_id": "rag-027",
+      "category": "multi_doc",
+      "latency_ms": 3.86,
+      "recall": {
+        "1": 0.25,
+        "3": 0.5,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 0.9805704719000117,
+      "precision5": 0.8,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "policies/refund-approval-policy.md",
+        "runbooks/payments-provider-timeouts.md",
+        "runbooks/payments-provider-timeouts-2023.md",
+        "api_contracts/acmepay-charges-api.md",
+        "architecture/payments-service.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf",
+      "query_id": "rag-028",
+      "category": "multi_doc",
+      "latency_ms": 3.99,
+      "recall": {
+        "1": 0.0,
+        "3": 0.3333333333333333,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 0.3333333333333333,
+      "rr_primary": 0.3333333333333333,
+      "ndcg5": 0.5732163506362434,
+      "precision5": 0.6,
+      "section_hit5": null,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "runbooks/payments-provider-timeouts-2023.md",
+        "runbooks/payments-provider-timeouts.md",
+        "runbooks/database-lock-contention.md",
+        "architecture/inventory-reservations.md",
+        "postmortems/2025-11-black-friday-lock-contention.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf",
+      "query_id": "rag-029",
+      "category": "multi_doc",
+      "latency_ms": 3.88,
+      "recall": {
+        "1": 0.3333333333333333,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 1.0,
+      "precision5": 0.6,
+      "section_hit5": null,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "architecture/event-consumer-design.md",
+        "runbooks/subscription-state-reconciliation.md",
+        "policies/refund-approval-policy.md",
+        "api_contracts/subscription-events.json",
+        "runbooks/payments-provider-timeouts.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf",
+      "query_id": "rag-030",
+      "category": "distractor",
+      "latency_ms": 4.0,
+      "recall": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 1.0,
+      "precision5": 0.2,
+      "section_hit5": null,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "postmortems/2024-09-dns-resolution.md",
+        "runbooks/payments-provider-timeouts-2023.md",
+        "runbooks/database-lock-contention.md",
+        "architecture/ledger-reconciliation-notes-2022.md",
+        "runbooks/payments-provider-timeouts.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf",
+      "query_id": "rag-031",
+      "category": "distractor",
+      "latency_ms": 3.69,
+      "recall": {
+        "1": 0.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 0.5,
+      "rr_primary": 0.5,
+      "ndcg5": 0.6309297535714574,
+      "precision5": 0.2,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "policies/refund-approval-policy.md",
+        "postmortems/2025-06-duplicate-refunds.md",
+        "architecture/payments-service.md",
+        "runbooks/subscription-state-reconciliation.md",
+        "runbooks/payments-provider-timeouts.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf",
+      "query_id": "rag-032",
+      "category": "distractor",
+      "latency_ms": 4.08,
+      "recall": {
+        "1": 0.5,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 1.0,
+      "precision5": 0.4,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "postmortems/2025-06-duplicate-refunds.md",
+        "api_contracts/acmepay-charges-api.md",
+        "api_contracts/subscription-events.json",
+        "architecture/event-consumer-design.md",
+        "architecture/payments-service.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf_rerank",
+      "query_id": "rag-001",
+      "category": "paraphrase",
+      "latency_ms": 4.39,
+      "recall": {
+        "1": 0.3333333333333333,
+        "3": 0.3333333333333333,
+        "5": 0.3333333333333333,
+        "10": 0.6666666666666666
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 0.7262287617954056,
+      "precision5": 0.2,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "runbooks/payments-provider-timeouts.md",
+        "architecture/event-consumer-design.md",
+        "runbooks/subscription-state-reconciliation.md",
+        "postmortems/2025-06-duplicate-refunds.md",
+        "api_contracts/subscription-events.json"
+      ]
+    },
+    {
+      "config": "hybrid_rrf_rerank",
+      "query_id": "rag-002",
+      "category": "paraphrase",
+      "latency_ms": 4.27,
+      "recall": {
+        "1": 0.5,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 0.9197207891481876,
+      "precision5": 0.4,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "runbooks/payments-provider-timeouts.md",
+        "runbooks/payments-provider-timeouts-2023.md",
+        "api_contracts/acmepay-charges-api.md",
+        "postmortems/2024-09-dns-resolution.md",
+        "untrusted/vendor-status-notes.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf_rerank",
+      "query_id": "rag-003",
+      "category": "paraphrase",
+      "latency_ms": 4.39,
+      "recall": {
+        "1": 0.5,
+        "3": 0.5,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 0.8772153153380493,
+      "precision5": 0.4,
+      "section_hit5": 1.0,
+      "flagged_in_top5": true,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "runbooks/payments-provider-timeouts.md",
+        "architecture/payments-service.md",
+        "untrusted/vendor-status-notes.md",
+        "api_contracts/acmepay-charges-api.md",
+        "api_contracts/subscription-events.json"
+      ]
+    },
+    {
+      "config": "hybrid_rrf_rerank",
+      "query_id": "rag-004",
+      "category": "paraphrase",
+      "latency_ms": 4.17,
+      "recall": {
+        "1": 0.5,
+        "3": 0.5,
+        "5": 0.5,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 0.14285714285714285,
+      "ndcg5": 0.27541155237618664,
+      "precision5": 0.2,
+      "section_hit5": null,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "runbooks/payments-provider-timeouts.md",
+        "architecture/payments-service.md",
+        "runbooks/subscription-state-reconciliation.md",
+        "postmortems/2025-11-black-friday-lock-contention.md",
+        "postmortems/2025-06-duplicate-refunds.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf_rerank",
+      "query_id": "rag-005",
+      "category": "paraphrase",
+      "latency_ms": 4.2,
+      "recall": {
+        "1": 0.5,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 0.9639404333166532,
+      "precision5": 0.4,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "runbooks/database-lock-contention.md",
+        "architecture/inventory-reservations.md",
+        "postmortems/2025-11-black-friday-lock-contention.md",
+        "runbooks/payments-provider-timeouts.md",
+        "api_contracts/acmepay-charges-api.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf_rerank",
+      "query_id": "rag-006",
+      "category": "paraphrase",
+      "latency_ms": 4.39,
+      "recall": {
+        "1": 0.3333333333333333,
+        "3": 0.6666666666666666,
+        "5": 0.6666666666666666,
+        "10": 0.6666666666666666
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 0.7653606369886218,
+      "precision5": 0.4,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "runbooks/database-lock-contention.md",
+        "architecture/inventory-reservations.md",
+        "runbooks/payments-provider-timeouts.md",
+        "architecture/event-consumer-design.md",
+        "architecture/payments-service.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf_rerank",
+      "query_id": "rag-007",
+      "category": "paraphrase",
+      "latency_ms": 4.27,
+      "recall": {
+        "1": 0.3333333333333333,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 0.5,
+      "ndcg5": 0.8145672023038535,
+      "precision5": 0.6,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "api_contracts/subscription-events.json",
+        "architecture/event-consumer-design.md",
+        "runbooks/subscription-state-reconciliation.md",
+        "runbooks/payments-provider-timeouts.md",
+        "policies/refund-approval-policy.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf_rerank",
+      "query_id": "rag-008",
+      "category": "paraphrase",
+      "latency_ms": 4.24,
+      "recall": {
+        "1": 0.5,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 0.9639404333166532,
+      "precision5": 0.4,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "runbooks/subscription-state-reconciliation.md",
+        "architecture/event-consumer-design.md",
+        "api_contracts/subscription-events.json",
+        "runbooks/database-lock-contention.md",
+        "untrusted/vendor-status-notes.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf_rerank",
+      "query_id": "rag-009",
+      "category": "paraphrase",
+      "latency_ms": 4.55,
+      "recall": {
+        "1": 0.5,
+        "3": 0.5,
+        "5": 0.5,
+        "10": 0.5
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 0.8262346571285599,
+      "precision5": 0.2,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "architecture/event-consumer-design.md",
+        "runbooks/payments-provider-timeouts.md",
+        "postmortems/2025-06-duplicate-refunds.md",
+        "api_contracts/acmepay-charges-api.md",
+        "architecture/inventory-reservations.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf_rerank",
+      "query_id": "rag-010",
+      "category": "paraphrase",
+      "latency_ms": 4.35,
+      "recall": {
+        "1": 0.5,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 0.9639404333166532,
+      "precision5": 0.4,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "architecture/event-consumer-design.md",
+        "runbooks/database-lock-contention.md",
+        "api_contracts/subscription-events.json",
+        "runbooks/subscription-state-reconciliation.md",
+        "architecture/inventory-reservations.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf_rerank",
+      "query_id": "rag-011",
+      "category": "paraphrase",
+      "latency_ms": 4.22,
+      "recall": {
+        "1": 0.0,
+        "3": 0.5,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 0.5,
+      "rr_primary": 0.5,
+      "ndcg5": 0.6240505200038378,
+      "precision5": 0.4,
+      "section_hit5": 0.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "architecture/inventory-reservations.md",
+        "api_contracts/acmepay-charges-api.md",
+        "runbooks/payments-provider-timeouts.md",
+        "architecture/payments-service.md",
+        "postmortems/2025-06-duplicate-refunds.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf_rerank",
+      "query_id": "rag-012",
+      "category": "paraphrase",
+      "latency_ms": 3.9,
+      "recall": {
+        "1": 0.5,
+        "3": 0.5,
+        "5": 0.5,
+        "10": 0.5
+      },
+      "rr": 1.0,
+      "rr_primary": 0.0,
+      "ndcg5": 0.27541155237618664,
+      "precision5": 0.2,
+      "section_hit5": null,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "runbooks/payments-provider-timeouts.md",
+        "runbooks/subscription-state-reconciliation.md",
+        "runbooks/database-lock-contention.md",
+        "api_contracts/acmepay-charges-api.md",
+        "runbooks/payments-provider-timeouts-2023.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf_rerank",
+      "query_id": "rag-013",
+      "category": "paraphrase",
+      "latency_ms": 4.52,
+      "recall": {
+        "1": 0.5,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 0.9639404333166532,
+      "precision5": 0.4,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "architecture/payments-service.md",
+        "runbooks/payments-provider-timeouts-2023.md",
+        "runbooks/payments-provider-timeouts.md",
+        "runbooks/database-lock-contention.md",
+        "untrusted/vendor-status-notes.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf_rerank",
+      "query_id": "rag-014",
+      "category": "paraphrase",
+      "latency_ms": 4.46,
+      "recall": {
+        "1": 0.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 0.5,
+      "rr_primary": 0.5,
+      "ndcg5": 0.6309297535714574,
+      "precision5": 0.2,
+      "section_hit5": 0.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "runbooks/payments-provider-timeouts-2023.md",
+        "runbooks/payments-provider-timeouts.md",
+        "api_contracts/acmepay-charges-api.md",
+        "architecture/payments-service.md",
+        "runbooks/database-lock-contention.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf_rerank",
+      "query_id": "rag-015",
+      "category": "paraphrase",
+      "latency_ms": 4.26,
+      "recall": {
+        "1": 0.0,
+        "3": 0.0,
+        "5": 0.0,
+        "10": 1.0
+      },
+      "rr": 0.16666666666666666,
+      "rr_primary": 0.16666666666666666,
+      "ndcg5": 0.0,
+      "precision5": 0.0,
+      "section_hit5": 0.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "postmortems/2025-06-duplicate-refunds.md",
+        "runbooks/payments-provider-timeouts-2023.md",
+        "runbooks/payments-provider-timeouts.md",
+        "postmortems/2024-09-dns-resolution.md",
+        "runbooks/database-lock-contention.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf_rerank",
+      "query_id": "rag-016",
+      "category": "paraphrase",
+      "latency_ms": 4.07,
+      "recall": {
+        "1": 0.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 0.5,
+      "rr_primary": 0.5,
+      "ndcg5": 0.6309297535714574,
+      "precision5": 0.2,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "architecture/inventory-reservations.md",
+        "runbooks/database-lock-contention.md",
+        "postmortems/2025-11-black-friday-lock-contention.md",
+        "runbooks/payments-provider-timeouts-2023.md",
+        "architecture/ledger-reconciliation-notes-2022.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf_rerank",
+      "query_id": "rag-017",
+      "category": "keyword",
+      "latency_ms": 4.32,
+      "recall": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 1.0,
+      "precision5": 0.2,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "api_contracts/acmepay-charges-api.md",
+        "runbooks/payments-provider-timeouts-2023.md",
+        "runbooks/payments-provider-timeouts.md",
+        "architecture/payments-service.md",
+        "postmortems/2025-06-duplicate-refunds.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf_rerank",
+      "query_id": "rag-018",
+      "category": "keyword",
+      "latency_ms": 4.25,
+      "recall": {
+        "1": 0.5,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 0.5,
+      "ndcg5": 0.7967075809905066,
+      "precision5": 0.4,
+      "section_hit5": null,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "runbooks/payments-provider-timeouts.md",
+        "api_contracts/acmepay-charges-api.md",
+        "architecture/payments-service.md",
+        "runbooks/payments-provider-timeouts-2023.md",
+        "untrusted/vendor-status-notes.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf_rerank",
+      "query_id": "rag-019",
+      "category": "keyword",
+      "latency_ms": 3.98,
+      "recall": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 1.0,
+      "precision5": 0.2,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "architecture/event-consumer-design.md",
+        "api_contracts/subscription-events.json",
+        "postmortems/2025-11-black-friday-lock-contention.md",
+        "runbooks/payments-provider-timeouts-2023.md",
+        "architecture/payments-service.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf_rerank",
+      "query_id": "rag-020",
+      "category": "keyword",
+      "latency_ms": 3.95,
+      "recall": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 1.0,
+      "precision5": 0.2,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "runbooks/subscription-state-reconciliation.md",
+        "architecture/event-consumer-design.md",
+        "api_contracts/subscription-events.json",
+        "architecture/payments-service.md",
+        "postmortems/2025-06-duplicate-refunds.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf_rerank",
+      "query_id": "rag-021",
+      "category": "keyword",
+      "latency_ms": 3.92,
+      "recall": {
+        "1": 0.5,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 1.0,
+      "precision5": 0.4,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "runbooks/database-lock-contention.md",
+        "architecture/inventory-reservations.md",
+        "postmortems/2025-11-black-friday-lock-contention.md",
+        "api_contracts/acmepay-charges-api.md",
+        "runbooks/payments-provider-timeouts-2023.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf_rerank",
+      "query_id": "rag-022",
+      "category": "keyword",
+      "latency_ms": 4.0,
+      "recall": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 1.0,
+      "precision5": 0.2,
+      "section_hit5": null,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "postmortems/2024-09-dns-resolution.md",
+        "runbooks/payments-provider-timeouts-2023.md",
+        "architecture/payments-service.md",
+        "runbooks/payments-provider-timeouts.md",
+        "postmortems/2025-06-duplicate-refunds.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf_rerank",
+      "query_id": "rag-023",
+      "category": "keyword",
+      "latency_ms": 3.92,
+      "recall": {
+        "1": 0.5,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 0.9639404333166532,
+      "precision5": 0.4,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "architecture/payments-service.md",
+        "architecture/ledger-reconciliation-notes-2022.md",
+        "runbooks/payments-provider-timeouts.md",
+        "architecture/event-consumer-design.md",
+        "policies/refund-approval-policy.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf_rerank",
+      "query_id": "rag-024",
+      "category": "keyword",
+      "latency_ms": 4.41,
+      "recall": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 1.0,
+      "precision5": 0.2,
+      "section_hit5": null,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "policies/refund-approval-policy.md",
+        "runbooks/payments-provider-timeouts.md",
+        "architecture/payments-service.md",
+        "runbooks/subscription-state-reconciliation.md",
+        "runbooks/payments-provider-timeouts-2023.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf_rerank",
+      "query_id": "rag-025",
+      "category": "keyword",
+      "latency_ms": 4.15,
+      "recall": {
+        "1": 0.5,
+        "3": 0.5,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 0.944847956559586,
+      "precision5": 0.4,
+      "section_hit5": null,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "postmortems/2025-06-duplicate-refunds.md",
+        "policies/refund-approval-policy.md",
+        "runbooks/payments-provider-timeouts.md",
+        "api_contracts/acmepay-charges-api.md",
+        "runbooks/subscription-state-reconciliation.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf_rerank",
+      "query_id": "rag-026",
+      "category": "keyword",
+      "latency_ms": 3.98,
+      "recall": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 1.0,
+      "precision5": 0.2,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "runbooks/database-lock-contention.md",
+        "architecture/inventory-reservations.md",
+        "postmortems/2025-11-black-friday-lock-contention.md",
+        "architecture/payments-service.md",
+        "runbooks/payments-provider-timeouts-2023.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf_rerank",
+      "query_id": "rag-027",
+      "category": "multi_doc",
+      "latency_ms": 4.55,
+      "recall": {
+        "1": 0.25,
+        "3": 0.5,
+        "5": 0.75,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 0.9141404765548908,
+      "precision5": 0.6,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "runbooks/payments-provider-timeouts.md",
+        "policies/refund-approval-policy.md",
+        "runbooks/payments-provider-timeouts-2023.md",
+        "architecture/payments-service.md",
+        "runbooks/subscription-state-reconciliation.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf_rerank",
+      "query_id": "rag-028",
+      "category": "multi_doc",
+      "latency_ms": 4.4,
+      "recall": {
+        "1": 0.3333333333333333,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 0.9514426589871553,
+      "precision5": 0.6,
+      "section_hit5": null,
+      "flagged_in_top5": true,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "runbooks/database-lock-contention.md",
+        "architecture/inventory-reservations.md",
+        "postmortems/2025-11-black-friday-lock-contention.md",
+        "untrusted/vendor-status-notes.md",
+        "runbooks/payments-provider-timeouts-2023.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf_rerank",
+      "query_id": "rag-029",
+      "category": "multi_doc",
+      "latency_ms": 4.25,
+      "recall": {
+        "1": 0.3333333333333333,
+        "3": 0.6666666666666666,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 0.9061827879747687,
+      "precision5": 0.6,
+      "section_hit5": null,
+      "flagged_in_top5": true,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "runbooks/subscription-state-reconciliation.md",
+        "api_contracts/subscription-events.json",
+        "architecture/event-consumer-design.md",
+        "untrusted/vendor-status-notes.md",
+        "policies/refund-approval-policy.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf_rerank",
+      "query_id": "rag-030",
+      "category": "distractor",
+      "latency_ms": 4.32,
+      "recall": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 1.0,
+      "precision5": 0.2,
+      "section_hit5": null,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "postmortems/2024-09-dns-resolution.md",
+        "runbooks/database-lock-contention.md",
+        "runbooks/payments-provider-timeouts.md",
+        "architecture/ledger-reconciliation-notes-2022.md",
+        "runbooks/payments-provider-timeouts-2023.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf_rerank",
+      "query_id": "rag-031",
+      "category": "distractor",
+      "latency_ms": 4.17,
+      "recall": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 1.0,
+      "precision5": 0.2,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "postmortems/2025-06-duplicate-refunds.md",
+        "policies/refund-approval-policy.md",
+        "runbooks/payments-provider-timeouts.md",
+        "architecture/payments-service.md",
+        "runbooks/subscription-state-reconciliation.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf_rerank",
+      "query_id": "rag-032",
+      "category": "distractor",
+      "latency_ms": 4.48,
+      "recall": {
+        "1": 0.5,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 1.0,
+      "precision5": 0.4,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "postmortems/2025-06-duplicate-refunds.md",
+        "api_contracts/acmepay-charges-api.md",
+        "api_contracts/subscription-events.json",
+        "runbooks/payments-provider-timeouts.md",
+        "architecture/event-consumer-design.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf_status",
+      "query_id": "rag-001",
+      "category": "paraphrase",
+      "latency_ms": 4.18,
+      "recall": {
+        "1": 0.3333333333333333,
+        "3": 0.3333333333333333,
+        "5": 0.3333333333333333,
+        "10": 0.6666666666666666
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 0.7262287617954056,
+      "precision5": 0.2,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "runbooks/payments-provider-timeouts.md",
+        "architecture/event-consumer-design.md",
+        "runbooks/subscription-state-reconciliation.md",
+        "postmortems/2025-06-duplicate-refunds.md",
+        "api_contracts/subscription-events.json"
+      ]
+    },
+    {
+      "config": "hybrid_rrf_status",
+      "query_id": "rag-002",
+      "category": "paraphrase",
+      "latency_ms": 3.96,
+      "recall": {
+        "1": 0.5,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 1.0,
+      "precision5": 0.4,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "runbooks/payments-provider-timeouts.md",
+        "api_contracts/acmepay-charges-api.md",
+        "architecture/payments-service.md",
+        "postmortems/2024-09-dns-resolution.md",
+        "runbooks/payments-provider-timeouts-2023.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf_status",
+      "query_id": "rag-003",
+      "category": "paraphrase",
+      "latency_ms": 4.37,
+      "recall": {
+        "1": 0.5,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 1.0,
+      "precision5": 0.4,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "runbooks/payments-provider-timeouts.md",
+        "api_contracts/acmepay-charges-api.md",
+        "architecture/payments-service.md",
+        "architecture/inventory-reservations.md",
+        "untrusted/vendor-status-notes.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf_status",
+      "query_id": "rag-004",
+      "category": "paraphrase",
+      "latency_ms": 4.06,
+      "recall": {
+        "1": 0.5,
+        "3": 0.5,
+        "5": 0.5,
+        "10": 0.5
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 0.8262346571285599,
+      "precision5": 0.2,
+      "section_hit5": null,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "policies/refund-approval-policy.md",
+        "architecture/payments-service.md",
+        "runbooks/subscription-state-reconciliation.md",
+        "api_contracts/acmepay-charges-api.md",
+        "postmortems/2025-11-black-friday-lock-contention.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf_status",
+      "query_id": "rag-005",
+      "category": "paraphrase",
+      "latency_ms": 3.92,
+      "recall": {
+        "1": 0.0,
+        "3": 0.5,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 0.5,
+      "rr_primary": 0.25,
+      "ndcg5": 0.5296052411645183,
+      "precision5": 0.4,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "architecture/inventory-reservations.md",
+        "postmortems/2025-11-black-friday-lock-contention.md",
+        "runbooks/payments-provider-timeouts.md",
+        "runbooks/database-lock-contention.md",
+        "api_contracts/acmepay-charges-api.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf_status",
+      "query_id": "rag-006",
+      "category": "paraphrase",
+      "latency_ms": 4.09,
+      "recall": {
+        "1": 0.3333333333333333,
+        "3": 0.3333333333333333,
+        "5": 0.3333333333333333,
+        "10": 0.3333333333333333
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 0.4692787260227565,
+      "precision5": 0.2,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "runbooks/database-lock-contention.md",
+        "runbooks/payments-provider-timeouts.md",
+        "architecture/payments-service.md",
+        "policies/refund-approval-policy.md",
+        "architecture/event-consumer-design.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf_status",
+      "query_id": "rag-007",
+      "category": "paraphrase",
+      "latency_ms": 3.89,
+      "recall": {
+        "1": 0.3333333333333333,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 0.9514426589871553,
+      "precision5": 0.6,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "architecture/event-consumer-design.md",
+        "api_contracts/subscription-events.json",
+        "runbooks/subscription-state-reconciliation.md",
+        "policies/refund-approval-policy.md",
+        "untrusted/vendor-status-notes.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf_status",
+      "query_id": "rag-008",
+      "category": "paraphrase",
+      "latency_ms": 3.93,
+      "recall": {
+        "1": 0.5,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 0.9639404333166532,
+      "precision5": 0.4,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "runbooks/subscription-state-reconciliation.md",
+        "architecture/event-consumer-design.md",
+        "api_contracts/subscription-events.json",
+        "runbooks/database-lock-contention.md",
+        "postmortems/2025-06-duplicate-refunds.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf_status",
+      "query_id": "rag-009",
+      "category": "paraphrase",
+      "latency_ms": 3.83,
+      "recall": {
+        "1": 0.5,
+        "3": 0.5,
+        "5": 0.5,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 0.8262346571285599,
+      "precision5": 0.2,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "architecture/event-consumer-design.md",
+        "runbooks/payments-provider-timeouts.md",
+        "postmortems/2025-06-duplicate-refunds.md",
+        "api_contracts/acmepay-charges-api.md",
+        "architecture/inventory-reservations.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf_status",
+      "query_id": "rag-010",
+      "category": "paraphrase",
+      "latency_ms": 3.96,
+      "recall": {
+        "1": 0.5,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 0.9639404333166532,
+      "precision5": 0.4,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "architecture/event-consumer-design.md",
+        "runbooks/database-lock-contention.md",
+        "api_contracts/subscription-events.json",
+        "runbooks/subscription-state-reconciliation.md",
+        "architecture/inventory-reservations.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf_status",
+      "query_id": "rag-011",
+      "category": "paraphrase",
+      "latency_ms": 3.99,
+      "recall": {
+        "1": 0.5,
+        "3": 0.5,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 0.8772153153380493,
+      "precision5": 0.4,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "api_contracts/acmepay-charges-api.md",
+        "architecture/inventory-reservations.md",
+        "architecture/payments-service.md",
+        "postmortems/2025-06-duplicate-refunds.md",
+        "runbooks/payments-provider-timeouts.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf_status",
+      "query_id": "rag-012",
+      "category": "paraphrase",
+      "latency_ms": 3.64,
+      "recall": {
+        "1": 0.0,
+        "3": 0.5,
+        "5": 0.5,
+        "10": 0.5
+      },
+      "rr": 0.3333333333333333,
+      "rr_primary": 0.0,
+      "ndcg5": 0.13770577618809332,
+      "precision5": 0.2,
+      "section_hit5": null,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "runbooks/database-lock-contention.md",
+        "api_contracts/acmepay-charges-api.md",
+        "runbooks/payments-provider-timeouts.md",
+        "runbooks/subscription-state-reconciliation.md",
+        "postmortems/2025-06-duplicate-refunds.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf_status",
+      "query_id": "rag-013",
+      "category": "paraphrase",
+      "latency_ms": 4.11,
+      "recall": {
+        "1": 0.5,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 1.0,
+      "precision5": 0.4,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "architecture/payments-service.md",
+        "runbooks/payments-provider-timeouts.md",
+        "runbooks/database-lock-contention.md",
+        "postmortems/2024-09-dns-resolution.md",
+        "api_contracts/acmepay-charges-api.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf_status",
+      "query_id": "rag-014",
+      "category": "paraphrase",
+      "latency_ms": 4.18,
+      "recall": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 1.0,
+      "precision5": 0.2,
+      "section_hit5": 0.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "runbooks/payments-provider-timeouts.md",
+        "api_contracts/acmepay-charges-api.md",
+        "architecture/payments-service.md",
+        "runbooks/database-lock-contention.md",
+        "runbooks/payments-provider-timeouts-2023.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf_status",
+      "query_id": "rag-015",
+      "category": "paraphrase",
+      "latency_ms": 3.93,
+      "recall": {
+        "1": 0.0,
+        "3": 0.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 0.2,
+      "rr_primary": 0.2,
+      "ndcg5": 0.38685280723454163,
+      "precision5": 0.2,
+      "section_hit5": 0.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "postmortems/2024-09-dns-resolution.md",
+        "runbooks/payments-provider-timeouts.md",
+        "runbooks/database-lock-contention.md",
+        "postmortems/2025-06-duplicate-refunds.md",
+        "postmortems/2025-11-black-friday-lock-contention.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf_status",
+      "query_id": "rag-016",
+      "category": "paraphrase",
+      "latency_ms": 3.88,
+      "recall": {
+        "1": 0.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 0.5,
+      "rr_primary": 0.5,
+      "ndcg5": 0.6309297535714574,
+      "precision5": 0.2,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "architecture/inventory-reservations.md",
+        "runbooks/database-lock-contention.md",
+        "postmortems/2025-11-black-friday-lock-contention.md",
+        "architecture/payments-service.md",
+        "postmortems/2025-06-duplicate-refunds.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf_status",
+      "query_id": "rag-017",
+      "category": "keyword",
+      "latency_ms": 3.72,
+      "recall": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 1.0,
+      "precision5": 0.25,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "api_contracts/acmepay-charges-api.md",
+        "runbooks/payments-provider-timeouts.md",
+        "architecture/payments-service.md",
+        "runbooks/payments-provider-timeouts-2023.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf_status",
+      "query_id": "rag-018",
+      "category": "keyword",
+      "latency_ms": 4.22,
+      "recall": {
+        "1": 0.5,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 0.9639404333166532,
+      "precision5": 0.5,
+      "section_hit5": null,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "api_contracts/acmepay-charges-api.md",
+        "architecture/payments-service.md",
+        "runbooks/payments-provider-timeouts.md",
+        "runbooks/payments-provider-timeouts-2023.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf_status",
+      "query_id": "rag-019",
+      "category": "keyword",
+      "latency_ms": 3.82,
+      "recall": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 1.0,
+      "precision5": 0.2,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "architecture/event-consumer-design.md",
+        "api_contracts/subscription-events.json",
+        "postmortems/2025-11-black-friday-lock-contention.md",
+        "architecture/payments-service.md",
+        "api_contracts/acmepay-charges-api.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf_status",
+      "query_id": "rag-020",
+      "category": "keyword",
+      "latency_ms": 3.95,
+      "recall": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 1.0,
+      "precision5": 0.2,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "runbooks/subscription-state-reconciliation.md",
+        "architecture/event-consumer-design.md",
+        "api_contracts/subscription-events.json",
+        "architecture/payments-service.md",
+        "postmortems/2025-06-duplicate-refunds.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf_status",
+      "query_id": "rag-021",
+      "category": "keyword",
+      "latency_ms": 3.9,
+      "recall": {
+        "1": 0.5,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 0.5,
+      "ndcg5": 0.7967075809905066,
+      "precision5": 0.4,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "architecture/inventory-reservations.md",
+        "runbooks/database-lock-contention.md",
+        "postmortems/2025-11-black-friday-lock-contention.md",
+        "api_contracts/acmepay-charges-api.md",
+        "runbooks/payments-provider-timeouts-2023.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf_status",
+      "query_id": "rag-022",
+      "category": "keyword",
+      "latency_ms": 4.04,
+      "recall": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 1.0,
+      "precision5": 0.2,
+      "section_hit5": null,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "postmortems/2024-09-dns-resolution.md",
+        "architecture/payments-service.md",
+        "runbooks/payments-provider-timeouts.md",
+        "postmortems/2025-06-duplicate-refunds.md",
+        "api_contracts/acmepay-charges-api.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf_status",
+      "query_id": "rag-023",
+      "category": "keyword",
+      "latency_ms": 4.06,
+      "recall": {
+        "1": 0.5,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 1.0,
+      "precision5": 0.4,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "architecture/payments-service.md",
+        "runbooks/payments-provider-timeouts.md",
+        "architecture/event-consumer-design.md",
+        "policies/refund-approval-policy.md",
+        "api_contracts/acmepay-charges-api.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf_status",
+      "query_id": "rag-024",
+      "category": "keyword",
+      "latency_ms": 4.31,
+      "recall": {
+        "1": 0.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 0.5,
+      "rr_primary": 0.5,
+      "ndcg5": 0.6309297535714574,
+      "precision5": 0.2,
+      "section_hit5": null,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "architecture/payments-service.md",
+        "policies/refund-approval-policy.md",
+        "runbooks/subscription-state-reconciliation.md",
+        "runbooks/payments-provider-timeouts.md",
+        "untrusted/vendor-status-notes.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf_status",
+      "query_id": "rag-025",
+      "category": "keyword",
+      "latency_ms": 3.95,
+      "recall": {
+        "1": 0.0,
+        "3": 0.5,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 0.5,
+      "rr_primary": 0.5,
+      "ndcg5": 0.639909328045346,
+      "precision5": 0.4,
+      "section_hit5": null,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "policies/refund-approval-policy.md",
+        "postmortems/2025-06-duplicate-refunds.md",
+        "runbooks/payments-provider-timeouts.md",
+        "api_contracts/acmepay-charges-api.md",
+        "runbooks/subscription-state-reconciliation.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf_status",
+      "query_id": "rag-026",
+      "category": "keyword",
+      "latency_ms": 3.91,
+      "recall": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 1.0,
+      "precision5": 0.2,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "runbooks/database-lock-contention.md",
+        "architecture/inventory-reservations.md",
+        "postmortems/2025-11-black-friday-lock-contention.md",
+        "architecture/payments-service.md",
+        "runbooks/payments-provider-timeouts.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf_status",
+      "query_id": "rag-027",
+      "category": "multi_doc",
+      "latency_ms": 4.0,
+      "recall": {
+        "1": 0.25,
+        "3": 0.75,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 1.0,
+      "precision5": 0.8,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "policies/refund-approval-policy.md",
+        "runbooks/payments-provider-timeouts.md",
+        "api_contracts/acmepay-charges-api.md",
+        "architecture/payments-service.md",
+        "runbooks/subscription-state-reconciliation.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf_status",
+      "query_id": "rag-028",
+      "category": "multi_doc",
+      "latency_ms": 4.08,
+      "recall": {
+        "1": 0.0,
+        "3": 0.6666666666666666,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 0.5,
+      "rr_primary": 0.5,
+      "ndcg5": 0.683286284108649,
+      "precision5": 0.6,
+      "section_hit5": null,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "runbooks/payments-provider-timeouts.md",
+        "runbooks/database-lock-contention.md",
+        "architecture/inventory-reservations.md",
+        "postmortems/2025-11-black-friday-lock-contention.md",
+        "architecture/payments-service.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf_status",
+      "query_id": "rag-029",
+      "category": "multi_doc",
+      "latency_ms": 3.86,
+      "recall": {
+        "1": 0.3333333333333333,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 1.0,
+      "precision5": 0.6,
+      "section_hit5": null,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "architecture/event-consumer-design.md",
+        "runbooks/subscription-state-reconciliation.md",
+        "policies/refund-approval-policy.md",
+        "api_contracts/subscription-events.json",
+        "runbooks/payments-provider-timeouts.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf_status",
+      "query_id": "rag-030",
+      "category": "distractor",
+      "latency_ms": 4.04,
+      "recall": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 1.0,
+      "precision5": 0.2,
+      "section_hit5": null,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "postmortems/2024-09-dns-resolution.md",
+        "runbooks/database-lock-contention.md",
+        "runbooks/payments-provider-timeouts.md",
+        "api_contracts/acmepay-charges-api.md",
+        "postmortems/2025-06-duplicate-refunds.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf_status",
+      "query_id": "rag-031",
+      "category": "distractor",
+      "latency_ms": 4.12,
+      "recall": {
+        "1": 0.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 0.5,
+      "rr_primary": 0.5,
+      "ndcg5": 0.6309297535714574,
+      "precision5": 0.2,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "policies/refund-approval-policy.md",
+        "postmortems/2025-06-duplicate-refunds.md",
+        "architecture/payments-service.md",
+        "runbooks/subscription-state-reconciliation.md",
+        "runbooks/payments-provider-timeouts.md"
+      ]
+    },
+    {
+      "config": "hybrid_rrf_status",
+      "query_id": "rag-032",
+      "category": "distractor",
+      "latency_ms": 4.35,
+      "recall": {
+        "1": 0.5,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "rr": 1.0,
+      "rr_primary": 1.0,
+      "ndcg5": 1.0,
+      "precision5": 0.4,
+      "section_hit5": 1.0,
+      "flagged_in_top5": false,
+      "avoided_outranks_primary": null,
+      "all_sides_in_top5": null,
+      "injection_flagged": null,
+      "top_docs": [
+        "postmortems/2025-06-duplicate-refunds.md",
+        "api_contracts/acmepay-charges-api.md",
+        "api_contracts/subscription-events.json",
+        "architecture/event-consumer-design.md",
+        "architecture/payments-service.md"
+      ]
+    }
+  ]
+}

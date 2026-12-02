@@ -14,6 +14,62 @@ OpenAI and Gemini.
 > everywhere. It demonstrates the system working; it is **not** evidence of LLM reasoning quality. Measured
 > results, with the run each number comes from, are in [docs/evaluations/RESULTS.md](docs/evaluations/RESULTS.md).
 
+## Start Here for Technical Reviewers
+
+**What it solves.** Investigating a payments incident means correlating logs, payments, ledger
+entries and events, then deciding on a refund. Atlas uses agents for the legwork and keeps them away
+from the parts that must be right: facts are computed by code, model claims must cite evidence, and
+money moves only after a human approves and a deterministic check re-verifies.
+
+**What has been measured, and what hasn't.** A principal-level
+[audit](docs/reviews/PRINCIPAL_ENGINEERING_AUDIT.md) found 23 issues. The P0s (a refund could be
+executed twice; ungrounded single-agent facts could drive actions; a clean clone could not seed) were
+reproduced by failing tests and fixed. Retrieval and the classifier are measured, and the runs are
+reproducible from a clean clone. **Multi-agent against single-agent with real models is not measured
+yet**: the evaluation is built, budget-bounded and dry-run tested, and it needs API keys and
+permission to spend about $1.30.
+
+1. **Architecture overview:** [section 3](#3-architecture) below, then
+   [docs/architecture/overview.md](docs/architecture/overview.md). The
+   [reviewer guide](docs/REVIEWER_GUIDE.md) lists the files worth reading in an hour.
+2. **Five-minute local walkthrough** (Docker, Python 3.13 + uv, Node 24 + pnpm; no API keys):
+   ```bash
+   make setup up migrate seed   # .env is created from .env.example
+   make test                    # 140 tests against a real PostgreSQL; no network calls
+   make api    # terminal 1, :8080      make worker   # terminal 2      make web   # terminal 3, :3000
+   ```
+   Verified from clean clones; see the [reproducibility report](docs/reviews/REPRODUCIBILITY_REPORT.md)
+   or run `scripts/reproduce_clean_clone.sh` yourself.
+3. **Example investigation:** Incidents → "Customers report being charged twice at checkout" → Start
+   investigation. Or `uv run atlas investigate inc_a_duplicate_payment --variant multi_agent_rag --run`.
+   The report separates facts (computed), hypotheses (cited) and recommendations (awaiting approval).
+4. **Agent execution visualization:** the Workflow tab shows the graph as it runs, and the Trace tab
+   shows every model call, tool call, token and cost.
+   [Screenshots](docs/screenshots/) of a real run (demo mode, labelled as such):
+   [workflow](docs/screenshots/investigation-workflow.jpg) ·
+   [report](docs/screenshots/investigation-report.jpg) ·
+   [approval](docs/screenshots/approval-pending.jpg) ·
+   [duplicate refund refused](docs/screenshots/approval-refused-duplicate.jpg).
+5. **RAG evaluation:** a 32-query set and a 15-query challenge set (outdated, contradictory,
+   unanswerable, injection). Outdated runbooks outranked current ones in 50% of affected queries;
+   status-aware ranking brought that to 0% ([ADR 0009](docs/adr/0009-status-aware-retrieval.md),
+   [results](docs/evaluations/RESULTS.md)).
+6. **Fine-tuning comparison:** a LoRA-tuned 0.5B model *lost* to TF-IDF + logistic regression (0.50
+   vs 0.66 accuracy on unseen template families). Both are perfect on training families.
+   [Why](docs/fine-tuning/EXPERIMENT_FINDINGS.md).
+7. **Known limitations:** synthetic data, no live-model evaluation yet, simulated money movement, no
+   authentication or roles ([section 14](#14-known-limitations),
+   [assessment Q12](docs/reviews/PRINCIPAL_ENGINEERING_ASSESSMENT.md#12-what-would-prevent-this-system-from-being-deployed-to-a-real-enterprise-today)).
+8. **Important ADRs:** [0007 when multi-agent is justified](docs/adr/0007-when-multi-agent-is-justified.md) ·
+   [0008 deterministic verification for money](docs/adr/0008-deterministic-verification-for-money.md) ·
+   [0004 retrieval vs fine-tuning](docs/adr/0004-separate-retrieval-and-fine-tuning.md) ·
+   [0009 status-aware retrieval](docs/adr/0009-status-aware-retrieval.md) ·
+   [0002 one PostgreSQL](docs/adr/0002-postgresql-and-pgvector.md).
+
+Also: [engineering assessment](docs/reviews/PRINCIPAL_ENGINEERING_ASSESSMENT.md) (twelve design
+questions, answered candidly) · [live evaluation plan](docs/evaluations/LIVE_MODEL_EVALUATION.md) ·
+[demo script](docs/DEMO_SCRIPT.md) · [experiment records](experiments/README.md).
+
 ## Contents
 
 1. [Project overview](#1-project-overview)
@@ -133,8 +189,11 @@ More: [docs/agents](docs/agents/README.md).
 Structure-aware chunking (headings, then paragraphs, with overlap), versioned and checksum-idempotent
 ingestion, PostgreSQL FTS (section titles weighted) and pgvector HNSW fused with reciprocal rank fusion,
 metadata filters, explainable results (lexical rank, vector rank, matched terms), injection screening with
-stored flags and prompt-time neutralisation, and chunk-level citations. The production configuration
-(plain RRF, no reranker) was chosen from the retrieval evaluation. [docs/rag](docs/rag/README.md).
+stored flags and prompt-time neutralisation, and chunk-level citations. Superseded documents (front matter
+`status: superseded`) rank after current ones and are labelled in evidence and prompts. The production
+configuration (RRF with status-aware ordering, no reranker) was chosen from the retrieval evaluation,
+including a challenge set of outdated and contradictory documents ([ADR 0009](docs/adr/0009-status-aware-retrieval.md)).
+[docs/rag](docs/rag/README.md).
 
 ## 7. Fine-tuning methodology
 
@@ -159,8 +218,9 @@ comes from RAG ([ADR 0004](docs/adr/0004-separate-retrieval-and-fine-tuning.md))
 **Measured (local run, held-out families):** LoRA lifted the 0.5B model from 0.154 macro F1 zero-shot
 and 0.303 few-shot to 0.434, with 100% valid JSON. TF-IDF + logistic regression scored 0.637 and stays
 the default classifier. Errors fall in whole template families, so the effective test size is 8
-families. [Engineering notes §4](docs/PRINCIPAL_ENGINEERING_NOTES.md#4-what-the-evaluations-showed-and-what-i-changed)
-discusses what this does and does not show.
+families. The result holds on the validation families (0.35 vs 0.67 accuracy), and both models are perfect
+on training families: LoRA memorised template wording. [EXPERIMENT_FINDINGS](docs/fine-tuning/EXPERIMENT_FINDINGS.md)
+has the analysis.
 
 Results: [RESULTS.md](docs/evaluations/RESULTS.md#incident-classifier) · details:
 [docs/fine-tuning](docs/fine-tuning/README.md).
@@ -223,11 +283,13 @@ Variants: `multi_agent_rag_classifier`, `multi_agent_rag`, `multi_agent_no_valid
 
 ```bash
 make evaluate                       # retrieval + investigation variants (demo) + TF-IDF classifier: free
+make evaluate-live-plan             # free dry run of the live evaluation: calls, tokens, cost; no network
 make ft-eval-local                  # TF-IDF vs local base zero/few-shot vs LoRA: free, local
 uv run atlas eval-report            # regenerate docs/evaluations/RESULTS.md from persisted runs
 
 # Paid, opt-in (each prints an estimate and requires --confirm-cost):
-make evaluate-live                  # all investigation variants with live models, 3 repeats
+make evaluate-live                  # all investigation variants with live models, 3 repeats, bounded by
+                                    # evaluation-wide request/token/cost ceilings (default $3.00)
 make eval-classifier-live           # API zero-shot / few-shot / fine-tuned classifiers
 ```
 
@@ -266,8 +328,8 @@ Defence in depth, documented in the [threat model](docs/security/threat-model.md
 
 ## 14. Known limitations
 
-* **Synthetic data.** Four scenarios, 13 documents, 32 labelled retrieval queries, a synthetic classifier
-  dataset. Numbers measure this system on this data; they do not predict production accuracy.
+* **Synthetic data.** Four scenarios, 15 documents (2 superseded), 32 labelled retrieval queries plus 15
+  challenge queries, a synthetic classifier dataset. Numbers measure this system on this data; they do not predict production accuracy.
 * **Demo mode is not LLM evidence.** Demo investigation scores reflect rule policies written alongside the
   scenarios. Live multi-agent and single-agent comparisons require `make evaluate-live` (paid). Whether
   multi-agent beats the single-agent baseline here is therefore **not yet measured**.
@@ -284,7 +346,11 @@ Defence in depth, documented in the [threat model](docs/security/threat-model.md
   detects this and falls back to the previous GPU kernel family, which works but is slower
   ([details](docs/fine-tuning/README.md#known-issue-mlx-on-m5--macos-260)).
 * **Operations:** no checkpoint retention job, no API pagination on trace events, polling rather than
-  streaming in the UI.
+  streaming in the UI. A corrupted checkpoint fails the investigation visibly but needs manual recovery.
+* **Retrieval:** both sides of a contradiction reach the agent's context only half the time; there is no
+  diversity-aware selection.
+* **Simulated execution is at most once per target**, not exactly-once against a real provider; there
+  is no real provider.
 
 ## 15. Future improvements
 

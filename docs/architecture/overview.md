@@ -127,6 +127,7 @@ erDiagram
     investigations ||--o{ trace_events : emits
     investigations ||--o{ evidence_items : collects
     investigations ||--o{ approval_requests : proposes
+    approval_requests ||--o| simulated_operations : executes_once_per_target
     documents ||--o{ document_chunks : split_into
     document_chunks ||--o{ chunk_embeddings : embedded_as
     evaluation_runs }o--|| model_registry : may_reference
@@ -134,6 +135,18 @@ erDiagram
 
 Every incident-scoped table carries `incident_id`; tools receive a context bound to exactly one
 incident and cannot query another (investigation-level isolation).
+
+Keys that carry guarantees:
+
+* `approval_requests` are unique per (investigation, action, parameters), so a resumed node cannot
+  propose the same action twice.
+* `simulated_operations` is keyed by the **operation target** (refund: sorted payment IDs;
+  reconciliation: aggregate; otherwise order), not by approval. A second approval of the same
+  operation, from a re-investigation or a concurrent request, is refused. Execution is at most once
+  per target in this ledger; it is not exactly-once against an external provider.
+* `documents` and `document_chunks` have deterministic IDs (hashes of key, version, chunk index and
+  checksum). Ranking ties are broken by chunk ID, so the same corpus ranks identically in every
+  database.
 
 ## 5. Modes
 

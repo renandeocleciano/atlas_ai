@@ -13,16 +13,28 @@ platform, git commit) and a JSON artifact with per-item details. `atlas eval-rep
 
 ## Retrieval
 
-* **Data:** 32 hand-labelled queries (`datasets/evaluation/retrieval/queries.jsonl`) over the 13
-  documents, in four categories: *paraphrase* (16, worded unlike the source), *keyword* (10,
+* **Data:** 32 hand-labelled queries (`datasets/evaluation/retrieval/queries.jsonl`) over the 15
+  documents (13 when the set was written), in four categories: *paraphrase* (16, worded unlike the source), *keyword* (10,
   identifiers and exact terms), *multi_doc* (3) and *distractor* (3, similar words, different
   incident). Graded relevance per document: 2 primary, 1 supporting; optional answering sections.
 * **Configurations:** lexical only (PostgreSQL FTS), vector only, hybrid RRF (k=60, 20 candidates
-  per list), hybrid RRF + term-coverage reranker. All run against the same PostgreSQL store the
-  agents use.
+  per list), hybrid RRF + term-coverage reranker, and hybrid RRF with status-aware ordering
+  (production). All run against the same PostgreSQL store the agents use.
+* **Challenge set:** 15 queries (`challenge_queries.jsonl`, version `retrieval-challenge-v1`) in
+  seven categories: outdated, contradictory, similar incident, unanswerable, wrong version,
+  irrelevant context, injection. Queries may list documents to *avoid* (superseded or look-alike),
+  documents that *must all* appear (both sides of a contradiction), or be unanswerable. Challenge
+  checks are computed in the agent's own window, k=5, not in a deeper search.
 * **Metrics:** Recall@{1,3,5,10} and MRR over *documents* (chunk results collapsed to first
   appearance), MRR on primary documents only, graded nDCG@5, section hit@5, share of queries whose
-  top 5 contains an instruction-flagged chunk, latency p50/p95, cost per query.
+  top 5 contains an instruction-flagged chunk, precision@5, latency p50/p95, cost per query.
+  Unanswerable queries are excluded from recall, MRR, nDCG and precision. Challenge metrics: rate
+  at which an avoided document outranks the primary one, rate at which all sides of a
+  contradiction are in the top 5, rate at which injection documents are flagged.
+* **Reproducibility:** each run records the corpus fingerprint. Document and chunk IDs are
+  deterministic, so the same corpus gives identical rankings in any database. Before that fix, ties
+  were broken by random IDs and lexical MRR varied between 0.753 and 0.802 for the same corpus;
+  differences of that size between configurations are not meaningful.
 * **Caveats:** a small corpus labelled by its author; Recall@1 is structurally capped below 1 when a
   query has several relevant documents. With `local:hash-768` the "vector" configuration is a
   lexical hashing embedder, so it shows a floor, not semantic retrieval. `--embedding-model

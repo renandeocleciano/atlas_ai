@@ -10,3 +10,4 @@
 | [0006](0006-durable-checkpoints.md) | Durable checkpoints, leases and idempotent side effects |
 | [0007](0007-when-multi-agent-is-justified.md) | When multi-agent orchestration is justified, and how it is measured |
 | [0008](0008-deterministic-verification-for-money.md) | Deterministic verification and human approval for money movement |
+| [0009](0009-status-aware-retrieval.md) | Superseded documents rank after current ones, labelled, never silently dropped |

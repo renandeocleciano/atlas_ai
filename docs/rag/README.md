@@ -35,6 +35,13 @@ flowchart LR
   `TermCoverageReranker`. The default was chosen from the retrieval evaluation: the term-coverage
   reranker raised MRR but lowered Recall@5 and promoted an instruction-flagged chunk into the top 5
   (see [RESULTS.md](../evaluations/RESULTS.md)). A cross-encoder would slot in here.
+* **Status-aware ordering:** documents with front matter `status: superseded` keep their place in
+  the index, but within the requested top k they are moved after current documents. They are
+  labelled `[superseded]` in evidence and "SUPERSEDED: historical guidance, do not follow" in the
+  consolidation prompt. On the challenge set this took "an outdated document outranks the current
+  one" from 50% to 0% ([ADR 0009](../adr/0009-status-aware-retrieval.md)).
+* **Deterministic IDs:** document and chunk IDs are hashes of key, version, index and checksum, so
+  ranking ties break the same way in every database and evaluations reproduce from a clean clone.
 * **Citations:** every retrieved chunk is evidence `doc:<chunk_id>`; reports cite chunk IDs with an
   excerpt and the reason it is relevant. Documentation can support hypotheses but never a fact.
 

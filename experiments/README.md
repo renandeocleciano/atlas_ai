@@ -37,5 +37,11 @@ hashes:
 * Retrieval numbers are comparable only between runs with the same `corpus_fingerprint`. Runs from
   before the fingerprint was recorded used the 13-document corpus; the challenge set added two
   superseded documents (15 documents).
+* Retrieval runs before commit `b252ceb` used random chunk IDs, which decide ranking ties; their
+  numbers depend on the database they ran in. Runs from `b252ceb` on (`eval_rag_8f57e572…`,
+  `eval_rag_63522b2e…`) are reproducible: a clean clone gives identical metrics. The earlier runs are
+  kept as a record, not as the reference.
+* Dry-run plans depend on prompt version and retrieval results. `plan-20261202T042114.json` is the
+  reproducible one; the earlier plan used an older prompt version.
 * The first classifier run (`eval_classifier_f9b4…`) is TF-IDF only; the four-backend comparison is
   `eval_classifier_a2fd…`.
