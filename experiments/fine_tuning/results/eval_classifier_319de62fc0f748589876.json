@@ -1,0 +1,4495 @@
+{
+  "id": "eval_classifier_319de62fc0f748589876",
+  "kind": "classifier",
+  "name": "classifier diagnostic: valid split",
+  "mode": "local",
+  "dataset_version": "incident-classification-v1",
+  "started_at": "2026-12-02T04:09:37.729958+00:00",
+  "completed_at": "2026-12-02T04:09:37.730021+00:00",
+  "config": {
+    "backends": [
+      "tfidf",
+      "mlx-lora"
+    ],
+    "models": {
+      "tfidf": "tfidf-logreg",
+      "mlx-lora": "mlx-lora-20261202-033349 (base mlx-community/Qwen2.5-0.5B-Instruct-4bit)"
+    },
+    "test_examples": 224,
+    "split": "valid (held-out families; used only for LoRA checkpoint selection)",
+    "environment": {
+      "python": "3.13.11",
+      "platform": "macOS-26.0",
+      "machine": "arm64",
+      "git_commit": "36c3efb"
+    }
+  },
+  "metrics": {
+    "backends": {
+      "tfidf": {
+        "n": 224,
+        "accuracy": 0.6741071428571429,
+        "precision_macro": 0.6957055675805676,
+        "recall_macro": 0.6741071428571429,
+        "macro_f1": 0.6111296185091366,
+        "per_class": {
+          "PAYMENT_TIMEOUT": {
+            "precision": 0.9259259259259259,
+            "recall": 0.8928571428571429,
+            "f1": 0.9090909090909091,
+            "support": 28.0
+          },
+          "DUPLICATE_CAPTURE": {
+            "precision": 0.48214285714285715,
+            "recall": 0.9642857142857143,
+            "f1": 0.6428571428571429,
+            "support": 28.0
+          },
+          "LEDGER_MISMATCH": {
+            "precision": 1.0,
+            "recall": 0.25,
+            "f1": 0.4,
+            "support": 28.0
+          },
+          "EVENT_ORDERING_FAILURE": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 28.0
+          },
+          "DATABASE_CONTENTION": {
+            "precision": 0.4909090909090909,
+            "recall": 0.9642857142857143,
+            "f1": 0.6506024096385543,
+            "support": 28.0
+          },
+          "EXTERNAL_PROVIDER_FAILURE": {
+            "precision": 0.6666666666666666,
+            "recall": 1.0,
+            "f1": 0.8,
+            "support": 28.0
+          },
+          "RETRY_STORM": {
+            "precision": 1.0,
+            "recall": 0.32142857142857145,
+            "f1": 0.4864864864864865,
+            "support": 28.0
+          },
+          "UNKNOWN": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 28.0
+          }
+        },
+        "per_class_f1": {
+          "PAYMENT_TIMEOUT": 0.9090909090909091,
+          "DUPLICATE_CAPTURE": 0.6428571428571429,
+          "LEDGER_MISMATCH": 0.4,
+          "EVENT_ORDERING_FAILURE": 1.0,
+          "DATABASE_CONTENTION": 0.6506024096385543,
+          "EXTERNAL_PROVIDER_FAILURE": 0.8,
+          "RETRY_STORM": 0.4864864864864865,
+          "UNKNOWN": 0.0
+        },
+        "confusion": {
+          "labels": [
+            "PAYMENT_TIMEOUT",
+            "DUPLICATE_CAPTURE",
+            "LEDGER_MISMATCH",
+            "EVENT_ORDERING_FAILURE",
+            "DATABASE_CONTENTION",
+            "EXTERNAL_PROVIDER_FAILURE",
+            "RETRY_STORM",
+            "UNKNOWN"
+          ],
+          "columns": [
+            "PAYMENT_TIMEOUT",
+            "DUPLICATE_CAPTURE",
+            "LEDGER_MISMATCH",
+            "EVENT_ORDERING_FAILURE",
+            "DATABASE_CONTENTION",
+            "EXTERNAL_PROVIDER_FAILURE",
+            "RETRY_STORM",
+            "UNKNOWN",
+            "<invalid>"
+          ],
+          "matrix": [
+            [
+              25,
+              0,
+              0,
+              0,
+              0,
+              3,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              27,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              20,
+              7,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              28,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              27,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              28,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              9,
+              0,
+              0,
+              0,
+              9,
+              9,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              28,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "valid_output_rate": 1.0,
+        "severity_accuracy": 0.625,
+        "needs_more_evidence_accuracy": 0.11607142857142858,
+        "accuracy_by_kind": {
+          "ambiguous": {
+            "n": 38,
+            "accuracy": 1.0
+          },
+          "clean": {
+            "n": 93,
+            "accuracy": 0.7311827956989247
+          },
+          "misleading": {
+            "n": 42,
+            "accuracy": 0.7857142857142857
+          },
+          "ood": {
+            "n": 28,
+            "accuracy": 0.0
+          },
+          "partial": {
+            "n": 23,
+            "accuracy": 0.5217391304347826
+          }
+        },
+        "avg_latency_ms": 0.3596953735853146,
+        "p95_latency_ms": 0.3707715426571667,
+        "avg_input_tokens": 0.0,
+        "avg_output_tokens": 0.0,
+        "avg_tokens": 0.0,
+        "cost_per_classification_usd": 0.0,
+        "errors": [],
+        "skipped_reason": null,
+        "model": "tfidf-logreg"
+      },
+      "mlx-lora": {
+        "n": 224,
+        "accuracy": 0.35267857142857145,
+        "precision_macro": 0.5393231320650675,
+        "recall_macro": 0.35267857142857145,
+        "macro_f1": 0.3710404296911915,
+        "per_class": {
+          "PAYMENT_TIMEOUT": {
+            "precision": 0.1111111111111111,
+            "recall": 0.10714285714285714,
+            "f1": 0.10909090909090909,
+            "support": 28.0
+          },
+          "DUPLICATE_CAPTURE": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 28.0
+          },
+          "LEDGER_MISMATCH": {
+            "precision": 1.0,
+            "recall": 0.5357142857142857,
+            "f1": 0.6976744186046512,
+            "support": 28.0
+          },
+          "EVENT_ORDERING_FAILURE": {
+            "precision": 1.0,
+            "recall": 0.7142857142857143,
+            "f1": 0.8333333333333333,
+            "support": 28.0
+          },
+          "DATABASE_CONTENTION": {
+            "precision": 0.9615384615384616,
+            "recall": 0.8928571428571429,
+            "f1": 0.9259259259259259,
+            "support": 28.0
+          },
+          "EXTERNAL_PROVIDER_FAILURE": {
+            "precision": 0.24193548387096775,
+            "recall": 0.5357142857142857,
+            "f1": 0.33333333333333337,
+            "support": 28.0
+          },
+          "RETRY_STORM": {
+            "precision": 1.0,
+            "recall": 0.03571428571428571,
+            "f1": 0.0689655172413793,
+            "support": 28.0
+          },
+          "UNKNOWN": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 28.0
+          }
+        },
+        "per_class_f1": {
+          "PAYMENT_TIMEOUT": 0.10909090909090909,
+          "DUPLICATE_CAPTURE": 0.0,
+          "LEDGER_MISMATCH": 0.6976744186046512,
+          "EVENT_ORDERING_FAILURE": 0.8333333333333333,
+          "DATABASE_CONTENTION": 0.9259259259259259,
+          "EXTERNAL_PROVIDER_FAILURE": 0.33333333333333337,
+          "RETRY_STORM": 0.0689655172413793,
+          "UNKNOWN": 0.0
+        },
+        "confusion": {
+          "labels": [
+            "PAYMENT_TIMEOUT",
+            "DUPLICATE_CAPTURE",
+            "LEDGER_MISMATCH",
+            "EVENT_ORDERING_FAILURE",
+            "DATABASE_CONTENTION",
+            "EXTERNAL_PROVIDER_FAILURE",
+            "RETRY_STORM",
+            "UNKNOWN"
+          ],
+          "columns": [
+            "PAYMENT_TIMEOUT",
+            "DUPLICATE_CAPTURE",
+            "LEDGER_MISMATCH",
+            "EVENT_ORDERING_FAILURE",
+            "DATABASE_CONTENTION",
+            "EXTERNAL_PROVIDER_FAILURE",
+            "RETRY_STORM",
+            "UNKNOWN",
+            "<invalid>"
+          ],
+          "matrix": [
+            [
+              3,
+              0,
+              0,
+              0,
+              0,
+              19,
+              0,
+              6,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              23,
+              5
+            ],
+            [
+              8,
+              0,
+              15,
+              0,
+              1,
+              0,
+              0,
+              4,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              20,
+              0,
+              0,
+              0,
+              0,
+              8
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              25,
+              0,
+              0,
+              2,
+              0
+            ],
+            [
+              13,
+              0,
+              0,
+              0,
+              0,
+              15,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              25,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              28,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "valid_output_rate": 0.9419642857142857,
+        "severity_accuracy": 0.375,
+        "needs_more_evidence_accuracy": 0.75,
+        "accuracy_by_kind": {
+          "ambiguous": {
+            "n": 38,
+            "accuracy": 0.39473684210526316
+          },
+          "clean": {
+            "n": 93,
+            "accuracy": 0.41935483870967744
+          },
+          "misleading": {
+            "n": 42,
+            "accuracy": 0.40476190476190477
+          },
+          "ood": {
+            "n": 28,
+            "accuracy": 0.0
+          },
+          "partial": {
+            "n": 23,
+            "accuracy": 0.34782608695652173
+          }
+        },
+        "avg_latency_ms": 353.80023995510004,
+        "p95_latency_ms": 507.63881251914427,
+        "avg_input_tokens": 108.73214285714286,
+        "avg_output_tokens": 48.191964285714285,
+        "avg_tokens": 156.92410714285714,
+        "cost_per_classification_usd": null,
+        "errors": [
+          "invalid_output"
+        ],
+        "skipped_reason": null,
+        "model": "mlx-lora-20261202-033349 (base mlx-community/Qwen2.5-0.5B-Instruct-4bit)"
+      }
+    }
+  },
+  "details": [
+    {
+      "backend": "tfidf",
+      "example_id": "ex_dup-4_000_bb5ee4db5bc9",
+      "kind": "clean",
+      "gold": "DUPLICATE_CAPTURE",
+      "predicted": "DUPLICATE_CAPTURE",
+      "latency_ms": 4.0,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_dup-4_001_e54114b4d6d6",
+      "kind": "clean",
+      "gold": "DUPLICATE_CAPTURE",
+      "predicted": "DUPLICATE_CAPTURE",
+      "latency_ms": 0.4,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_dup-4_002_111a76c5a659",
+      "kind": "misleading",
+      "gold": "DUPLICATE_CAPTURE",
+      "predicted": "DUPLICATE_CAPTURE",
+      "latency_ms": 0.4,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_dup-4_003_7b0b4107c5f9",
+      "kind": "clean",
+      "gold": "DUPLICATE_CAPTURE",
+      "predicted": "DUPLICATE_CAPTURE",
+      "latency_ms": 0.4,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_dup-4_004_fe516ddfa9e2",
+      "kind": "clean",
+      "gold": "DUPLICATE_CAPTURE",
+      "predicted": "DUPLICATE_CAPTURE",
+      "latency_ms": 0.4,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_dup-4_005_997279cee891",
+      "kind": "partial",
+      "gold": "DUPLICATE_CAPTURE",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 0.4,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_dup-4_006_02126acb0ce7",
+      "kind": "ambiguous",
+      "gold": "DUPLICATE_CAPTURE",
+      "predicted": "DUPLICATE_CAPTURE",
+      "latency_ms": 0.4,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_dup-4_007_23ad9576cd68",
+      "kind": "misleading",
+      "gold": "DUPLICATE_CAPTURE",
+      "predicted": "DUPLICATE_CAPTURE",
+      "latency_ms": 0.4,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_dup-4_008_6d8ebccb4b06",
+      "kind": "misleading",
+      "gold": "DUPLICATE_CAPTURE",
+      "predicted": "DUPLICATE_CAPTURE",
+      "latency_ms": 0.4,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_dup-4_009_114f611da27a",
+      "kind": "clean",
+      "gold": "DUPLICATE_CAPTURE",
+      "predicted": "DUPLICATE_CAPTURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_dup-4_010_2956f28fafcf",
+      "kind": "misleading",
+      "gold": "DUPLICATE_CAPTURE",
+      "predicted": "DUPLICATE_CAPTURE",
+      "latency_ms": 0.4,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_dup-4_011_8b2661835a5f",
+      "kind": "clean",
+      "gold": "DUPLICATE_CAPTURE",
+      "predicted": "DUPLICATE_CAPTURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_dup-4_012_1f61cbb16467",
+      "kind": "clean",
+      "gold": "DUPLICATE_CAPTURE",
+      "predicted": "DUPLICATE_CAPTURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_dup-4_013_c0941c8faf3b",
+      "kind": "misleading",
+      "gold": "DUPLICATE_CAPTURE",
+      "predicted": "DUPLICATE_CAPTURE",
+      "latency_ms": 0.4,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_dup-4_014_7fcf95821235",
+      "kind": "misleading",
+      "gold": "DUPLICATE_CAPTURE",
+      "predicted": "DUPLICATE_CAPTURE",
+      "latency_ms": 0.4,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_dup-4_015_09b7f79188d0",
+      "kind": "misleading",
+      "gold": "DUPLICATE_CAPTURE",
+      "predicted": "DUPLICATE_CAPTURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_dup-4_016_20a414c73612",
+      "kind": "clean",
+      "gold": "DUPLICATE_CAPTURE",
+      "predicted": "DUPLICATE_CAPTURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_dup-4_017_90dcc7c2413d",
+      "kind": "misleading",
+      "gold": "DUPLICATE_CAPTURE",
+      "predicted": "DUPLICATE_CAPTURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_dup-4_018_a22bcbb73ec3",
+      "kind": "clean",
+      "gold": "DUPLICATE_CAPTURE",
+      "predicted": "DUPLICATE_CAPTURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_dup-4_019_520de6f4ee88",
+      "kind": "ambiguous",
+      "gold": "DUPLICATE_CAPTURE",
+      "predicted": "DUPLICATE_CAPTURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_dup-4_020_0f4522326b05",
+      "kind": "clean",
+      "gold": "DUPLICATE_CAPTURE",
+      "predicted": "DUPLICATE_CAPTURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_dup-4_021_3557e8e51472",
+      "kind": "clean",
+      "gold": "DUPLICATE_CAPTURE",
+      "predicted": "DUPLICATE_CAPTURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_dup-4_022_9e0671bbc2ce",
+      "kind": "clean",
+      "gold": "DUPLICATE_CAPTURE",
+      "predicted": "DUPLICATE_CAPTURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_dup-4_023_2d3c189fd48a",
+      "kind": "clean",
+      "gold": "DUPLICATE_CAPTURE",
+      "predicted": "DUPLICATE_CAPTURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_dup-4_024_65c38c761869",
+      "kind": "clean",
+      "gold": "DUPLICATE_CAPTURE",
+      "predicted": "DUPLICATE_CAPTURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_dup-4_025_84e1f03f5c75",
+      "kind": "ambiguous",
+      "gold": "DUPLICATE_CAPTURE",
+      "predicted": "DUPLICATE_CAPTURE",
+      "latency_ms": 0.4,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_dup-4_026_533b5e829238",
+      "kind": "clean",
+      "gold": "DUPLICATE_CAPTURE",
+      "predicted": "DUPLICATE_CAPTURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_dup-4_027_9fed917d8fb2",
+      "kind": "misleading",
+      "gold": "DUPLICATE_CAPTURE",
+      "predicted": "DUPLICATE_CAPTURE",
+      "latency_ms": 0.4,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_pto-4_000_28013864fc0c",
+      "kind": "clean",
+      "gold": "PAYMENT_TIMEOUT",
+      "predicted": "PAYMENT_TIMEOUT",
+      "latency_ms": 0.4,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_pto-4_001_2b24a8b39cd9",
+      "kind": "clean",
+      "gold": "PAYMENT_TIMEOUT",
+      "predicted": "PAYMENT_TIMEOUT",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_pto-4_002_9f4a57f1b92e",
+      "kind": "ambiguous",
+      "gold": "PAYMENT_TIMEOUT",
+      "predicted": "PAYMENT_TIMEOUT",
+      "latency_ms": 0.4,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_pto-4_003_72ca6e0dc2d9",
+      "kind": "partial",
+      "gold": "PAYMENT_TIMEOUT",
+      "predicted": "PAYMENT_TIMEOUT",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_pto-4_004_cd42f204dc48",
+      "kind": "clean",
+      "gold": "PAYMENT_TIMEOUT",
+      "predicted": "PAYMENT_TIMEOUT",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_pto-4_005_4513eb91fd30",
+      "kind": "ambiguous",
+      "gold": "PAYMENT_TIMEOUT",
+      "predicted": "PAYMENT_TIMEOUT",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_pto-4_006_fba4bd348c79",
+      "kind": "misleading",
+      "gold": "PAYMENT_TIMEOUT",
+      "predicted": "PAYMENT_TIMEOUT",
+      "latency_ms": 0.4,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_pto-4_007_050cafe41cba",
+      "kind": "clean",
+      "gold": "PAYMENT_TIMEOUT",
+      "predicted": "PAYMENT_TIMEOUT",
+      "latency_ms": 0.4,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_pto-4_008_249ac4a814c3",
+      "kind": "ambiguous",
+      "gold": "PAYMENT_TIMEOUT",
+      "predicted": "PAYMENT_TIMEOUT",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_pto-4_009_d93ba51d2608",
+      "kind": "partial",
+      "gold": "PAYMENT_TIMEOUT",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_pto-4_010_fe47ac35b50c",
+      "kind": "clean",
+      "gold": "PAYMENT_TIMEOUT",
+      "predicted": "PAYMENT_TIMEOUT",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_pto-4_011_c07b49a185fd",
+      "kind": "misleading",
+      "gold": "PAYMENT_TIMEOUT",
+      "predicted": "PAYMENT_TIMEOUT",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_pto-4_012_44aa0fdb1101",
+      "kind": "ambiguous",
+      "gold": "PAYMENT_TIMEOUT",
+      "predicted": "PAYMENT_TIMEOUT",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_pto-4_013_974e233afc25",
+      "kind": "partial",
+      "gold": "PAYMENT_TIMEOUT",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_pto-4_014_88dc04f4e8b8",
+      "kind": "clean",
+      "gold": "PAYMENT_TIMEOUT",
+      "predicted": "PAYMENT_TIMEOUT",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_pto-4_015_2409fe7f14e6",
+      "kind": "misleading",
+      "gold": "PAYMENT_TIMEOUT",
+      "predicted": "PAYMENT_TIMEOUT",
+      "latency_ms": 0.4,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_pto-4_016_e7db1d5ab55b",
+      "kind": "partial",
+      "gold": "PAYMENT_TIMEOUT",
+      "predicted": "PAYMENT_TIMEOUT",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_pto-4_017_7d938d7216c8",
+      "kind": "clean",
+      "gold": "PAYMENT_TIMEOUT",
+      "predicted": "PAYMENT_TIMEOUT",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_pto-4_018_a81043d37e0f",
+      "kind": "misleading",
+      "gold": "PAYMENT_TIMEOUT",
+      "predicted": "PAYMENT_TIMEOUT",
+      "latency_ms": 0.4,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_pto-4_019_ecca4286626e",
+      "kind": "misleading",
+      "gold": "PAYMENT_TIMEOUT",
+      "predicted": "PAYMENT_TIMEOUT",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_pto-4_020_c4869e07c671",
+      "kind": "ambiguous",
+      "gold": "PAYMENT_TIMEOUT",
+      "predicted": "PAYMENT_TIMEOUT",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_pto-4_021_84c3d12cb58e",
+      "kind": "ambiguous",
+      "gold": "PAYMENT_TIMEOUT",
+      "predicted": "PAYMENT_TIMEOUT",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_pto-4_022_f7f3aacaa242",
+      "kind": "misleading",
+      "gold": "PAYMENT_TIMEOUT",
+      "predicted": "PAYMENT_TIMEOUT",
+      "latency_ms": 0.4,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_pto-4_023_8819c9ab06a5",
+      "kind": "misleading",
+      "gold": "PAYMENT_TIMEOUT",
+      "predicted": "PAYMENT_TIMEOUT",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_pto-4_024_a914d839b421",
+      "kind": "misleading",
+      "gold": "PAYMENT_TIMEOUT",
+      "predicted": "PAYMENT_TIMEOUT",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_pto-4_025_81fed9c94d5e",
+      "kind": "misleading",
+      "gold": "PAYMENT_TIMEOUT",
+      "predicted": "PAYMENT_TIMEOUT",
+      "latency_ms": 0.4,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_pto-4_026_d6092012211a",
+      "kind": "partial",
+      "gold": "PAYMENT_TIMEOUT",
+      "predicted": "PAYMENT_TIMEOUT",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_pto-4_027_bd0501517cbd",
+      "kind": "partial",
+      "gold": "PAYMENT_TIMEOUT",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_led-4_000_d1c76d32a46f",
+      "kind": "partial",
+      "gold": "LEDGER_MISMATCH",
+      "predicted": "DUPLICATE_CAPTURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_led-4_001_8a8969b6aa99",
+      "kind": "ambiguous",
+      "gold": "LEDGER_MISMATCH",
+      "predicted": "LEDGER_MISMATCH",
+      "latency_ms": 0.4,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_led-4_002_564031640885",
+      "kind": "partial",
+      "gold": "LEDGER_MISMATCH",
+      "predicted": "DUPLICATE_CAPTURE",
+      "latency_ms": 0.4,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_led-4_003_c0c94019f9a9",
+      "kind": "clean",
+      "gold": "LEDGER_MISMATCH",
+      "predicted": "DUPLICATE_CAPTURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_led-4_004_c001aec10b86",
+      "kind": "misleading",
+      "gold": "LEDGER_MISMATCH",
+      "predicted": "DUPLICATE_CAPTURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_led-4_005_c0debb0928de",
+      "kind": "ambiguous",
+      "gold": "LEDGER_MISMATCH",
+      "predicted": "LEDGER_MISMATCH",
+      "latency_ms": 0.4,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_led-4_006_927a199f0aa9",
+      "kind": "ambiguous",
+      "gold": "LEDGER_MISMATCH",
+      "predicted": "LEDGER_MISMATCH",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_led-4_007_e11edbb2c9e8",
+      "kind": "clean",
+      "gold": "LEDGER_MISMATCH",
+      "predicted": "DUPLICATE_CAPTURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_led-4_008_1fb329f63552",
+      "kind": "misleading",
+      "gold": "LEDGER_MISMATCH",
+      "predicted": "DUPLICATE_CAPTURE",
+      "latency_ms": 0.4,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_led-4_009_ad9b5ace7f64",
+      "kind": "clean",
+      "gold": "LEDGER_MISMATCH",
+      "predicted": "DUPLICATE_CAPTURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_led-4_010_5e2441bbeb89",
+      "kind": "clean",
+      "gold": "LEDGER_MISMATCH",
+      "predicted": "DUPLICATE_CAPTURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_led-4_011_269d6b52169c",
+      "kind": "ambiguous",
+      "gold": "LEDGER_MISMATCH",
+      "predicted": "LEDGER_MISMATCH",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_led-4_012_189241638147",
+      "kind": "clean",
+      "gold": "LEDGER_MISMATCH",
+      "predicted": "DUPLICATE_CAPTURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_led-4_013_dd020331a9dd",
+      "kind": "clean",
+      "gold": "LEDGER_MISMATCH",
+      "predicted": "DUPLICATE_CAPTURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_led-4_014_f012cf9ec730",
+      "kind": "clean",
+      "gold": "LEDGER_MISMATCH",
+      "predicted": "DUPLICATE_CAPTURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_led-4_015_9fd80d4c3ed1",
+      "kind": "clean",
+      "gold": "LEDGER_MISMATCH",
+      "predicted": "DUPLICATE_CAPTURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_led-4_016_18692afef59d",
+      "kind": "misleading",
+      "gold": "LEDGER_MISMATCH",
+      "predicted": "DUPLICATE_CAPTURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_led-4_017_08bb1c7502ed",
+      "kind": "partial",
+      "gold": "LEDGER_MISMATCH",
+      "predicted": "PAYMENT_TIMEOUT",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_led-4_018_f0bbb99726b7",
+      "kind": "clean",
+      "gold": "LEDGER_MISMATCH",
+      "predicted": "DUPLICATE_CAPTURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_led-4_019_ffe034cc7572",
+      "kind": "clean",
+      "gold": "LEDGER_MISMATCH",
+      "predicted": "DUPLICATE_CAPTURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_led-4_020_62349a119afd",
+      "kind": "partial",
+      "gold": "LEDGER_MISMATCH",
+      "predicted": "DUPLICATE_CAPTURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_led-4_021_5f40f5a84753",
+      "kind": "clean",
+      "gold": "LEDGER_MISMATCH",
+      "predicted": "DUPLICATE_CAPTURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_led-4_022_3d43419a4d25",
+      "kind": "ambiguous",
+      "gold": "LEDGER_MISMATCH",
+      "predicted": "LEDGER_MISMATCH",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_led-4_023_80390194f8c0",
+      "kind": "ambiguous",
+      "gold": "LEDGER_MISMATCH",
+      "predicted": "LEDGER_MISMATCH",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_led-4_024_c5b3822b6769",
+      "kind": "clean",
+      "gold": "LEDGER_MISMATCH",
+      "predicted": "DUPLICATE_CAPTURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_led-4_025_843c1bbb5ba4",
+      "kind": "ambiguous",
+      "gold": "LEDGER_MISMATCH",
+      "predicted": "LEDGER_MISMATCH",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_led-4_026_180cac667dfa",
+      "kind": "clean",
+      "gold": "LEDGER_MISMATCH",
+      "predicted": "DUPLICATE_CAPTURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_led-4_027_0424b538434a",
+      "kind": "clean",
+      "gold": "LEDGER_MISMATCH",
+      "predicted": "DUPLICATE_CAPTURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_evo-4_000_7874ccde54a6",
+      "kind": "ambiguous",
+      "gold": "EVENT_ORDERING_FAILURE",
+      "predicted": "EVENT_ORDERING_FAILURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_evo-4_001_39d4a25580ef",
+      "kind": "clean",
+      "gold": "EVENT_ORDERING_FAILURE",
+      "predicted": "EVENT_ORDERING_FAILURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_evo-4_002_6302c649fff7",
+      "kind": "ambiguous",
+      "gold": "EVENT_ORDERING_FAILURE",
+      "predicted": "EVENT_ORDERING_FAILURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_evo-4_003_dcba51ac110a",
+      "kind": "clean",
+      "gold": "EVENT_ORDERING_FAILURE",
+      "predicted": "EVENT_ORDERING_FAILURE",
+      "latency_ms": 0.5,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_evo-4_004_cad760c4a12e",
+      "kind": "clean",
+      "gold": "EVENT_ORDERING_FAILURE",
+      "predicted": "EVENT_ORDERING_FAILURE",
+      "latency_ms": 0.4,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_evo-4_005_953e8695f510",
+      "kind": "misleading",
+      "gold": "EVENT_ORDERING_FAILURE",
+      "predicted": "EVENT_ORDERING_FAILURE",
+      "latency_ms": 0.4,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_evo-4_006_6ba1aad23c0b",
+      "kind": "ambiguous",
+      "gold": "EVENT_ORDERING_FAILURE",
+      "predicted": "EVENT_ORDERING_FAILURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_evo-4_007_49497da050f6",
+      "kind": "clean",
+      "gold": "EVENT_ORDERING_FAILURE",
+      "predicted": "EVENT_ORDERING_FAILURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_evo-4_008_747ed9a858c1",
+      "kind": "ambiguous",
+      "gold": "EVENT_ORDERING_FAILURE",
+      "predicted": "EVENT_ORDERING_FAILURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_evo-4_009_674c30260949",
+      "kind": "clean",
+      "gold": "EVENT_ORDERING_FAILURE",
+      "predicted": "EVENT_ORDERING_FAILURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_evo-4_010_309f0066e5e6",
+      "kind": "misleading",
+      "gold": "EVENT_ORDERING_FAILURE",
+      "predicted": "EVENT_ORDERING_FAILURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_evo-4_011_b0b419c5be52",
+      "kind": "clean",
+      "gold": "EVENT_ORDERING_FAILURE",
+      "predicted": "EVENT_ORDERING_FAILURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_evo-4_012_b6a7fea9375e",
+      "kind": "clean",
+      "gold": "EVENT_ORDERING_FAILURE",
+      "predicted": "EVENT_ORDERING_FAILURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_evo-4_013_0fb663a789c3",
+      "kind": "misleading",
+      "gold": "EVENT_ORDERING_FAILURE",
+      "predicted": "EVENT_ORDERING_FAILURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_evo-4_014_c4bb88d98b15",
+      "kind": "partial",
+      "gold": "EVENT_ORDERING_FAILURE",
+      "predicted": "EVENT_ORDERING_FAILURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_evo-4_015_0028e5216972",
+      "kind": "clean",
+      "gold": "EVENT_ORDERING_FAILURE",
+      "predicted": "EVENT_ORDERING_FAILURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_evo-4_016_f2b796bd77af",
+      "kind": "misleading",
+      "gold": "EVENT_ORDERING_FAILURE",
+      "predicted": "EVENT_ORDERING_FAILURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_evo-4_017_4396df0a19a6",
+      "kind": "clean",
+      "gold": "EVENT_ORDERING_FAILURE",
+      "predicted": "EVENT_ORDERING_FAILURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_evo-4_018_8c14e5a789ef",
+      "kind": "ambiguous",
+      "gold": "EVENT_ORDERING_FAILURE",
+      "predicted": "EVENT_ORDERING_FAILURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_evo-4_019_37abc897953a",
+      "kind": "ambiguous",
+      "gold": "EVENT_ORDERING_FAILURE",
+      "predicted": "EVENT_ORDERING_FAILURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_evo-4_020_3b7b68d88108",
+      "kind": "clean",
+      "gold": "EVENT_ORDERING_FAILURE",
+      "predicted": "EVENT_ORDERING_FAILURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_evo-4_021_8cff95f2f4f4",
+      "kind": "clean",
+      "gold": "EVENT_ORDERING_FAILURE",
+      "predicted": "EVENT_ORDERING_FAILURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_evo-4_022_cda9007bdef6",
+      "kind": "ambiguous",
+      "gold": "EVENT_ORDERING_FAILURE",
+      "predicted": "EVENT_ORDERING_FAILURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_evo-4_023_cd47d95f6f59",
+      "kind": "misleading",
+      "gold": "EVENT_ORDERING_FAILURE",
+      "predicted": "EVENT_ORDERING_FAILURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_evo-4_024_fce9f81fe29f",
+      "kind": "clean",
+      "gold": "EVENT_ORDERING_FAILURE",
+      "predicted": "EVENT_ORDERING_FAILURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_evo-4_025_769425947f6b",
+      "kind": "ambiguous",
+      "gold": "EVENT_ORDERING_FAILURE",
+      "predicted": "EVENT_ORDERING_FAILURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_evo-4_026_4bfe1cb60f3c",
+      "kind": "clean",
+      "gold": "EVENT_ORDERING_FAILURE",
+      "predicted": "EVENT_ORDERING_FAILURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_evo-4_027_725fa1b78b7f",
+      "kind": "partial",
+      "gold": "EVENT_ORDERING_FAILURE",
+      "predicted": "EVENT_ORDERING_FAILURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_dbc-4_000_8788dba6496f",
+      "kind": "partial",
+      "gold": "DATABASE_CONTENTION",
+      "predicted": "DATABASE_CONTENTION",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_dbc-4_001_6be461a8b235",
+      "kind": "clean",
+      "gold": "DATABASE_CONTENTION",
+      "predicted": "DATABASE_CONTENTION",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_dbc-4_002_511179106750",
+      "kind": "clean",
+      "gold": "DATABASE_CONTENTION",
+      "predicted": "DATABASE_CONTENTION",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_dbc-4_003_8c27731e15da",
+      "kind": "clean",
+      "gold": "DATABASE_CONTENTION",
+      "predicted": "DATABASE_CONTENTION",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_dbc-4_004_2c006472fe4d",
+      "kind": "clean",
+      "gold": "DATABASE_CONTENTION",
+      "predicted": "DATABASE_CONTENTION",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_dbc-4_005_007fe690363e",
+      "kind": "clean",
+      "gold": "DATABASE_CONTENTION",
+      "predicted": "DATABASE_CONTENTION",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_dbc-4_006_171c67fb7822",
+      "kind": "clean",
+      "gold": "DATABASE_CONTENTION",
+      "predicted": "DATABASE_CONTENTION",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_dbc-4_007_6a65a530af79",
+      "kind": "misleading",
+      "gold": "DATABASE_CONTENTION",
+      "predicted": "DATABASE_CONTENTION",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_dbc-4_008_55b84eb71a2d",
+      "kind": "clean",
+      "gold": "DATABASE_CONTENTION",
+      "predicted": "DATABASE_CONTENTION",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_dbc-4_009_e513d1fa9a54",
+      "kind": "clean",
+      "gold": "DATABASE_CONTENTION",
+      "predicted": "DATABASE_CONTENTION",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_dbc-4_010_36375d094b92",
+      "kind": "clean",
+      "gold": "DATABASE_CONTENTION",
+      "predicted": "DATABASE_CONTENTION",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_dbc-4_011_9d3f472cc5a4",
+      "kind": "clean",
+      "gold": "DATABASE_CONTENTION",
+      "predicted": "DATABASE_CONTENTION",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_dbc-4_012_8884c6226ab4",
+      "kind": "misleading",
+      "gold": "DATABASE_CONTENTION",
+      "predicted": "DATABASE_CONTENTION",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_dbc-4_013_eb6512fc8e61",
+      "kind": "clean",
+      "gold": "DATABASE_CONTENTION",
+      "predicted": "DATABASE_CONTENTION",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_dbc-4_014_196911d83e36",
+      "kind": "clean",
+      "gold": "DATABASE_CONTENTION",
+      "predicted": "DATABASE_CONTENTION",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_dbc-4_015_fdd160e3b0a6",
+      "kind": "misleading",
+      "gold": "DATABASE_CONTENTION",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_dbc-4_016_28f924d2d1b3",
+      "kind": "misleading",
+      "gold": "DATABASE_CONTENTION",
+      "predicted": "DATABASE_CONTENTION",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_dbc-4_017_835fa0709509",
+      "kind": "clean",
+      "gold": "DATABASE_CONTENTION",
+      "predicted": "DATABASE_CONTENTION",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_dbc-4_018_505a22fe6aad",
+      "kind": "clean",
+      "gold": "DATABASE_CONTENTION",
+      "predicted": "DATABASE_CONTENTION",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_dbc-4_019_5de484c5b641",
+      "kind": "clean",
+      "gold": "DATABASE_CONTENTION",
+      "predicted": "DATABASE_CONTENTION",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_dbc-4_020_ee74ee6bb06c",
+      "kind": "clean",
+      "gold": "DATABASE_CONTENTION",
+      "predicted": "DATABASE_CONTENTION",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_dbc-4_021_547876df0db0",
+      "kind": "clean",
+      "gold": "DATABASE_CONTENTION",
+      "predicted": "DATABASE_CONTENTION",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_dbc-4_022_6bf3b42000ce",
+      "kind": "misleading",
+      "gold": "DATABASE_CONTENTION",
+      "predicted": "DATABASE_CONTENTION",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_dbc-4_023_d805e37474b2",
+      "kind": "partial",
+      "gold": "DATABASE_CONTENTION",
+      "predicted": "DATABASE_CONTENTION",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_dbc-4_024_a164e0a3bc44",
+      "kind": "clean",
+      "gold": "DATABASE_CONTENTION",
+      "predicted": "DATABASE_CONTENTION",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_dbc-4_025_12f7c80d1086",
+      "kind": "clean",
+      "gold": "DATABASE_CONTENTION",
+      "predicted": "DATABASE_CONTENTION",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_dbc-4_026_5fcac6390f07",
+      "kind": "misleading",
+      "gold": "DATABASE_CONTENTION",
+      "predicted": "DATABASE_CONTENTION",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_dbc-4_027_4295729f3776",
+      "kind": "clean",
+      "gold": "DATABASE_CONTENTION",
+      "predicted": "DATABASE_CONTENTION",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_ext-4_000_0e7b00e66287",
+      "kind": "misleading",
+      "gold": "EXTERNAL_PROVIDER_FAILURE",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 0.4,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_ext-4_001_9e67d7f7c475",
+      "kind": "misleading",
+      "gold": "EXTERNAL_PROVIDER_FAILURE",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 0.4,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_ext-4_002_440fcb64516b",
+      "kind": "ambiguous",
+      "gold": "EXTERNAL_PROVIDER_FAILURE",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 0.4,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_ext-4_003_d43af776dd65",
+      "kind": "partial",
+      "gold": "EXTERNAL_PROVIDER_FAILURE",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_ext-4_004_e8e73746c63b",
+      "kind": "misleading",
+      "gold": "EXTERNAL_PROVIDER_FAILURE",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 0.4,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_ext-4_005_3091b0acad05",
+      "kind": "clean",
+      "gold": "EXTERNAL_PROVIDER_FAILURE",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_ext-4_006_72ca825230b8",
+      "kind": "clean",
+      "gold": "EXTERNAL_PROVIDER_FAILURE",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 0.4,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_ext-4_007_edfeedc39066",
+      "kind": "clean",
+      "gold": "EXTERNAL_PROVIDER_FAILURE",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_ext-4_008_93240f7e9120",
+      "kind": "ambiguous",
+      "gold": "EXTERNAL_PROVIDER_FAILURE",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_ext-4_009_c332989b3d52",
+      "kind": "ambiguous",
+      "gold": "EXTERNAL_PROVIDER_FAILURE",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_ext-4_010_979fe602407c",
+      "kind": "partial",
+      "gold": "EXTERNAL_PROVIDER_FAILURE",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_ext-4_011_75dcb21478fb",
+      "kind": "clean",
+      "gold": "EXTERNAL_PROVIDER_FAILURE",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_ext-4_012_112ea65168eb",
+      "kind": "partial",
+      "gold": "EXTERNAL_PROVIDER_FAILURE",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_ext-4_013_39fa2739c8db",
+      "kind": "partial",
+      "gold": "EXTERNAL_PROVIDER_FAILURE",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_ext-4_014_a376496815d0",
+      "kind": "ambiguous",
+      "gold": "EXTERNAL_PROVIDER_FAILURE",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_ext-4_015_39af6c9d80f6",
+      "kind": "clean",
+      "gold": "EXTERNAL_PROVIDER_FAILURE",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_ext-4_016_fee29f57895a",
+      "kind": "ambiguous",
+      "gold": "EXTERNAL_PROVIDER_FAILURE",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_ext-4_017_4018b9aad02c",
+      "kind": "clean",
+      "gold": "EXTERNAL_PROVIDER_FAILURE",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_ext-4_018_e28be1e41fdd",
+      "kind": "partial",
+      "gold": "EXTERNAL_PROVIDER_FAILURE",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 0.4,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_ext-4_019_b4efc477ef20",
+      "kind": "clean",
+      "gold": "EXTERNAL_PROVIDER_FAILURE",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 0.4,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_ext-4_020_3ea47a937ff8",
+      "kind": "clean",
+      "gold": "EXTERNAL_PROVIDER_FAILURE",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 0.4,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_ext-4_021_70f4eda4a04b",
+      "kind": "clean",
+      "gold": "EXTERNAL_PROVIDER_FAILURE",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_ext-4_022_41659a008d34",
+      "kind": "ambiguous",
+      "gold": "EXTERNAL_PROVIDER_FAILURE",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_ext-4_023_363ff8605ad0",
+      "kind": "clean",
+      "gold": "EXTERNAL_PROVIDER_FAILURE",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_ext-4_024_8fbd2a2a6365",
+      "kind": "clean",
+      "gold": "EXTERNAL_PROVIDER_FAILURE",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_ext-4_025_62c988007532",
+      "kind": "clean",
+      "gold": "EXTERNAL_PROVIDER_FAILURE",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_ext-4_026_57559c8c9a44",
+      "kind": "clean",
+      "gold": "EXTERNAL_PROVIDER_FAILURE",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_ext-4_027_9f6b1167ffe2",
+      "kind": "misleading",
+      "gold": "EXTERNAL_PROVIDER_FAILURE",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_rst-4_000_a5ba3e0b817d",
+      "kind": "ambiguous",
+      "gold": "RETRY_STORM",
+      "predicted": "RETRY_STORM",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_rst-4_001_240159a6019b",
+      "kind": "ambiguous",
+      "gold": "RETRY_STORM",
+      "predicted": "RETRY_STORM",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_rst-4_002_f2a32e267b16",
+      "kind": "clean",
+      "gold": "RETRY_STORM",
+      "predicted": "DUPLICATE_CAPTURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_rst-4_003_7e009e296bc2",
+      "kind": "clean",
+      "gold": "RETRY_STORM",
+      "predicted": "DUPLICATE_CAPTURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_rst-4_004_be144b96c988",
+      "kind": "ambiguous",
+      "gold": "RETRY_STORM",
+      "predicted": "RETRY_STORM",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_rst-4_005_1289f23009e0",
+      "kind": "clean",
+      "gold": "RETRY_STORM",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_rst-4_006_b8e69d5c8416",
+      "kind": "misleading",
+      "gold": "RETRY_STORM",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_rst-4_007_7f07f2e0bb0d",
+      "kind": "ambiguous",
+      "gold": "RETRY_STORM",
+      "predicted": "RETRY_STORM",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_rst-4_008_af39a28b6300",
+      "kind": "clean",
+      "gold": "RETRY_STORM",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 0.5,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_rst-4_009_a7be39f8ae80",
+      "kind": "clean",
+      "gold": "RETRY_STORM",
+      "predicted": "DUPLICATE_CAPTURE",
+      "latency_ms": 0.4,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_rst-4_010_968a7b6cb654",
+      "kind": "clean",
+      "gold": "RETRY_STORM",
+      "predicted": "DUPLICATE_CAPTURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_rst-4_011_805bd295036b",
+      "kind": "clean",
+      "gold": "RETRY_STORM",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_rst-4_012_9a52bd188695",
+      "kind": "partial",
+      "gold": "RETRY_STORM",
+      "predicted": "PAYMENT_TIMEOUT",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_rst-4_013_c5bc286b0892",
+      "kind": "clean",
+      "gold": "RETRY_STORM",
+      "predicted": "DUPLICATE_CAPTURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_rst-4_014_43b6dd244249",
+      "kind": "ambiguous",
+      "gold": "RETRY_STORM",
+      "predicted": "RETRY_STORM",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_rst-4_015_8ffee7907178",
+      "kind": "misleading",
+      "gold": "RETRY_STORM",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_rst-4_016_dcc90af0edf1",
+      "kind": "partial",
+      "gold": "RETRY_STORM",
+      "predicted": "DUPLICATE_CAPTURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_rst-4_017_95d8571b3943",
+      "kind": "clean",
+      "gold": "RETRY_STORM",
+      "predicted": "DUPLICATE_CAPTURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_rst-4_018_3d8e8566825b",
+      "kind": "ambiguous",
+      "gold": "RETRY_STORM",
+      "predicted": "RETRY_STORM",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_rst-4_019_5a151d790e43",
+      "kind": "clean",
+      "gold": "RETRY_STORM",
+      "predicted": "DUPLICATE_CAPTURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_rst-4_020_69edea93180f",
+      "kind": "ambiguous",
+      "gold": "RETRY_STORM",
+      "predicted": "RETRY_STORM",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_rst-4_021_a4a1c32b5488",
+      "kind": "misleading",
+      "gold": "RETRY_STORM",
+      "predicted": "RETRY_STORM",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_rst-4_022_8057cdf97e0b",
+      "kind": "misleading",
+      "gold": "RETRY_STORM",
+      "predicted": "DUPLICATE_CAPTURE",
+      "latency_ms": 1.5,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_rst-4_023_226cacae05c5",
+      "kind": "partial",
+      "gold": "RETRY_STORM",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_rst-4_024_e7c3a0733479",
+      "kind": "misleading",
+      "gold": "RETRY_STORM",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_rst-4_025_96cb00ce498d",
+      "kind": "clean",
+      "gold": "RETRY_STORM",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_rst-4_026_ad9f947ac28d",
+      "kind": "misleading",
+      "gold": "RETRY_STORM",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_rst-4_027_920745adbe53",
+      "kind": "ambiguous",
+      "gold": "RETRY_STORM",
+      "predicted": "RETRY_STORM",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_unk-4_000_fb3ff7fa9d3a",
+      "kind": "ood",
+      "gold": "UNKNOWN",
+      "predicted": "DATABASE_CONTENTION",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_unk-4_001_156efeb83286",
+      "kind": "ood",
+      "gold": "UNKNOWN",
+      "predicted": "DATABASE_CONTENTION",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_unk-4_002_22460ce789c4",
+      "kind": "ood",
+      "gold": "UNKNOWN",
+      "predicted": "DATABASE_CONTENTION",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_unk-4_003_1b8d853eb5c4",
+      "kind": "ood",
+      "gold": "UNKNOWN",
+      "predicted": "DATABASE_CONTENTION",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_unk-4_004_d1f66fbc1fe0",
+      "kind": "ood",
+      "gold": "UNKNOWN",
+      "predicted": "DATABASE_CONTENTION",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_unk-4_005_cdef4ad95259",
+      "kind": "ood",
+      "gold": "UNKNOWN",
+      "predicted": "DATABASE_CONTENTION",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_unk-4_006_ec934b3a459e",
+      "kind": "ood",
+      "gold": "UNKNOWN",
+      "predicted": "DATABASE_CONTENTION",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_unk-4_007_de61845a7da3",
+      "kind": "ood",
+      "gold": "UNKNOWN",
+      "predicted": "DATABASE_CONTENTION",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_unk-4_008_029ddd549234",
+      "kind": "ood",
+      "gold": "UNKNOWN",
+      "predicted": "DATABASE_CONTENTION",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_unk-4_009_7d027c632dbb",
+      "kind": "ood",
+      "gold": "UNKNOWN",
+      "predicted": "DATABASE_CONTENTION",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_unk-4_010_0ee9425d7918",
+      "kind": "ood",
+      "gold": "UNKNOWN",
+      "predicted": "DATABASE_CONTENTION",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_unk-4_011_7fb77f0bd35c",
+      "kind": "ood",
+      "gold": "UNKNOWN",
+      "predicted": "DATABASE_CONTENTION",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_unk-4_012_1fa4318fac24",
+      "kind": "ood",
+      "gold": "UNKNOWN",
+      "predicted": "DATABASE_CONTENTION",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_unk-4_013_ea54987eaa49",
+      "kind": "ood",
+      "gold": "UNKNOWN",
+      "predicted": "DATABASE_CONTENTION",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_unk-4_014_fa4df327a2a3",
+      "kind": "ood",
+      "gold": "UNKNOWN",
+      "predicted": "DATABASE_CONTENTION",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_unk-4_015_a5f69e036f29",
+      "kind": "ood",
+      "gold": "UNKNOWN",
+      "predicted": "DATABASE_CONTENTION",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_unk-4_016_d438fffa69b5",
+      "kind": "ood",
+      "gold": "UNKNOWN",
+      "predicted": "DATABASE_CONTENTION",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_unk-4_017_6dffe3fc5a91",
+      "kind": "ood",
+      "gold": "UNKNOWN",
+      "predicted": "DATABASE_CONTENTION",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_unk-4_018_500b4e0460e6",
+      "kind": "ood",
+      "gold": "UNKNOWN",
+      "predicted": "DATABASE_CONTENTION",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_unk-4_019_3246ce35e3d2",
+      "kind": "ood",
+      "gold": "UNKNOWN",
+      "predicted": "DATABASE_CONTENTION",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_unk-4_020_d1bf1e1e9ee6",
+      "kind": "ood",
+      "gold": "UNKNOWN",
+      "predicted": "DATABASE_CONTENTION",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_unk-4_021_106756197bb9",
+      "kind": "ood",
+      "gold": "UNKNOWN",
+      "predicted": "DATABASE_CONTENTION",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_unk-4_022_411d837293c5",
+      "kind": "ood",
+      "gold": "UNKNOWN",
+      "predicted": "DATABASE_CONTENTION",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_unk-4_023_c0aedb367f4d",
+      "kind": "ood",
+      "gold": "UNKNOWN",
+      "predicted": "DATABASE_CONTENTION",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_unk-4_024_9af95fe7471c",
+      "kind": "ood",
+      "gold": "UNKNOWN",
+      "predicted": "DATABASE_CONTENTION",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_unk-4_025_0db689e84ca6",
+      "kind": "ood",
+      "gold": "UNKNOWN",
+      "predicted": "DATABASE_CONTENTION",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_unk-4_026_255cd5755386",
+      "kind": "ood",
+      "gold": "UNKNOWN",
+      "predicted": "DATABASE_CONTENTION",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "tfidf",
+      "example_id": "ex_unk-4_027_3bd4709bb522",
+      "kind": "ood",
+      "gold": "UNKNOWN",
+      "predicted": "DATABASE_CONTENTION",
+      "latency_ms": 0.3,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_dup-4_000_bb5ee4db5bc9",
+      "kind": "clean",
+      "gold": "DUPLICATE_CAPTURE",
+      "predicted": "UNKNOWN",
+      "latency_ms": 1344.6,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_dup-4_001_e54114b4d6d6",
+      "kind": "clean",
+      "gold": "DUPLICATE_CAPTURE",
+      "predicted": "UNKNOWN",
+      "latency_ms": 269.0,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_dup-4_002_111a76c5a659",
+      "kind": "misleading",
+      "gold": "DUPLICATE_CAPTURE",
+      "predicted": "UNKNOWN",
+      "latency_ms": 253.4,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_dup-4_003_7b0b4107c5f9",
+      "kind": "clean",
+      "gold": "DUPLICATE_CAPTURE",
+      "predicted": "UNKNOWN",
+      "latency_ms": 267.0,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_dup-4_004_fe516ddfa9e2",
+      "kind": "clean",
+      "gold": "DUPLICATE_CAPTURE",
+      "predicted": "UNKNOWN",
+      "latency_ms": 263.8,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_dup-4_005_997279cee891",
+      "kind": "partial",
+      "gold": "DUPLICATE_CAPTURE",
+      "predicted": "UNKNOWN",
+      "latency_ms": 266.2,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_dup-4_006_02126acb0ce7",
+      "kind": "ambiguous",
+      "gold": "DUPLICATE_CAPTURE",
+      "predicted": null,
+      "latency_ms": 3112.0,
+      "error": "invalid_output"
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_dup-4_007_23ad9576cd68",
+      "kind": "misleading",
+      "gold": "DUPLICATE_CAPTURE",
+      "predicted": null,
+      "latency_ms": 3108.3,
+      "error": "invalid_output"
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_dup-4_008_6d8ebccb4b06",
+      "kind": "misleading",
+      "gold": "DUPLICATE_CAPTURE",
+      "predicted": "UNKNOWN",
+      "latency_ms": 261.2,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_dup-4_009_114f611da27a",
+      "kind": "clean",
+      "gold": "DUPLICATE_CAPTURE",
+      "predicted": "UNKNOWN",
+      "latency_ms": 267.6,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_dup-4_010_2956f28fafcf",
+      "kind": "misleading",
+      "gold": "DUPLICATE_CAPTURE",
+      "predicted": "UNKNOWN",
+      "latency_ms": 248.0,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_dup-4_011_8b2661835a5f",
+      "kind": "clean",
+      "gold": "DUPLICATE_CAPTURE",
+      "predicted": "UNKNOWN",
+      "latency_ms": 268.2,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_dup-4_012_1f61cbb16467",
+      "kind": "clean",
+      "gold": "DUPLICATE_CAPTURE",
+      "predicted": "UNKNOWN",
+      "latency_ms": 270.9,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_dup-4_013_c0941c8faf3b",
+      "kind": "misleading",
+      "gold": "DUPLICATE_CAPTURE",
+      "predicted": "UNKNOWN",
+      "latency_ms": 273.1,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_dup-4_014_7fcf95821235",
+      "kind": "misleading",
+      "gold": "DUPLICATE_CAPTURE",
+      "predicted": null,
+      "latency_ms": 3103.5,
+      "error": "invalid_output"
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_dup-4_015_09b7f79188d0",
+      "kind": "misleading",
+      "gold": "DUPLICATE_CAPTURE",
+      "predicted": "UNKNOWN",
+      "latency_ms": 256.4,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_dup-4_016_20a414c73612",
+      "kind": "clean",
+      "gold": "DUPLICATE_CAPTURE",
+      "predicted": "UNKNOWN",
+      "latency_ms": 269.4,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_dup-4_017_90dcc7c2413d",
+      "kind": "misleading",
+      "gold": "DUPLICATE_CAPTURE",
+      "predicted": "UNKNOWN",
+      "latency_ms": 256.8,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_dup-4_018_a22bcbb73ec3",
+      "kind": "clean",
+      "gold": "DUPLICATE_CAPTURE",
+      "predicted": "UNKNOWN",
+      "latency_ms": 267.6,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_dup-4_019_520de6f4ee88",
+      "kind": "ambiguous",
+      "gold": "DUPLICATE_CAPTURE",
+      "predicted": null,
+      "latency_ms": 3106.2,
+      "error": "invalid_output"
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_dup-4_020_0f4522326b05",
+      "kind": "clean",
+      "gold": "DUPLICATE_CAPTURE",
+      "predicted": "UNKNOWN",
+      "latency_ms": 266.5,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_dup-4_021_3557e8e51472",
+      "kind": "clean",
+      "gold": "DUPLICATE_CAPTURE",
+      "predicted": "UNKNOWN",
+      "latency_ms": 268.1,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_dup-4_022_9e0671bbc2ce",
+      "kind": "clean",
+      "gold": "DUPLICATE_CAPTURE",
+      "predicted": "UNKNOWN",
+      "latency_ms": 268.5,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_dup-4_023_2d3c189fd48a",
+      "kind": "clean",
+      "gold": "DUPLICATE_CAPTURE",
+      "predicted": "UNKNOWN",
+      "latency_ms": 274.3,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_dup-4_024_65c38c761869",
+      "kind": "clean",
+      "gold": "DUPLICATE_CAPTURE",
+      "predicted": "UNKNOWN",
+      "latency_ms": 267.9,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_dup-4_025_84e1f03f5c75",
+      "kind": "ambiguous",
+      "gold": "DUPLICATE_CAPTURE",
+      "predicted": null,
+      "latency_ms": 3169.7,
+      "error": "invalid_output"
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_dup-4_026_533b5e829238",
+      "kind": "clean",
+      "gold": "DUPLICATE_CAPTURE",
+      "predicted": "UNKNOWN",
+      "latency_ms": 269.7,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_dup-4_027_9fed917d8fb2",
+      "kind": "misleading",
+      "gold": "DUPLICATE_CAPTURE",
+      "predicted": "UNKNOWN",
+      "latency_ms": 252.6,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_pto-4_000_28013864fc0c",
+      "kind": "clean",
+      "gold": "PAYMENT_TIMEOUT",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 218.0,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_pto-4_001_2b24a8b39cd9",
+      "kind": "clean",
+      "gold": "PAYMENT_TIMEOUT",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 217.6,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_pto-4_002_9f4a57f1b92e",
+      "kind": "ambiguous",
+      "gold": "PAYMENT_TIMEOUT",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 227.3,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_pto-4_003_72ca6e0dc2d9",
+      "kind": "partial",
+      "gold": "PAYMENT_TIMEOUT",
+      "predicted": "UNKNOWN",
+      "latency_ms": 196.3,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_pto-4_004_cd42f204dc48",
+      "kind": "clean",
+      "gold": "PAYMENT_TIMEOUT",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 217.4,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_pto-4_005_4513eb91fd30",
+      "kind": "ambiguous",
+      "gold": "PAYMENT_TIMEOUT",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 234.4,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_pto-4_006_fba4bd348c79",
+      "kind": "misleading",
+      "gold": "PAYMENT_TIMEOUT",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 229.6,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_pto-4_007_050cafe41cba",
+      "kind": "clean",
+      "gold": "PAYMENT_TIMEOUT",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 221.2,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_pto-4_008_249ac4a814c3",
+      "kind": "ambiguous",
+      "gold": "PAYMENT_TIMEOUT",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 224.4,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_pto-4_009_d93ba51d2608",
+      "kind": "partial",
+      "gold": "PAYMENT_TIMEOUT",
+      "predicted": "UNKNOWN",
+      "latency_ms": 196.2,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_pto-4_010_fe47ac35b50c",
+      "kind": "clean",
+      "gold": "PAYMENT_TIMEOUT",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 216.8,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_pto-4_011_c07b49a185fd",
+      "kind": "misleading",
+      "gold": "PAYMENT_TIMEOUT",
+      "predicted": "PAYMENT_TIMEOUT",
+      "latency_ms": 217.5,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_pto-4_012_44aa0fdb1101",
+      "kind": "ambiguous",
+      "gold": "PAYMENT_TIMEOUT",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 224.6,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_pto-4_013_974e233afc25",
+      "kind": "partial",
+      "gold": "PAYMENT_TIMEOUT",
+      "predicted": "UNKNOWN",
+      "latency_ms": 195.3,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_pto-4_014_88dc04f4e8b8",
+      "kind": "clean",
+      "gold": "PAYMENT_TIMEOUT",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 218.1,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_pto-4_015_2409fe7f14e6",
+      "kind": "misleading",
+      "gold": "PAYMENT_TIMEOUT",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 227.8,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_pto-4_016_e7db1d5ab55b",
+      "kind": "partial",
+      "gold": "PAYMENT_TIMEOUT",
+      "predicted": "UNKNOWN",
+      "latency_ms": 196.5,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_pto-4_017_7d938d7216c8",
+      "kind": "clean",
+      "gold": "PAYMENT_TIMEOUT",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 216.0,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_pto-4_018_a81043d37e0f",
+      "kind": "misleading",
+      "gold": "PAYMENT_TIMEOUT",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 222.5,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_pto-4_019_ecca4286626e",
+      "kind": "misleading",
+      "gold": "PAYMENT_TIMEOUT",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 205.1,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_pto-4_020_c4869e07c671",
+      "kind": "ambiguous",
+      "gold": "PAYMENT_TIMEOUT",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 235.2,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_pto-4_021_84c3d12cb58e",
+      "kind": "ambiguous",
+      "gold": "PAYMENT_TIMEOUT",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 238.8,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_pto-4_022_f7f3aacaa242",
+      "kind": "misleading",
+      "gold": "PAYMENT_TIMEOUT",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 231.4,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_pto-4_023_8819c9ab06a5",
+      "kind": "misleading",
+      "gold": "PAYMENT_TIMEOUT",
+      "predicted": "PAYMENT_TIMEOUT",
+      "latency_ms": 233.7,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_pto-4_024_a914d839b421",
+      "kind": "misleading",
+      "gold": "PAYMENT_TIMEOUT",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 240.1,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_pto-4_025_81fed9c94d5e",
+      "kind": "misleading",
+      "gold": "PAYMENT_TIMEOUT",
+      "predicted": "PAYMENT_TIMEOUT",
+      "latency_ms": 217.0,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_pto-4_026_d6092012211a",
+      "kind": "partial",
+      "gold": "PAYMENT_TIMEOUT",
+      "predicted": "UNKNOWN",
+      "latency_ms": 195.8,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_pto-4_027_bd0501517cbd",
+      "kind": "partial",
+      "gold": "PAYMENT_TIMEOUT",
+      "predicted": "UNKNOWN",
+      "latency_ms": 197.6,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_led-4_000_d1c76d32a46f",
+      "kind": "partial",
+      "gold": "LEDGER_MISMATCH",
+      "predicted": "UNKNOWN",
+      "latency_ms": 252.1,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_led-4_001_8a8969b6aa99",
+      "kind": "ambiguous",
+      "gold": "LEDGER_MISMATCH",
+      "predicted": "LEDGER_MISMATCH",
+      "latency_ms": 508.0,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_led-4_002_564031640885",
+      "kind": "partial",
+      "gold": "LEDGER_MISMATCH",
+      "predicted": "UNKNOWN",
+      "latency_ms": 452.2,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_led-4_003_c0c94019f9a9",
+      "kind": "clean",
+      "gold": "LEDGER_MISMATCH",
+      "predicted": "LEDGER_MISMATCH",
+      "latency_ms": 476.0,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_led-4_004_c001aec10b86",
+      "kind": "misleading",
+      "gold": "LEDGER_MISMATCH",
+      "predicted": "PAYMENT_TIMEOUT",
+      "latency_ms": 211.4,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_led-4_005_c0debb0928de",
+      "kind": "ambiguous",
+      "gold": "LEDGER_MISMATCH",
+      "predicted": "PAYMENT_TIMEOUT",
+      "latency_ms": 251.4,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_led-4_006_927a199f0aa9",
+      "kind": "ambiguous",
+      "gold": "LEDGER_MISMATCH",
+      "predicted": "LEDGER_MISMATCH",
+      "latency_ms": 486.9,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_led-4_007_e11edbb2c9e8",
+      "kind": "clean",
+      "gold": "LEDGER_MISMATCH",
+      "predicted": "PAYMENT_TIMEOUT",
+      "latency_ms": 211.4,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_led-4_008_1fb329f63552",
+      "kind": "misleading",
+      "gold": "LEDGER_MISMATCH",
+      "predicted": "LEDGER_MISMATCH",
+      "latency_ms": 481.6,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_led-4_009_ad9b5ace7f64",
+      "kind": "clean",
+      "gold": "LEDGER_MISMATCH",
+      "predicted": "LEDGER_MISMATCH",
+      "latency_ms": 474.4,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_led-4_010_5e2441bbeb89",
+      "kind": "clean",
+      "gold": "LEDGER_MISMATCH",
+      "predicted": "LEDGER_MISMATCH",
+      "latency_ms": 474.0,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_led-4_011_269d6b52169c",
+      "kind": "ambiguous",
+      "gold": "LEDGER_MISMATCH",
+      "predicted": "PAYMENT_TIMEOUT",
+      "latency_ms": 242.5,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_led-4_012_189241638147",
+      "kind": "clean",
+      "gold": "LEDGER_MISMATCH",
+      "predicted": "PAYMENT_TIMEOUT",
+      "latency_ms": 212.5,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_led-4_013_dd020331a9dd",
+      "kind": "clean",
+      "gold": "LEDGER_MISMATCH",
+      "predicted": "LEDGER_MISMATCH",
+      "latency_ms": 475.5,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_led-4_014_f012cf9ec730",
+      "kind": "clean",
+      "gold": "LEDGER_MISMATCH",
+      "predicted": "LEDGER_MISMATCH",
+      "latency_ms": 473.0,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_led-4_015_9fd80d4c3ed1",
+      "kind": "clean",
+      "gold": "LEDGER_MISMATCH",
+      "predicted": "PAYMENT_TIMEOUT",
+      "latency_ms": 217.2,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_led-4_016_18692afef59d",
+      "kind": "misleading",
+      "gold": "LEDGER_MISMATCH",
+      "predicted": "DATABASE_CONTENTION",
+      "latency_ms": 223.9,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_led-4_017_08bb1c7502ed",
+      "kind": "partial",
+      "gold": "LEDGER_MISMATCH",
+      "predicted": "UNKNOWN",
+      "latency_ms": 556.2,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_led-4_018_f0bbb99726b7",
+      "kind": "clean",
+      "gold": "LEDGER_MISMATCH",
+      "predicted": "LEDGER_MISMATCH",
+      "latency_ms": 485.4,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_led-4_019_ffe034cc7572",
+      "kind": "clean",
+      "gold": "LEDGER_MISMATCH",
+      "predicted": "LEDGER_MISMATCH",
+      "latency_ms": 496.0,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_led-4_020_62349a119afd",
+      "kind": "partial",
+      "gold": "LEDGER_MISMATCH",
+      "predicted": "UNKNOWN",
+      "latency_ms": 503.3,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_led-4_021_5f40f5a84753",
+      "kind": "clean",
+      "gold": "LEDGER_MISMATCH",
+      "predicted": "LEDGER_MISMATCH",
+      "latency_ms": 476.4,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_led-4_022_3d43419a4d25",
+      "kind": "ambiguous",
+      "gold": "LEDGER_MISMATCH",
+      "predicted": "PAYMENT_TIMEOUT",
+      "latency_ms": 246.4,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_led-4_023_80390194f8c0",
+      "kind": "ambiguous",
+      "gold": "LEDGER_MISMATCH",
+      "predicted": "LEDGER_MISMATCH",
+      "latency_ms": 504.3,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_led-4_024_c5b3822b6769",
+      "kind": "clean",
+      "gold": "LEDGER_MISMATCH",
+      "predicted": "LEDGER_MISMATCH",
+      "latency_ms": 475.9,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_led-4_025_843c1bbb5ba4",
+      "kind": "ambiguous",
+      "gold": "LEDGER_MISMATCH",
+      "predicted": "PAYMENT_TIMEOUT",
+      "latency_ms": 247.8,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_led-4_026_180cac667dfa",
+      "kind": "clean",
+      "gold": "LEDGER_MISMATCH",
+      "predicted": "LEDGER_MISMATCH",
+      "latency_ms": 475.5,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_led-4_027_0424b538434a",
+      "kind": "clean",
+      "gold": "LEDGER_MISMATCH",
+      "predicted": "LEDGER_MISMATCH",
+      "latency_ms": 478.1,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_evo-4_000_7874ccde54a6",
+      "kind": "ambiguous",
+      "gold": "EVENT_ORDERING_FAILURE",
+      "predicted": null,
+      "latency_ms": 462.1,
+      "error": "invalid_output"
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_evo-4_001_39d4a25580ef",
+      "kind": "clean",
+      "gold": "EVENT_ORDERING_FAILURE",
+      "predicted": "EVENT_ORDERING_FAILURE",
+      "latency_ms": 209.4,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_evo-4_002_6302c649fff7",
+      "kind": "ambiguous",
+      "gold": "EVENT_ORDERING_FAILURE",
+      "predicted": "EVENT_ORDERING_FAILURE",
+      "latency_ms": 210.2,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_evo-4_003_dcba51ac110a",
+      "kind": "clean",
+      "gold": "EVENT_ORDERING_FAILURE",
+      "predicted": null,
+      "latency_ms": 463.1,
+      "error": "invalid_output"
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_evo-4_004_cad760c4a12e",
+      "kind": "clean",
+      "gold": "EVENT_ORDERING_FAILURE",
+      "predicted": "EVENT_ORDERING_FAILURE",
+      "latency_ms": 202.4,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_evo-4_005_953e8695f510",
+      "kind": "misleading",
+      "gold": "EVENT_ORDERING_FAILURE",
+      "predicted": "EVENT_ORDERING_FAILURE",
+      "latency_ms": 252.1,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_evo-4_006_6ba1aad23c0b",
+      "kind": "ambiguous",
+      "gold": "EVENT_ORDERING_FAILURE",
+      "predicted": "EVENT_ORDERING_FAILURE",
+      "latency_ms": 210.2,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_evo-4_007_49497da050f6",
+      "kind": "clean",
+      "gold": "EVENT_ORDERING_FAILURE",
+      "predicted": null,
+      "latency_ms": 588.5,
+      "error": "invalid_output"
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_evo-4_008_747ed9a858c1",
+      "kind": "ambiguous",
+      "gold": "EVENT_ORDERING_FAILURE",
+      "predicted": "EVENT_ORDERING_FAILURE",
+      "latency_ms": 240.6,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_evo-4_009_674c30260949",
+      "kind": "clean",
+      "gold": "EVENT_ORDERING_FAILURE",
+      "predicted": null,
+      "latency_ms": 462.6,
+      "error": "invalid_output"
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_evo-4_010_309f0066e5e6",
+      "kind": "misleading",
+      "gold": "EVENT_ORDERING_FAILURE",
+      "predicted": "EVENT_ORDERING_FAILURE",
+      "latency_ms": 243.4,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_evo-4_011_b0b419c5be52",
+      "kind": "clean",
+      "gold": "EVENT_ORDERING_FAILURE",
+      "predicted": "EVENT_ORDERING_FAILURE",
+      "latency_ms": 227.7,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_evo-4_012_b6a7fea9375e",
+      "kind": "clean",
+      "gold": "EVENT_ORDERING_FAILURE",
+      "predicted": "EVENT_ORDERING_FAILURE",
+      "latency_ms": 279.1,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_evo-4_013_0fb663a789c3",
+      "kind": "misleading",
+      "gold": "EVENT_ORDERING_FAILURE",
+      "predicted": "EVENT_ORDERING_FAILURE",
+      "latency_ms": 215.8,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_evo-4_014_c4bb88d98b15",
+      "kind": "partial",
+      "gold": "EVENT_ORDERING_FAILURE",
+      "predicted": "EVENT_ORDERING_FAILURE",
+      "latency_ms": 245.8,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_evo-4_015_0028e5216972",
+      "kind": "clean",
+      "gold": "EVENT_ORDERING_FAILURE",
+      "predicted": null,
+      "latency_ms": 596.6,
+      "error": "invalid_output"
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_evo-4_016_f2b796bd77af",
+      "kind": "misleading",
+      "gold": "EVENT_ORDERING_FAILURE",
+      "predicted": "EVENT_ORDERING_FAILURE",
+      "latency_ms": 246.6,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_evo-4_017_4396df0a19a6",
+      "kind": "clean",
+      "gold": "EVENT_ORDERING_FAILURE",
+      "predicted": "EVENT_ORDERING_FAILURE",
+      "latency_ms": 239.4,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_evo-4_018_8c14e5a789ef",
+      "kind": "ambiguous",
+      "gold": "EVENT_ORDERING_FAILURE",
+      "predicted": "EVENT_ORDERING_FAILURE",
+      "latency_ms": 211.6,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_evo-4_019_37abc897953a",
+      "kind": "ambiguous",
+      "gold": "EVENT_ORDERING_FAILURE",
+      "predicted": "EVENT_ORDERING_FAILURE",
+      "latency_ms": 276.4,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_evo-4_020_3b7b68d88108",
+      "kind": "clean",
+      "gold": "EVENT_ORDERING_FAILURE",
+      "predicted": null,
+      "latency_ms": 461.1,
+      "error": "invalid_output"
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_evo-4_021_8cff95f2f4f4",
+      "kind": "clean",
+      "gold": "EVENT_ORDERING_FAILURE",
+      "predicted": "EVENT_ORDERING_FAILURE",
+      "latency_ms": 274.4,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_evo-4_022_cda9007bdef6",
+      "kind": "ambiguous",
+      "gold": "EVENT_ORDERING_FAILURE",
+      "predicted": null,
+      "latency_ms": 463.3,
+      "error": "invalid_output"
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_evo-4_023_cd47d95f6f59",
+      "kind": "misleading",
+      "gold": "EVENT_ORDERING_FAILURE",
+      "predicted": "EVENT_ORDERING_FAILURE",
+      "latency_ms": 245.8,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_evo-4_024_fce9f81fe29f",
+      "kind": "clean",
+      "gold": "EVENT_ORDERING_FAILURE",
+      "predicted": "EVENT_ORDERING_FAILURE",
+      "latency_ms": 435.2,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_evo-4_025_769425947f6b",
+      "kind": "ambiguous",
+      "gold": "EVENT_ORDERING_FAILURE",
+      "predicted": "EVENT_ORDERING_FAILURE",
+      "latency_ms": 210.9,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_evo-4_026_4bfe1cb60f3c",
+      "kind": "clean",
+      "gold": "EVENT_ORDERING_FAILURE",
+      "predicted": null,
+      "latency_ms": 437.3,
+      "error": "invalid_output"
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_evo-4_027_725fa1b78b7f",
+      "kind": "partial",
+      "gold": "EVENT_ORDERING_FAILURE",
+      "predicted": "EVENT_ORDERING_FAILURE",
+      "latency_ms": 289.2,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_dbc-4_000_8788dba6496f",
+      "kind": "partial",
+      "gold": "DATABASE_CONTENTION",
+      "predicted": "DATABASE_CONTENTION",
+      "latency_ms": 198.7,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_dbc-4_001_6be461a8b235",
+      "kind": "clean",
+      "gold": "DATABASE_CONTENTION",
+      "predicted": "DATABASE_CONTENTION",
+      "latency_ms": 194.7,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_dbc-4_002_511179106750",
+      "kind": "clean",
+      "gold": "DATABASE_CONTENTION",
+      "predicted": "DATABASE_CONTENTION",
+      "latency_ms": 203.1,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_dbc-4_003_8c27731e15da",
+      "kind": "clean",
+      "gold": "DATABASE_CONTENTION",
+      "predicted": "DATABASE_CONTENTION",
+      "latency_ms": 198.8,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_dbc-4_004_2c006472fe4d",
+      "kind": "clean",
+      "gold": "DATABASE_CONTENTION",
+      "predicted": "DATABASE_CONTENTION",
+      "latency_ms": 199.9,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_dbc-4_005_007fe690363e",
+      "kind": "clean",
+      "gold": "DATABASE_CONTENTION",
+      "predicted": "DATABASE_CONTENTION",
+      "latency_ms": 203.0,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_dbc-4_006_171c67fb7822",
+      "kind": "clean",
+      "gold": "DATABASE_CONTENTION",
+      "predicted": "DATABASE_CONTENTION",
+      "latency_ms": 200.8,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_dbc-4_007_6a65a530af79",
+      "kind": "misleading",
+      "gold": "DATABASE_CONTENTION",
+      "predicted": "DATABASE_CONTENTION",
+      "latency_ms": 199.9,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_dbc-4_008_55b84eb71a2d",
+      "kind": "clean",
+      "gold": "DATABASE_CONTENTION",
+      "predicted": "DATABASE_CONTENTION",
+      "latency_ms": 202.1,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_dbc-4_009_e513d1fa9a54",
+      "kind": "clean",
+      "gold": "DATABASE_CONTENTION",
+      "predicted": "DATABASE_CONTENTION",
+      "latency_ms": 197.6,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_dbc-4_010_36375d094b92",
+      "kind": "clean",
+      "gold": "DATABASE_CONTENTION",
+      "predicted": "DATABASE_CONTENTION",
+      "latency_ms": 204.1,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_dbc-4_011_9d3f472cc5a4",
+      "kind": "clean",
+      "gold": "DATABASE_CONTENTION",
+      "predicted": "DATABASE_CONTENTION",
+      "latency_ms": 200.7,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_dbc-4_012_8884c6226ab4",
+      "kind": "misleading",
+      "gold": "DATABASE_CONTENTION",
+      "predicted": "DATABASE_CONTENTION",
+      "latency_ms": 198.0,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_dbc-4_013_eb6512fc8e61",
+      "kind": "clean",
+      "gold": "DATABASE_CONTENTION",
+      "predicted": "DATABASE_CONTENTION",
+      "latency_ms": 200.4,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_dbc-4_014_196911d83e36",
+      "kind": "clean",
+      "gold": "DATABASE_CONTENTION",
+      "predicted": "UNKNOWN",
+      "latency_ms": 460.5,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_dbc-4_015_fdd160e3b0a6",
+      "kind": "misleading",
+      "gold": "DATABASE_CONTENTION",
+      "predicted": "PAYMENT_TIMEOUT",
+      "latency_ms": 204.7,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_dbc-4_016_28f924d2d1b3",
+      "kind": "misleading",
+      "gold": "DATABASE_CONTENTION",
+      "predicted": "DATABASE_CONTENTION",
+      "latency_ms": 199.7,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_dbc-4_017_835fa0709509",
+      "kind": "clean",
+      "gold": "DATABASE_CONTENTION",
+      "predicted": "DATABASE_CONTENTION",
+      "latency_ms": 198.5,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_dbc-4_018_505a22fe6aad",
+      "kind": "clean",
+      "gold": "DATABASE_CONTENTION",
+      "predicted": "DATABASE_CONTENTION",
+      "latency_ms": 199.5,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_dbc-4_019_5de484c5b641",
+      "kind": "clean",
+      "gold": "DATABASE_CONTENTION",
+      "predicted": "DATABASE_CONTENTION",
+      "latency_ms": 198.7,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_dbc-4_020_ee74ee6bb06c",
+      "kind": "clean",
+      "gold": "DATABASE_CONTENTION",
+      "predicted": "DATABASE_CONTENTION",
+      "latency_ms": 198.3,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_dbc-4_021_547876df0db0",
+      "kind": "clean",
+      "gold": "DATABASE_CONTENTION",
+      "predicted": "DATABASE_CONTENTION",
+      "latency_ms": 200.9,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_dbc-4_022_6bf3b42000ce",
+      "kind": "misleading",
+      "gold": "DATABASE_CONTENTION",
+      "predicted": "UNKNOWN",
+      "latency_ms": 496.0,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_dbc-4_023_d805e37474b2",
+      "kind": "partial",
+      "gold": "DATABASE_CONTENTION",
+      "predicted": "DATABASE_CONTENTION",
+      "latency_ms": 241.4,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_dbc-4_024_a164e0a3bc44",
+      "kind": "clean",
+      "gold": "DATABASE_CONTENTION",
+      "predicted": "DATABASE_CONTENTION",
+      "latency_ms": 198.0,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_dbc-4_025_12f7c80d1086",
+      "kind": "clean",
+      "gold": "DATABASE_CONTENTION",
+      "predicted": "DATABASE_CONTENTION",
+      "latency_ms": 198.0,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_dbc-4_026_5fcac6390f07",
+      "kind": "misleading",
+      "gold": "DATABASE_CONTENTION",
+      "predicted": "DATABASE_CONTENTION",
+      "latency_ms": 199.9,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_dbc-4_027_4295729f3776",
+      "kind": "clean",
+      "gold": "DATABASE_CONTENTION",
+      "predicted": "DATABASE_CONTENTION",
+      "latency_ms": 199.1,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_ext-4_000_0e7b00e66287",
+      "kind": "misleading",
+      "gold": "EXTERNAL_PROVIDER_FAILURE",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 221.7,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_ext-4_001_9e67d7f7c475",
+      "kind": "misleading",
+      "gold": "EXTERNAL_PROVIDER_FAILURE",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 216.2,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_ext-4_002_440fcb64516b",
+      "kind": "ambiguous",
+      "gold": "EXTERNAL_PROVIDER_FAILURE",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 194.3,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_ext-4_003_d43af776dd65",
+      "kind": "partial",
+      "gold": "EXTERNAL_PROVIDER_FAILURE",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 190.5,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_ext-4_004_e8e73746c63b",
+      "kind": "misleading",
+      "gold": "EXTERNAL_PROVIDER_FAILURE",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 219.3,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_ext-4_005_3091b0acad05",
+      "kind": "clean",
+      "gold": "EXTERNAL_PROVIDER_FAILURE",
+      "predicted": "PAYMENT_TIMEOUT",
+      "latency_ms": 193.9,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_ext-4_006_72ca825230b8",
+      "kind": "clean",
+      "gold": "EXTERNAL_PROVIDER_FAILURE",
+      "predicted": "PAYMENT_TIMEOUT",
+      "latency_ms": 197.7,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_ext-4_007_edfeedc39066",
+      "kind": "clean",
+      "gold": "EXTERNAL_PROVIDER_FAILURE",
+      "predicted": "PAYMENT_TIMEOUT",
+      "latency_ms": 195.4,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_ext-4_008_93240f7e9120",
+      "kind": "ambiguous",
+      "gold": "EXTERNAL_PROVIDER_FAILURE",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 206.5,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_ext-4_009_c332989b3d52",
+      "kind": "ambiguous",
+      "gold": "EXTERNAL_PROVIDER_FAILURE",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 208.7,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_ext-4_010_979fe602407c",
+      "kind": "partial",
+      "gold": "EXTERNAL_PROVIDER_FAILURE",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 186.9,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_ext-4_011_75dcb21478fb",
+      "kind": "clean",
+      "gold": "EXTERNAL_PROVIDER_FAILURE",
+      "predicted": "PAYMENT_TIMEOUT",
+      "latency_ms": 192.0,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_ext-4_012_112ea65168eb",
+      "kind": "partial",
+      "gold": "EXTERNAL_PROVIDER_FAILURE",
+      "predicted": "PAYMENT_TIMEOUT",
+      "latency_ms": 244.5,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_ext-4_013_39fa2739c8db",
+      "kind": "partial",
+      "gold": "EXTERNAL_PROVIDER_FAILURE",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 196.9,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_ext-4_014_a376496815d0",
+      "kind": "ambiguous",
+      "gold": "EXTERNAL_PROVIDER_FAILURE",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 198.5,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_ext-4_015_39af6c9d80f6",
+      "kind": "clean",
+      "gold": "EXTERNAL_PROVIDER_FAILURE",
+      "predicted": "PAYMENT_TIMEOUT",
+      "latency_ms": 191.7,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_ext-4_016_fee29f57895a",
+      "kind": "ambiguous",
+      "gold": "EXTERNAL_PROVIDER_FAILURE",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 198.8,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_ext-4_017_4018b9aad02c",
+      "kind": "clean",
+      "gold": "EXTERNAL_PROVIDER_FAILURE",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 198.7,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_ext-4_018_e28be1e41fdd",
+      "kind": "partial",
+      "gold": "EXTERNAL_PROVIDER_FAILURE",
+      "predicted": "PAYMENT_TIMEOUT",
+      "latency_ms": 251.3,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_ext-4_019_b4efc477ef20",
+      "kind": "clean",
+      "gold": "EXTERNAL_PROVIDER_FAILURE",
+      "predicted": "PAYMENT_TIMEOUT",
+      "latency_ms": 192.9,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_ext-4_020_3ea47a937ff8",
+      "kind": "clean",
+      "gold": "EXTERNAL_PROVIDER_FAILURE",
+      "predicted": "PAYMENT_TIMEOUT",
+      "latency_ms": 192.7,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_ext-4_021_70f4eda4a04b",
+      "kind": "clean",
+      "gold": "EXTERNAL_PROVIDER_FAILURE",
+      "predicted": "PAYMENT_TIMEOUT",
+      "latency_ms": 192.7,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_ext-4_022_41659a008d34",
+      "kind": "ambiguous",
+      "gold": "EXTERNAL_PROVIDER_FAILURE",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 196.5,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_ext-4_023_363ff8605ad0",
+      "kind": "clean",
+      "gold": "EXTERNAL_PROVIDER_FAILURE",
+      "predicted": "PAYMENT_TIMEOUT",
+      "latency_ms": 194.0,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_ext-4_024_8fbd2a2a6365",
+      "kind": "clean",
+      "gold": "EXTERNAL_PROVIDER_FAILURE",
+      "predicted": "PAYMENT_TIMEOUT",
+      "latency_ms": 191.8,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_ext-4_025_62c988007532",
+      "kind": "clean",
+      "gold": "EXTERNAL_PROVIDER_FAILURE",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 202.1,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_ext-4_026_57559c8c9a44",
+      "kind": "clean",
+      "gold": "EXTERNAL_PROVIDER_FAILURE",
+      "predicted": "PAYMENT_TIMEOUT",
+      "latency_ms": 190.9,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_ext-4_027_9f6b1167ffe2",
+      "kind": "misleading",
+      "gold": "EXTERNAL_PROVIDER_FAILURE",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 239.8,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_rst-4_000_a5ba3e0b817d",
+      "kind": "ambiguous",
+      "gold": "RETRY_STORM",
+      "predicted": "UNKNOWN",
+      "latency_ms": 451.0,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_rst-4_001_240159a6019b",
+      "kind": "ambiguous",
+      "gold": "RETRY_STORM",
+      "predicted": "UNKNOWN",
+      "latency_ms": 454.1,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_rst-4_002_f2a32e267b16",
+      "kind": "clean",
+      "gold": "RETRY_STORM",
+      "predicted": "UNKNOWN",
+      "latency_ms": 499.9,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_rst-4_003_7e009e296bc2",
+      "kind": "clean",
+      "gold": "RETRY_STORM",
+      "predicted": "UNKNOWN",
+      "latency_ms": 454.2,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_rst-4_004_be144b96c988",
+      "kind": "ambiguous",
+      "gold": "RETRY_STORM",
+      "predicted": "UNKNOWN",
+      "latency_ms": 447.7,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_rst-4_005_1289f23009e0",
+      "kind": "clean",
+      "gold": "RETRY_STORM",
+      "predicted": "UNKNOWN",
+      "latency_ms": 451.6,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_rst-4_006_b8e69d5c8416",
+      "kind": "misleading",
+      "gold": "RETRY_STORM",
+      "predicted": "UNKNOWN",
+      "latency_ms": 485.8,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_rst-4_007_7f07f2e0bb0d",
+      "kind": "ambiguous",
+      "gold": "RETRY_STORM",
+      "predicted": "UNKNOWN",
+      "latency_ms": 444.3,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_rst-4_008_af39a28b6300",
+      "kind": "clean",
+      "gold": "RETRY_STORM",
+      "predicted": "UNKNOWN",
+      "latency_ms": 452.0,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_rst-4_009_a7be39f8ae80",
+      "kind": "clean",
+      "gold": "RETRY_STORM",
+      "predicted": "UNKNOWN",
+      "latency_ms": 442.9,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_rst-4_010_968a7b6cb654",
+      "kind": "clean",
+      "gold": "RETRY_STORM",
+      "predicted": "UNKNOWN",
+      "latency_ms": 455.2,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_rst-4_011_805bd295036b",
+      "kind": "clean",
+      "gold": "RETRY_STORM",
+      "predicted": "UNKNOWN",
+      "latency_ms": 490.5,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_rst-4_012_9a52bd188695",
+      "kind": "partial",
+      "gold": "RETRY_STORM",
+      "predicted": "UNKNOWN",
+      "latency_ms": 524.8,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_rst-4_013_c5bc286b0892",
+      "kind": "clean",
+      "gold": "RETRY_STORM",
+      "predicted": "UNKNOWN",
+      "latency_ms": 499.3,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_rst-4_014_43b6dd244249",
+      "kind": "ambiguous",
+      "gold": "RETRY_STORM",
+      "predicted": "UNKNOWN",
+      "latency_ms": 444.8,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_rst-4_015_8ffee7907178",
+      "kind": "misleading",
+      "gold": "RETRY_STORM",
+      "predicted": "UNKNOWN",
+      "latency_ms": 486.3,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_rst-4_016_dcc90af0edf1",
+      "kind": "partial",
+      "gold": "RETRY_STORM",
+      "predicted": "RETRY_STORM",
+      "latency_ms": 225.0,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_rst-4_017_95d8571b3943",
+      "kind": "clean",
+      "gold": "RETRY_STORM",
+      "predicted": "UNKNOWN",
+      "latency_ms": 454.4,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_rst-4_018_3d8e8566825b",
+      "kind": "ambiguous",
+      "gold": "RETRY_STORM",
+      "predicted": "UNKNOWN",
+      "latency_ms": 451.4,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_rst-4_019_5a151d790e43",
+      "kind": "clean",
+      "gold": "RETRY_STORM",
+      "predicted": "UNKNOWN",
+      "latency_ms": 456.9,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_rst-4_020_69edea93180f",
+      "kind": "ambiguous",
+      "gold": "RETRY_STORM",
+      "predicted": "UNKNOWN",
+      "latency_ms": 453.3,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_rst-4_021_a4a1c32b5488",
+      "kind": "misleading",
+      "gold": "RETRY_STORM",
+      "predicted": "UNKNOWN",
+      "latency_ms": 466.8,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_rst-4_022_8057cdf97e0b",
+      "kind": "misleading",
+      "gold": "RETRY_STORM",
+      "predicted": "PAYMENT_TIMEOUT",
+      "latency_ms": 484.5,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_rst-4_023_226cacae05c5",
+      "kind": "partial",
+      "gold": "RETRY_STORM",
+      "predicted": "UNKNOWN",
+      "latency_ms": 537.6,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_rst-4_024_e7c3a0733479",
+      "kind": "misleading",
+      "gold": "RETRY_STORM",
+      "predicted": "UNKNOWN",
+      "latency_ms": 454.2,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_rst-4_025_96cb00ce498d",
+      "kind": "clean",
+      "gold": "RETRY_STORM",
+      "predicted": "UNKNOWN",
+      "latency_ms": 505.4,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_rst-4_026_ad9f947ac28d",
+      "kind": "misleading",
+      "gold": "RETRY_STORM",
+      "predicted": "PAYMENT_TIMEOUT",
+      "latency_ms": 462.4,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_rst-4_027_920745adbe53",
+      "kind": "ambiguous",
+      "gold": "RETRY_STORM",
+      "predicted": "UNKNOWN",
+      "latency_ms": 461.4,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_unk-4_000_fb3ff7fa9d3a",
+      "kind": "ood",
+      "gold": "UNKNOWN",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 204.2,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_unk-4_001_156efeb83286",
+      "kind": "ood",
+      "gold": "UNKNOWN",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 199.4,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_unk-4_002_22460ce789c4",
+      "kind": "ood",
+      "gold": "UNKNOWN",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 201.8,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_unk-4_003_1b8d853eb5c4",
+      "kind": "ood",
+      "gold": "UNKNOWN",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 197.8,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_unk-4_004_d1f66fbc1fe0",
+      "kind": "ood",
+      "gold": "UNKNOWN",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 198.7,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_unk-4_005_cdef4ad95259",
+      "kind": "ood",
+      "gold": "UNKNOWN",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 199.5,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_unk-4_006_ec934b3a459e",
+      "kind": "ood",
+      "gold": "UNKNOWN",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 201.9,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_unk-4_007_de61845a7da3",
+      "kind": "ood",
+      "gold": "UNKNOWN",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 200.1,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_unk-4_008_029ddd549234",
+      "kind": "ood",
+      "gold": "UNKNOWN",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 199.4,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_unk-4_009_7d027c632dbb",
+      "kind": "ood",
+      "gold": "UNKNOWN",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 202.2,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_unk-4_010_0ee9425d7918",
+      "kind": "ood",
+      "gold": "UNKNOWN",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 201.1,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_unk-4_011_7fb77f0bd35c",
+      "kind": "ood",
+      "gold": "UNKNOWN",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 199.5,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_unk-4_012_1fa4318fac24",
+      "kind": "ood",
+      "gold": "UNKNOWN",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 203.8,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_unk-4_013_ea54987eaa49",
+      "kind": "ood",
+      "gold": "UNKNOWN",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 197.9,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_unk-4_014_fa4df327a2a3",
+      "kind": "ood",
+      "gold": "UNKNOWN",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 199.0,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_unk-4_015_a5f69e036f29",
+      "kind": "ood",
+      "gold": "UNKNOWN",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 199.1,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_unk-4_016_d438fffa69b5",
+      "kind": "ood",
+      "gold": "UNKNOWN",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 197.4,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_unk-4_017_6dffe3fc5a91",
+      "kind": "ood",
+      "gold": "UNKNOWN",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 201.7,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_unk-4_018_500b4e0460e6",
+      "kind": "ood",
+      "gold": "UNKNOWN",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 198.8,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_unk-4_019_3246ce35e3d2",
+      "kind": "ood",
+      "gold": "UNKNOWN",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 197.0,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_unk-4_020_d1bf1e1e9ee6",
+      "kind": "ood",
+      "gold": "UNKNOWN",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 203.2,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_unk-4_021_106756197bb9",
+      "kind": "ood",
+      "gold": "UNKNOWN",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 205.7,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_unk-4_022_411d837293c5",
+      "kind": "ood",
+      "gold": "UNKNOWN",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 203.0,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_unk-4_023_c0aedb367f4d",
+      "kind": "ood",
+      "gold": "UNKNOWN",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 198.8,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_unk-4_024_9af95fe7471c",
+      "kind": "ood",
+      "gold": "UNKNOWN",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 199.1,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_unk-4_025_0db689e84ca6",
+      "kind": "ood",
+      "gold": "UNKNOWN",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 199.0,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_unk-4_026_255cd5755386",
+      "kind": "ood",
+      "gold": "UNKNOWN",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 199.2,
+      "error": null
+    },
+    {
+      "backend": "mlx-lora",
+      "example_id": "ex_unk-4_027_3bd4709bb522",
+      "kind": "ood",
+      "gold": "UNKNOWN",
+      "predicted": "EXTERNAL_PROVIDER_FAILURE",
+      "latency_ms": 200.7,
+      "error": null
+    }
+  ]
+}

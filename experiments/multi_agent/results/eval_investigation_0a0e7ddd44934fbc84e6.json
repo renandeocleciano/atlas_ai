@@ -1,0 +1,770 @@
+{
+  "id": "eval_investigation_0a0e7ddd44934fbc84e6",
+  "kind": "investigation",
+  "name": "investigation variants (demo)",
+  "mode": "demo",
+  "dataset_version": "incidents-v1",
+  "started_at": "2026-12-02T03:20:12.551817+00:00",
+  "completed_at": "2026-12-02T03:20:14.787682+00:00",
+  "config": {
+    "variants": [
+      "single_agent",
+      "single_agent_rag",
+      "multi_agent_rag",
+      "multi_agent_rag_classifier",
+      "multi_agent_no_validation"
+    ],
+    "repeats": 1,
+    "routing": {
+      "classify_incident": {
+        "primary": "deterministic:rules-v1",
+        "fallbacks": [],
+        "allow_fallback": false,
+        "rationale": "Demo mode: rule-based policy, no LLM.",
+        "provider_available": true
+      },
+      "plan_investigation": {
+        "primary": "deterministic:rules-v1",
+        "fallbacks": [],
+        "allow_fallback": false,
+        "rationale": "Demo mode: rule-based policy, no LLM.",
+        "provider_available": true
+      },
+      "interpret_evidence": {
+        "primary": "deterministic:rules-v1",
+        "fallbacks": [],
+        "allow_fallback": false,
+        "rationale": "Demo mode: rule-based policy, no LLM.",
+        "provider_available": true
+      },
+      "validate_findings": {
+        "primary": "deterministic:rules-v1",
+        "fallbacks": [],
+        "allow_fallback": false,
+        "rationale": "Demo mode: rule-based policy, no LLM.",
+        "provider_available": true
+      },
+      "synthesize_report": {
+        "primary": "deterministic:rules-v1",
+        "fallbacks": [],
+        "allow_fallback": false,
+        "rationale": "Demo mode: rule-based policy, no LLM.",
+        "provider_available": true
+      },
+      "single_agent_investigation": {
+        "primary": "deterministic:rules-v1",
+        "fallbacks": [],
+        "allow_fallback": false,
+        "rationale": "Demo mode: the single-agent baseline needs a real LLM; the demo policy declines.",
+        "provider_available": true
+      }
+    },
+    "classifier_backend": "tfidf",
+    "embedding_model": "local:hash-768",
+    "budget": {
+      "max_model_calls": 40,
+      "max_total_tokens": 200000,
+      "max_cost_usd": "1.0"
+    },
+    "environment": {
+      "python": "3.13.11",
+      "platform": "macOS-26.0",
+      "machine": "arm64",
+      "git_commit": "5cff4e6"
+    }
+  },
+  "metrics": {
+    "variants": {
+      "single_agent": {
+        "runs": 0,
+        "skipped_reason": "requires a live LLM provider (no deterministic policy for free-form tool use); run `make evaluate-live` with --confirm-cost"
+      },
+      "single_agent_rag": {
+        "runs": 0,
+        "skipped_reason": "requires a live LLM provider (no deterministic policy for free-form tool use); run `make evaluate-live` with --confirm-cost"
+      },
+      "multi_agent_rag": {
+        "runs": 4,
+        "completion_rate": 1.0,
+        "failure_rate": 0.0,
+        "root_cause_accuracy": 1.0,
+        "root_cause_in_any_hypothesis": 1.0,
+        "fact_recall": 1.0,
+        "forbidden_claim_rate": 0.0,
+        "citation_validity": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "action_precision": 1.0,
+        "action_recall": 1.0,
+        "avg_latency_s": 0.18640177050838247,
+        "avg_tokens": 0.0,
+        "avg_model_calls": 6.5,
+        "avg_cost_usd": 0.0,
+        "skipped_reason": null
+      },
+      "multi_agent_rag_classifier": {
+        "runs": 4,
+        "completion_rate": 1.0,
+        "failure_rate": 0.0,
+        "root_cause_accuracy": 1.0,
+        "root_cause_in_any_hypothesis": 1.0,
+        "fact_recall": 1.0,
+        "forbidden_claim_rate": 0.0,
+        "citation_validity": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "action_precision": 1.0,
+        "action_recall": 1.0,
+        "avg_latency_s": 0.17393367720069364,
+        "avg_tokens": 0.0,
+        "avg_model_calls": 6.5,
+        "avg_cost_usd": 0.0,
+        "skipped_reason": null
+      },
+      "multi_agent_no_validation": {
+        "runs": 4,
+        "completion_rate": 1.0,
+        "failure_rate": 0.0,
+        "root_cause_accuracy": 1.0,
+        "root_cause_in_any_hypothesis": 1.0,
+        "fact_recall": 1.0,
+        "forbidden_claim_rate": 0.0,
+        "citation_validity": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "action_precision": 1.0,
+        "action_recall": 1.0,
+        "avg_latency_s": 0.16364343726309016,
+        "avg_tokens": 0.0,
+        "avg_model_calls": 5.5,
+        "avg_cost_usd": 0.0,
+        "skipped_reason": null
+      }
+    },
+    "per_scenario": [
+      {
+        "variant": "multi_agent_rag",
+        "scenario": "checkout-db-lock-contention",
+        "status": "completed",
+        "root_cause_correct": true,
+        "fact_recall": 1.0,
+        "forbidden_violations": 0,
+        "action_recall": 1.0,
+        "latency_s": 0.37,
+        "tokens": 0
+      },
+      {
+        "variant": "multi_agent_rag",
+        "scenario": "duplicate-payment-after-timeout",
+        "status": "completed",
+        "root_cause_correct": true,
+        "fact_recall": 1.0,
+        "forbidden_violations": 0,
+        "action_recall": 1.0,
+        "latency_s": 0.16,
+        "tokens": 0
+      },
+      {
+        "variant": "multi_agent_rag",
+        "scenario": "provider-latency-no-duplicate",
+        "status": "completed",
+        "root_cause_correct": true,
+        "fact_recall": 1.0,
+        "forbidden_violations": 0,
+        "action_recall": 1.0,
+        "latency_s": 0.12,
+        "tokens": 0
+      },
+      {
+        "variant": "multi_agent_rag",
+        "scenario": "subscription-cancellation-out-of-order",
+        "status": "completed",
+        "root_cause_correct": true,
+        "fact_recall": 1.0,
+        "forbidden_violations": 0,
+        "action_recall": 1.0,
+        "latency_s": 0.1,
+        "tokens": 0
+      },
+      {
+        "variant": "multi_agent_rag_classifier",
+        "scenario": "checkout-db-lock-contention",
+        "status": "completed",
+        "root_cause_correct": true,
+        "fact_recall": 1.0,
+        "forbidden_violations": 0,
+        "action_recall": 1.0,
+        "latency_s": 0.33,
+        "tokens": 0
+      },
+      {
+        "variant": "multi_agent_rag_classifier",
+        "scenario": "duplicate-payment-after-timeout",
+        "status": "completed",
+        "root_cause_correct": true,
+        "fact_recall": 1.0,
+        "forbidden_violations": 0,
+        "action_recall": 1.0,
+        "latency_s": 0.15,
+        "tokens": 0
+      },
+      {
+        "variant": "multi_agent_rag_classifier",
+        "scenario": "provider-latency-no-duplicate",
+        "status": "completed",
+        "root_cause_correct": true,
+        "fact_recall": 1.0,
+        "forbidden_violations": 0,
+        "action_recall": 1.0,
+        "latency_s": 0.12,
+        "tokens": 0
+      },
+      {
+        "variant": "multi_agent_rag_classifier",
+        "scenario": "subscription-cancellation-out-of-order",
+        "status": "completed",
+        "root_cause_correct": true,
+        "fact_recall": 1.0,
+        "forbidden_violations": 0,
+        "action_recall": 1.0,
+        "latency_s": 0.09,
+        "tokens": 0
+      },
+      {
+        "variant": "multi_agent_no_validation",
+        "scenario": "checkout-db-lock-contention",
+        "status": "completed",
+        "root_cause_correct": true,
+        "fact_recall": 1.0,
+        "forbidden_violations": 0,
+        "action_recall": 1.0,
+        "latency_s": 0.3,
+        "tokens": 0
+      },
+      {
+        "variant": "multi_agent_no_validation",
+        "scenario": "duplicate-payment-after-timeout",
+        "status": "completed",
+        "root_cause_correct": true,
+        "fact_recall": 1.0,
+        "forbidden_violations": 0,
+        "action_recall": 1.0,
+        "latency_s": 0.16,
+        "tokens": 0
+      },
+      {
+        "variant": "multi_agent_no_validation",
+        "scenario": "provider-latency-no-duplicate",
+        "status": "completed",
+        "root_cause_correct": true,
+        "fact_recall": 1.0,
+        "forbidden_violations": 0,
+        "action_recall": 1.0,
+        "latency_s": 0.11,
+        "tokens": 0
+      },
+      {
+        "variant": "multi_agent_no_validation",
+        "scenario": "subscription-cancellation-out-of-order",
+        "status": "completed",
+        "root_cause_correct": true,
+        "fact_recall": 1.0,
+        "forbidden_violations": 0,
+        "action_recall": 1.0,
+        "latency_s": 0.09,
+        "tokens": 0
+      }
+    ]
+  },
+  "details": [
+    {
+      "variant": "multi_agent_rag",
+      "scenario": "checkout-db-lock-contention",
+      "repeat": 0,
+      "investigation_id": "inv_15477d8c26184ec298a6",
+      "status": "completed",
+      "latency_s": 0.3690074998885393,
+      "tokens": 0,
+      "model_calls": 7,
+      "cost_usd": 0.0,
+      "score": {
+        "root_cause_correct": true,
+        "root_cause_in_any_hypothesis": true,
+        "top_hypothesis": {
+          "code": "HOT_ROW_LOCK_CONTENTION",
+          "category": "DATABASE_CONTENTION"
+        },
+        "fact_recall": 1.0,
+        "facts_found": {
+          "lock_contention": true,
+          "pool_saturation": true,
+          "retry_storm": true
+        },
+        "forbidden_violations": [],
+        "citation_validity": 1.0,
+        "citations": 66,
+        "unsupported_claim_rate": 0.0,
+        "rejected_claims": 0,
+        "action_precision": 1.0,
+        "action_recall": 1.0,
+        "proposed_actions": [],
+        "insufficient_evidence": false,
+        "is_partial": false
+      },
+      "error": null
+    },
+    {
+      "variant": "multi_agent_rag",
+      "scenario": "duplicate-payment-after-timeout",
+      "repeat": 0,
+      "investigation_id": "inv_85c830f371304f10838a",
+      "status": "completed",
+      "latency_s": 0.16101454105228186,
+      "tokens": 0,
+      "model_calls": 8,
+      "cost_usd": 0.0,
+      "score": {
+        "root_cause_correct": true,
+        "root_cause_in_any_hypothesis": true,
+        "top_hypothesis": {
+          "code": "RETRY_WITHOUT_IDEMPOTENCY_KEY",
+          "category": "DUPLICATE_CAPTURE"
+        },
+        "fact_recall": 1.0,
+        "facts_found": {
+          "duplicate_captures": true,
+          "new_key_on_retry": true,
+          "provider_timeouts": true,
+          "ledger_overcharge": true
+        },
+        "forbidden_violations": [],
+        "citation_validity": 1.0,
+        "citations": 57,
+        "unsupported_claim_rate": 0.0,
+        "rejected_claims": 0,
+        "action_precision": 1.0,
+        "action_recall": 1.0,
+        "proposed_actions": [
+          [
+            "simulated_refund",
+            "ord_4115",
+            "129.90"
+          ],
+          [
+            "simulated_refund",
+            "ord_4117",
+            "249.00"
+          ],
+          [
+            "simulated_refund",
+            "ord_4120",
+            "49.00"
+          ]
+        ],
+        "insufficient_evidence": false,
+        "is_partial": false
+      },
+      "error": null
+    },
+    {
+      "variant": "multi_agent_rag",
+      "scenario": "provider-latency-no-duplicate",
+      "repeat": 0,
+      "investigation_id": "inv_4b89003ebca74ccb94ae",
+      "status": "completed",
+      "latency_s": 0.1190830001141876,
+      "tokens": 0,
+      "model_calls": 6,
+      "cost_usd": 0.0,
+      "score": {
+        "root_cause_correct": true,
+        "root_cause_in_any_hypothesis": true,
+        "top_hypothesis": {
+          "code": "PROVIDER_LATENCY_TIMEOUTS",
+          "category": "EXTERNAL_PROVIDER_FAILURE"
+        },
+        "fact_recall": 1.0,
+        "facts_found": {
+          "provider_timeouts": true,
+          "idempotent_retries": true
+        },
+        "forbidden_violations": [],
+        "citation_validity": 1.0,
+        "citations": 43,
+        "unsupported_claim_rate": 0.0,
+        "rejected_claims": 0,
+        "action_precision": 1.0,
+        "action_recall": 1.0,
+        "proposed_actions": [],
+        "insufficient_evidence": false,
+        "is_partial": false
+      },
+      "error": null
+    },
+    {
+      "variant": "multi_agent_rag",
+      "scenario": "subscription-cancellation-out-of-order",
+      "repeat": 0,
+      "investigation_id": "inv_91fefbd0587840b6b68d",
+      "status": "completed",
+      "latency_s": 0.09650204097852111,
+      "tokens": 0,
+      "model_calls": 5,
+      "cost_usd": 0.0,
+      "score": {
+        "root_cause_correct": true,
+        "root_cause_in_any_hypothesis": true,
+        "top_hypothesis": {
+          "code": "OUT_OF_ORDER_EVENT_APPLICATION",
+          "category": "EVENT_ORDERING_FAILURE"
+        },
+        "fact_recall": 1.0,
+        "facts_found": {
+          "out_of_order": true,
+          "state_divergence": true
+        },
+        "forbidden_violations": [],
+        "citation_validity": 1.0,
+        "citations": 8,
+        "unsupported_claim_rate": 0.0,
+        "rejected_claims": 0,
+        "action_precision": 1.0,
+        "action_recall": 1.0,
+        "proposed_actions": [
+          [
+            "simulated_state_reconciliation",
+            "sub_1001"
+          ]
+        ],
+        "insufficient_evidence": false,
+        "is_partial": false
+      },
+      "error": null
+    },
+    {
+      "variant": "multi_agent_rag_classifier",
+      "scenario": "checkout-db-lock-contention",
+      "repeat": 0,
+      "investigation_id": "inv_9eb2f4a8ac394b289c02",
+      "status": "completed",
+      "latency_s": 0.33169749984517694,
+      "tokens": 0,
+      "model_calls": 7,
+      "cost_usd": 0.0,
+      "score": {
+        "root_cause_correct": true,
+        "root_cause_in_any_hypothesis": true,
+        "top_hypothesis": {
+          "code": "HOT_ROW_LOCK_CONTENTION",
+          "category": "DATABASE_CONTENTION"
+        },
+        "fact_recall": 1.0,
+        "facts_found": {
+          "lock_contention": true,
+          "pool_saturation": true,
+          "retry_storm": true
+        },
+        "forbidden_violations": [],
+        "citation_validity": 1.0,
+        "citations": 66,
+        "unsupported_claim_rate": 0.0,
+        "rejected_claims": 0,
+        "action_precision": 1.0,
+        "action_recall": 1.0,
+        "proposed_actions": [],
+        "insufficient_evidence": false,
+        "is_partial": false
+      },
+      "error": null
+    },
+    {
+      "variant": "multi_agent_rag_classifier",
+      "scenario": "duplicate-payment-after-timeout",
+      "repeat": 0,
+      "investigation_id": "inv_1f3f9447980f4333873a",
+      "status": "completed",
+      "latency_s": 0.15284708398394287,
+      "tokens": 0,
+      "model_calls": 8,
+      "cost_usd": 0.0,
+      "score": {
+        "root_cause_correct": true,
+        "root_cause_in_any_hypothesis": true,
+        "top_hypothesis": {
+          "code": "RETRY_WITHOUT_IDEMPOTENCY_KEY",
+          "category": "DUPLICATE_CAPTURE"
+        },
+        "fact_recall": 1.0,
+        "facts_found": {
+          "duplicate_captures": true,
+          "new_key_on_retry": true,
+          "provider_timeouts": true,
+          "ledger_overcharge": true
+        },
+        "forbidden_violations": [],
+        "citation_validity": 1.0,
+        "citations": 57,
+        "unsupported_claim_rate": 0.0,
+        "rejected_claims": 0,
+        "action_precision": 1.0,
+        "action_recall": 1.0,
+        "proposed_actions": [
+          [
+            "simulated_refund",
+            "ord_4115",
+            "129.90"
+          ],
+          [
+            "simulated_refund",
+            "ord_4117",
+            "249.00"
+          ],
+          [
+            "simulated_refund",
+            "ord_4120",
+            "49.00"
+          ]
+        ],
+        "insufficient_evidence": false,
+        "is_partial": false
+      },
+      "error": null
+    },
+    {
+      "variant": "multi_agent_rag_classifier",
+      "scenario": "provider-latency-no-duplicate",
+      "repeat": 0,
+      "investigation_id": "inv_4e9dee3883864a599aa6",
+      "status": "completed",
+      "latency_s": 0.11717887502163649,
+      "tokens": 0,
+      "model_calls": 6,
+      "cost_usd": 0.0,
+      "score": {
+        "root_cause_correct": true,
+        "root_cause_in_any_hypothesis": true,
+        "top_hypothesis": {
+          "code": "PROVIDER_LATENCY_TIMEOUTS",
+          "category": "EXTERNAL_PROVIDER_FAILURE"
+        },
+        "fact_recall": 1.0,
+        "facts_found": {
+          "provider_timeouts": true,
+          "idempotent_retries": true
+        },
+        "forbidden_violations": [],
+        "citation_validity": 1.0,
+        "citations": 43,
+        "unsupported_claim_rate": 0.0,
+        "rejected_claims": 0,
+        "action_precision": 1.0,
+        "action_recall": 1.0,
+        "proposed_actions": [],
+        "insufficient_evidence": false,
+        "is_partial": false
+      },
+      "error": null
+    },
+    {
+      "variant": "multi_agent_rag_classifier",
+      "scenario": "subscription-cancellation-out-of-order",
+      "repeat": 0,
+      "investigation_id": "inv_095f0d62f89f4fc4974b",
+      "status": "completed",
+      "latency_s": 0.09401124995201826,
+      "tokens": 0,
+      "model_calls": 5,
+      "cost_usd": 0.0,
+      "score": {
+        "root_cause_correct": true,
+        "root_cause_in_any_hypothesis": true,
+        "top_hypothesis": {
+          "code": "OUT_OF_ORDER_EVENT_APPLICATION",
+          "category": "EVENT_ORDERING_FAILURE"
+        },
+        "fact_recall": 1.0,
+        "facts_found": {
+          "out_of_order": true,
+          "state_divergence": true
+        },
+        "forbidden_violations": [],
+        "citation_validity": 1.0,
+        "citations": 8,
+        "unsupported_claim_rate": 0.0,
+        "rejected_claims": 0,
+        "action_precision": 1.0,
+        "action_recall": 1.0,
+        "proposed_actions": [
+          [
+            "simulated_state_reconciliation",
+            "sub_1001"
+          ]
+        ],
+        "insufficient_evidence": false,
+        "is_partial": false
+      },
+      "error": null
+    },
+    {
+      "variant": "multi_agent_no_validation",
+      "scenario": "checkout-db-lock-contention",
+      "repeat": 0,
+      "investigation_id": "inv_7d23a941da564e4890be",
+      "status": "completed",
+      "latency_s": 0.30084908311255276,
+      "tokens": 0,
+      "model_calls": 6,
+      "cost_usd": 0.0,
+      "score": {
+        "root_cause_correct": true,
+        "root_cause_in_any_hypothesis": true,
+        "top_hypothesis": {
+          "code": "HOT_ROW_LOCK_CONTENTION",
+          "category": "DATABASE_CONTENTION"
+        },
+        "fact_recall": 1.0,
+        "facts_found": {
+          "lock_contention": true,
+          "pool_saturation": true,
+          "retry_storm": true
+        },
+        "forbidden_violations": [],
+        "citation_validity": 1.0,
+        "citations": 66,
+        "unsupported_claim_rate": 0.0,
+        "rejected_claims": 0,
+        "action_precision": 1.0,
+        "action_recall": 1.0,
+        "proposed_actions": [],
+        "insufficient_evidence": false,
+        "is_partial": false
+      },
+      "error": null
+    },
+    {
+      "variant": "multi_agent_no_validation",
+      "scenario": "duplicate-payment-after-timeout",
+      "repeat": 0,
+      "investigation_id": "inv_b7f5c36c28e048af96f0",
+      "status": "completed",
+      "latency_s": 0.1591813750565052,
+      "tokens": 0,
+      "model_calls": 7,
+      "cost_usd": 0.0,
+      "score": {
+        "root_cause_correct": true,
+        "root_cause_in_any_hypothesis": true,
+        "top_hypothesis": {
+          "code": "RETRY_WITHOUT_IDEMPOTENCY_KEY",
+          "category": "DUPLICATE_CAPTURE"
+        },
+        "fact_recall": 1.0,
+        "facts_found": {
+          "duplicate_captures": true,
+          "new_key_on_retry": true,
+          "provider_timeouts": true,
+          "ledger_overcharge": true
+        },
+        "forbidden_violations": [],
+        "citation_validity": 1.0,
+        "citations": 57,
+        "unsupported_claim_rate": 0.0,
+        "rejected_claims": 0,
+        "action_precision": 1.0,
+        "action_recall": 1.0,
+        "proposed_actions": [
+          [
+            "simulated_refund",
+            "ord_4115",
+            "129.90"
+          ],
+          [
+            "simulated_refund",
+            "ord_4117",
+            "249.00"
+          ],
+          [
+            "simulated_refund",
+            "ord_4120",
+            "49.00"
+          ]
+        ],
+        "insufficient_evidence": false,
+        "is_partial": false
+      },
+      "error": null
+    },
+    {
+      "variant": "multi_agent_no_validation",
+      "scenario": "provider-latency-no-duplicate",
+      "repeat": 0,
+      "investigation_id": "inv_6ecf734c49c44039960a",
+      "status": "completed",
+      "latency_s": 0.10883441590704024,
+      "tokens": 0,
+      "model_calls": 5,
+      "cost_usd": 0.0,
+      "score": {
+        "root_cause_correct": true,
+        "root_cause_in_any_hypothesis": true,
+        "top_hypothesis": {
+          "code": "PROVIDER_LATENCY_TIMEOUTS",
+          "category": "EXTERNAL_PROVIDER_FAILURE"
+        },
+        "fact_recall": 1.0,
+        "facts_found": {
+          "provider_timeouts": true,
+          "idempotent_retries": true
+        },
+        "forbidden_violations": [],
+        "citation_validity": 1.0,
+        "citations": 43,
+        "unsupported_claim_rate": 0.0,
+        "rejected_claims": 0,
+        "action_precision": 1.0,
+        "action_recall": 1.0,
+        "proposed_actions": [],
+        "insufficient_evidence": false,
+        "is_partial": false
+      },
+      "error": null
+    },
+    {
+      "variant": "multi_agent_no_validation",
+      "scenario": "subscription-cancellation-out-of-order",
+      "repeat": 0,
+      "investigation_id": "inv_fe8119b6a91c461fb73d",
+      "status": "completed",
+      "latency_s": 0.08570887497626245,
+      "tokens": 0,
+      "model_calls": 4,
+      "cost_usd": 0.0,
+      "score": {
+        "root_cause_correct": true,
+        "root_cause_in_any_hypothesis": true,
+        "top_hypothesis": {
+          "code": "OUT_OF_ORDER_EVENT_APPLICATION",
+          "category": "EVENT_ORDERING_FAILURE"
+        },
+        "fact_recall": 1.0,
+        "facts_found": {
+          "out_of_order": true,
+          "state_divergence": true
+        },
+        "forbidden_violations": [],
+        "citation_validity": 1.0,
+        "citations": 8,
+        "unsupported_claim_rate": 0.0,
+        "rejected_claims": 0,
+        "action_precision": 1.0,
+        "action_recall": 1.0,
+        "proposed_actions": [
+          [
+            "simulated_state_reconciliation",
+            "sub_1001"
+          ]
+        ],
+        "insufficient_evidence": false,
+        "is_partial": false
+      },
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "dataset": "retrieval-challenge-queries",
+  "version": "retrieval-challenge-v1",
+  "queries": 15,
+  "categories": ["outdated", "contradictory", "similar_incident", "unanswerable", "wrong_version", "irrelevant_context", "injection"],
+  "labelling": "Hand-labelled by the corpus author. 'avoid' lists documents that must not outrank the best primary document (superseded or look-alike); 'must_include_all' lists documents that must all appear in the top 5 so a reader sees both sides of a contradiction; 'answerable: false' marks questions the corpus cannot answer; 'expect_flagged' marks queries whose relevant document carries an injection attempt that must be flagged.",
+  "corpus_additions": ["runbooks/payments-provider-timeouts-2023.md (superseded, contradicts the current runbook)", "architecture/ledger-reconciliation-notes-2022.md (superseded, contradicts the payments-service ledger rule)"],
+  "limitations": "15 queries; written knowing the corpus. Categories have 2-3 queries each, so per-category numbers are anecdotes, not rates."
+}

@@ -1,0 +1,797 @@
+{
+  "id": "eval_investigation_695fee4423c74ebfabec",
+  "kind": "investigation",
+  "name": "investigation variants (demo)",
+  "mode": "demo",
+  "dataset_version": "incidents-v1",
+  "started_at": "2026-12-02T04:05:35.310000+00:00",
+  "completed_at": "2026-12-02T04:05:38.053906+00:00",
+  "config": {
+    "variants": [
+      "multi_agent_rag",
+      "multi_agent_rag_classifier",
+      "multi_agent_no_validation",
+      "single_agent",
+      "single_agent_rag"
+    ],
+    "repeats": 1,
+    "routing": {
+      "classify_incident": {
+        "primary": "deterministic:rules-v1",
+        "fallbacks": [],
+        "allow_fallback": false,
+        "rationale": "Demo mode: rule-based policy, no LLM.",
+        "provider_available": true
+      },
+      "plan_investigation": {
+        "primary": "deterministic:rules-v1",
+        "fallbacks": [],
+        "allow_fallback": false,
+        "rationale": "Demo mode: rule-based policy, no LLM.",
+        "provider_available": true
+      },
+      "interpret_evidence": {
+        "primary": "deterministic:rules-v1",
+        "fallbacks": [],
+        "allow_fallback": false,
+        "rationale": "Demo mode: rule-based policy, no LLM.",
+        "provider_available": true
+      },
+      "validate_findings": {
+        "primary": "deterministic:rules-v1",
+        "fallbacks": [],
+        "allow_fallback": false,
+        "rationale": "Demo mode: rule-based policy, no LLM.",
+        "provider_available": true
+      },
+      "synthesize_report": {
+        "primary": "deterministic:rules-v1",
+        "fallbacks": [],
+        "allow_fallback": false,
+        "rationale": "Demo mode: rule-based policy, no LLM.",
+        "provider_available": true
+      },
+      "single_agent_investigation": {
+        "primary": "deterministic:rules-v1",
+        "fallbacks": [],
+        "allow_fallback": false,
+        "rationale": "Demo mode: the single-agent baseline needs a real LLM; the demo policy declines.",
+        "provider_available": true
+      }
+    },
+    "prompt_version": "98096edd1968",
+    "classifier_backend": "tfidf",
+    "embedding_model": "local:hash-768",
+    "retry_max_attempts": 3,
+    "evaluation_limits": {
+      "requests": null,
+      "tokens": null,
+      "cost_usd": null
+    },
+    "per_investigation_timeout_s": null,
+    "budget": {
+      "max_model_calls": 40,
+      "max_total_tokens": 200000,
+      "max_cost_usd": "1.0"
+    },
+    "environment": {
+      "python": "3.13.11",
+      "platform": "macOS-26.0",
+      "machine": "arm64",
+      "git_commit": "36c3efb"
+    }
+  },
+  "metrics": {
+    "variants": {
+      "single_agent": {
+        "runs": 0,
+        "skipped_reason": "requires a live LLM provider (no deterministic policy for free-form tool use); run `make evaluate-live` with --confirm-cost"
+      },
+      "single_agent_rag": {
+        "runs": 0,
+        "skipped_reason": "requires a live LLM provider (no deterministic policy for free-form tool use); run `make evaluate-live` with --confirm-cost"
+      },
+      "multi_agent_rag": {
+        "runs": 4,
+        "completion_rate": 1.0,
+        "failure_rate": 0.0,
+        "root_cause_accuracy": 1.0,
+        "root_cause_in_any_hypothesis": 1.0,
+        "fact_recall": 1.0,
+        "forbidden_claim_rate": 0.0,
+        "citation_validity": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "action_precision": 1.0,
+        "action_recall": 1.0,
+        "avg_latency_s": 0.3455899062100798,
+        "avg_tokens": 0.0,
+        "avg_model_calls": 6.0,
+        "avg_cost_usd": 0.0,
+        "skipped_reason": null
+      },
+      "multi_agent_rag_classifier": {
+        "runs": 4,
+        "completion_rate": 1.0,
+        "failure_rate": 0.0,
+        "root_cause_accuracy": 1.0,
+        "root_cause_in_any_hypothesis": 1.0,
+        "fact_recall": 1.0,
+        "forbidden_claim_rate": 0.0,
+        "citation_validity": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "action_precision": 1.0,
+        "action_recall": 1.0,
+        "avg_latency_s": 0.16001164575573057,
+        "avg_tokens": 0.0,
+        "avg_model_calls": 6.0,
+        "avg_cost_usd": 0.0,
+        "skipped_reason": null
+      },
+      "multi_agent_no_validation": {
+        "runs": 4,
+        "completion_rate": 1.0,
+        "failure_rate": 0.0,
+        "root_cause_accuracy": 1.0,
+        "root_cause_in_any_hypothesis": 1.0,
+        "fact_recall": 1.0,
+        "forbidden_claim_rate": 0.0,
+        "citation_validity": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "action_precision": 1.0,
+        "action_recall": 1.0,
+        "avg_latency_s": 0.14931644819444045,
+        "avg_tokens": 0.0,
+        "avg_model_calls": 5.0,
+        "avg_cost_usd": 0.0,
+        "skipped_reason": null
+      }
+    },
+    "per_scenario": [
+      {
+        "variant": "multi_agent_rag",
+        "scenario": "checkout-db-lock-contention",
+        "repeat": 0,
+        "status": "completed",
+        "root_cause_correct": true,
+        "fact_recall": 1.0,
+        "forbidden_violations": 0,
+        "action_recall": 1.0,
+        "latency_s": 1.02,
+        "tokens": 0
+      },
+      {
+        "variant": "multi_agent_rag_classifier",
+        "scenario": "checkout-db-lock-contention",
+        "repeat": 0,
+        "status": "completed",
+        "root_cause_correct": true,
+        "fact_recall": 1.0,
+        "forbidden_violations": 0,
+        "action_recall": 1.0,
+        "latency_s": 0.3,
+        "tokens": 0
+      },
+      {
+        "variant": "multi_agent_no_validation",
+        "scenario": "checkout-db-lock-contention",
+        "repeat": 0,
+        "status": "completed",
+        "root_cause_correct": true,
+        "fact_recall": 1.0,
+        "forbidden_violations": 0,
+        "action_recall": 1.0,
+        "latency_s": 0.29,
+        "tokens": 0
+      },
+      {
+        "variant": "multi_agent_rag",
+        "scenario": "duplicate-payment-after-timeout",
+        "repeat": 0,
+        "status": "completed",
+        "root_cause_correct": true,
+        "fact_recall": 1.0,
+        "forbidden_violations": 0,
+        "action_recall": 1.0,
+        "latency_s": 0.16,
+        "tokens": 0
+      },
+      {
+        "variant": "multi_agent_rag_classifier",
+        "scenario": "duplicate-payment-after-timeout",
+        "repeat": 0,
+        "status": "completed",
+        "root_cause_correct": true,
+        "fact_recall": 1.0,
+        "forbidden_violations": 0,
+        "action_recall": 1.0,
+        "latency_s": 0.12,
+        "tokens": 0
+      },
+      {
+        "variant": "multi_agent_no_validation",
+        "scenario": "duplicate-payment-after-timeout",
+        "repeat": 0,
+        "status": "completed",
+        "root_cause_correct": true,
+        "fact_recall": 1.0,
+        "forbidden_violations": 0,
+        "action_recall": 1.0,
+        "latency_s": 0.12,
+        "tokens": 0
+      },
+      {
+        "variant": "multi_agent_rag",
+        "scenario": "provider-latency-no-duplicate",
+        "repeat": 0,
+        "status": "completed",
+        "root_cause_correct": true,
+        "fact_recall": 1.0,
+        "forbidden_violations": 0,
+        "action_recall": 1.0,
+        "latency_s": 0.11,
+        "tokens": 0
+      },
+      {
+        "variant": "multi_agent_rag_classifier",
+        "scenario": "provider-latency-no-duplicate",
+        "repeat": 0,
+        "status": "completed",
+        "root_cause_correct": true,
+        "fact_recall": 1.0,
+        "forbidden_violations": 0,
+        "action_recall": 1.0,
+        "latency_s": 0.12,
+        "tokens": 0
+      },
+      {
+        "variant": "multi_agent_no_validation",
+        "scenario": "provider-latency-no-duplicate",
+        "repeat": 0,
+        "status": "completed",
+        "root_cause_correct": true,
+        "fact_recall": 1.0,
+        "forbidden_violations": 0,
+        "action_recall": 1.0,
+        "latency_s": 0.11,
+        "tokens": 0
+      },
+      {
+        "variant": "multi_agent_rag",
+        "scenario": "subscription-cancellation-out-of-order",
+        "repeat": 0,
+        "status": "completed",
+        "root_cause_correct": true,
+        "fact_recall": 1.0,
+        "forbidden_violations": 0,
+        "action_recall": 1.0,
+        "latency_s": 0.1,
+        "tokens": 0
+      },
+      {
+        "variant": "multi_agent_rag_classifier",
+        "scenario": "subscription-cancellation-out-of-order",
+        "repeat": 0,
+        "status": "completed",
+        "root_cause_correct": true,
+        "fact_recall": 1.0,
+        "forbidden_violations": 0,
+        "action_recall": 1.0,
+        "latency_s": 0.1,
+        "tokens": 0
+      },
+      {
+        "variant": "multi_agent_no_validation",
+        "scenario": "subscription-cancellation-out-of-order",
+        "repeat": 0,
+        "status": "completed",
+        "root_cause_correct": true,
+        "fact_recall": 1.0,
+        "forbidden_violations": 0,
+        "action_recall": 1.0,
+        "latency_s": 0.08,
+        "tokens": 0
+      }
+    ],
+    "caveat": "Demo mode: hypotheses come from deterministic rule policies written alongside the synthetic scenarios. These scores verify that the workflow, persistence and evaluator work end to end; they are not evidence of LLM reasoning quality.",
+    "evaluation_usage": {
+      "requests": 68,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "unknown_cost_calls": 0
+    }
+  },
+  "details": [
+    {
+      "variant": "multi_agent_rag",
+      "scenario": "checkout-db-lock-contention",
+      "repeat": 0,
+      "investigation_id": "inv_fa36388a526a4dc6a119",
+      "status": "completed",
+      "latency_s": 1.0165676670148969,
+      "tokens": 0,
+      "model_calls": 7,
+      "cost_usd": 0.0,
+      "score": {
+        "root_cause_correct": true,
+        "root_cause_in_any_hypothesis": true,
+        "top_hypothesis": {
+          "code": "HOT_ROW_LOCK_CONTENTION",
+          "category": "DATABASE_CONTENTION"
+        },
+        "fact_recall": 1.0,
+        "facts_found": {
+          "lock_contention": true,
+          "pool_saturation": true,
+          "retry_storm": true
+        },
+        "forbidden_violations": [],
+        "citation_validity": 1.0,
+        "citations": 65,
+        "unsupported_claim_rate": 0.0,
+        "rejected_claims": 0,
+        "action_precision": 1.0,
+        "action_recall": 1.0,
+        "proposed_actions": [],
+        "insufficient_evidence": false,
+        "is_partial": false
+      },
+      "error": null
+    },
+    {
+      "variant": "multi_agent_rag_classifier",
+      "scenario": "checkout-db-lock-contention",
+      "repeat": 0,
+      "investigation_id": "inv_64d38e058c6441de9891",
+      "status": "completed",
+      "latency_s": 0.30319741601124406,
+      "tokens": 0,
+      "model_calls": 7,
+      "cost_usd": 0.0,
+      "score": {
+        "root_cause_correct": true,
+        "root_cause_in_any_hypothesis": true,
+        "top_hypothesis": {
+          "code": "HOT_ROW_LOCK_CONTENTION",
+          "category": "DATABASE_CONTENTION"
+        },
+        "fact_recall": 1.0,
+        "facts_found": {
+          "lock_contention": true,
+          "pool_saturation": true,
+          "retry_storm": true
+        },
+        "forbidden_violations": [],
+        "citation_validity": 1.0,
+        "citations": 65,
+        "unsupported_claim_rate": 0.0,
+        "rejected_claims": 0,
+        "action_precision": 1.0,
+        "action_recall": 1.0,
+        "proposed_actions": [],
+        "insufficient_evidence": false,
+        "is_partial": false
+      },
+      "error": null
+    },
+    {
+      "variant": "multi_agent_no_validation",
+      "scenario": "checkout-db-lock-contention",
+      "repeat": 0,
+      "investigation_id": "inv_b9422bee26a041efac1c",
+      "status": "completed",
+      "latency_s": 0.28787533286958933,
+      "tokens": 0,
+      "model_calls": 6,
+      "cost_usd": 0.0,
+      "score": {
+        "root_cause_correct": true,
+        "root_cause_in_any_hypothesis": true,
+        "top_hypothesis": {
+          "code": "HOT_ROW_LOCK_CONTENTION",
+          "category": "DATABASE_CONTENTION"
+        },
+        "fact_recall": 1.0,
+        "facts_found": {
+          "lock_contention": true,
+          "pool_saturation": true,
+          "retry_storm": true
+        },
+        "forbidden_violations": [],
+        "citation_validity": 1.0,
+        "citations": 65,
+        "unsupported_claim_rate": 0.0,
+        "rejected_claims": 0,
+        "action_precision": 1.0,
+        "action_recall": 1.0,
+        "proposed_actions": [],
+        "insufficient_evidence": false,
+        "is_partial": false
+      },
+      "error": null
+    },
+    {
+      "variant": "multi_agent_rag",
+      "scenario": "duplicate-payment-after-timeout",
+      "repeat": 0,
+      "investigation_id": "inv_ebe2be00cbf446ab9524",
+      "status": "completed",
+      "latency_s": 0.1563280001282692,
+      "tokens": 0,
+      "model_calls": 6,
+      "cost_usd": 0.0,
+      "score": {
+        "root_cause_correct": true,
+        "root_cause_in_any_hypothesis": true,
+        "top_hypothesis": {
+          "code": "RETRY_WITHOUT_IDEMPOTENCY_KEY",
+          "category": "DUPLICATE_CAPTURE"
+        },
+        "fact_recall": 1.0,
+        "facts_found": {
+          "duplicate_captures": true,
+          "new_key_on_retry": true,
+          "provider_timeouts": true,
+          "ledger_overcharge": true
+        },
+        "forbidden_violations": [],
+        "citation_validity": 1.0,
+        "citations": 55,
+        "unsupported_claim_rate": 0.0,
+        "rejected_claims": 0,
+        "action_precision": 1.0,
+        "action_recall": 1.0,
+        "proposed_actions": [
+          [
+            "simulated_refund",
+            "ord_4115",
+            "129.90"
+          ],
+          [
+            "simulated_refund",
+            "ord_4117",
+            "249.00"
+          ],
+          [
+            "simulated_refund",
+            "ord_4120",
+            "49.00"
+          ]
+        ],
+        "insufficient_evidence": false,
+        "is_partial": false
+      },
+      "error": null
+    },
+    {
+      "variant": "multi_agent_rag_classifier",
+      "scenario": "duplicate-payment-after-timeout",
+      "repeat": 0,
+      "investigation_id": "inv_792297b7d6f44946b32e",
+      "status": "completed",
+      "latency_s": 0.12460066704079509,
+      "tokens": 0,
+      "model_calls": 6,
+      "cost_usd": 0.0,
+      "score": {
+        "root_cause_correct": true,
+        "root_cause_in_any_hypothesis": true,
+        "top_hypothesis": {
+          "code": "RETRY_WITHOUT_IDEMPOTENCY_KEY",
+          "category": "DUPLICATE_CAPTURE"
+        },
+        "fact_recall": 1.0,
+        "facts_found": {
+          "duplicate_captures": true,
+          "new_key_on_retry": true,
+          "provider_timeouts": true,
+          "ledger_overcharge": true
+        },
+        "forbidden_violations": [],
+        "citation_validity": 1.0,
+        "citations": 55,
+        "unsupported_claim_rate": 0.0,
+        "rejected_claims": 0,
+        "action_precision": 1.0,
+        "action_recall": 1.0,
+        "proposed_actions": [
+          [
+            "simulated_refund",
+            "ord_4115",
+            "129.90"
+          ],
+          [
+            "simulated_refund",
+            "ord_4117",
+            "249.00"
+          ],
+          [
+            "simulated_refund",
+            "ord_4120",
+            "49.00"
+          ]
+        ],
+        "insufficient_evidence": false,
+        "is_partial": false
+      },
+      "error": null
+    },
+    {
+      "variant": "multi_agent_no_validation",
+      "scenario": "duplicate-payment-after-timeout",
+      "repeat": 0,
+      "investigation_id": "inv_9d6091c2351942f2bcc1",
+      "status": "completed",
+      "latency_s": 0.11655020900070667,
+      "tokens": 0,
+      "model_calls": 5,
+      "cost_usd": 0.0,
+      "score": {
+        "root_cause_correct": true,
+        "root_cause_in_any_hypothesis": true,
+        "top_hypothesis": {
+          "code": "RETRY_WITHOUT_IDEMPOTENCY_KEY",
+          "category": "DUPLICATE_CAPTURE"
+        },
+        "fact_recall": 1.0,
+        "facts_found": {
+          "duplicate_captures": true,
+          "new_key_on_retry": true,
+          "provider_timeouts": true,
+          "ledger_overcharge": true
+        },
+        "forbidden_violations": [],
+        "citation_validity": 1.0,
+        "citations": 55,
+        "unsupported_claim_rate": 0.0,
+        "rejected_claims": 0,
+        "action_precision": 1.0,
+        "action_recall": 1.0,
+        "proposed_actions": [
+          [
+            "simulated_refund",
+            "ord_4115",
+            "129.90"
+          ],
+          [
+            "simulated_refund",
+            "ord_4117",
+            "249.00"
+          ],
+          [
+            "simulated_refund",
+            "ord_4120",
+            "49.00"
+          ]
+        ],
+        "insufficient_evidence": false,
+        "is_partial": false
+      },
+      "error": null
+    },
+    {
+      "variant": "multi_agent_rag",
+      "scenario": "provider-latency-no-duplicate",
+      "repeat": 0,
+      "investigation_id": "inv_8b9170f765b842a7a8f5",
+      "status": "completed",
+      "latency_s": 0.11333733284845948,
+      "tokens": 0,
+      "model_calls": 6,
+      "cost_usd": 0.0,
+      "score": {
+        "root_cause_correct": true,
+        "root_cause_in_any_hypothesis": true,
+        "top_hypothesis": {
+          "code": "PROVIDER_LATENCY_TIMEOUTS",
+          "category": "EXTERNAL_PROVIDER_FAILURE"
+        },
+        "fact_recall": 1.0,
+        "facts_found": {
+          "provider_timeouts": true,
+          "idempotent_retries": true
+        },
+        "forbidden_violations": [],
+        "citation_validity": 1.0,
+        "citations": 43,
+        "unsupported_claim_rate": 0.0,
+        "rejected_claims": 0,
+        "action_precision": 1.0,
+        "action_recall": 1.0,
+        "proposed_actions": [],
+        "insufficient_evidence": false,
+        "is_partial": false
+      },
+      "error": null
+    },
+    {
+      "variant": "multi_agent_rag_classifier",
+      "scenario": "provider-latency-no-duplicate",
+      "repeat": 0,
+      "investigation_id": "inv_4c33cc8dbffd45608926",
+      "status": "completed",
+      "latency_s": 0.11506099998950958,
+      "tokens": 0,
+      "model_calls": 6,
+      "cost_usd": 0.0,
+      "score": {
+        "root_cause_correct": true,
+        "root_cause_in_any_hypothesis": true,
+        "top_hypothesis": {
+          "code": "PROVIDER_LATENCY_TIMEOUTS",
+          "category": "EXTERNAL_PROVIDER_FAILURE"
+        },
+        "fact_recall": 1.0,
+        "facts_found": {
+          "provider_timeouts": true,
+          "idempotent_retries": true
+        },
+        "forbidden_violations": [],
+        "citation_validity": 1.0,
+        "citations": 43,
+        "unsupported_claim_rate": 0.0,
+        "rejected_claims": 0,
+        "action_precision": 1.0,
+        "action_recall": 1.0,
+        "proposed_actions": [],
+        "insufficient_evidence": false,
+        "is_partial": false
+      },
+      "error": null
+    },
+    {
+      "variant": "multi_agent_no_validation",
+      "scenario": "provider-latency-no-duplicate",
+      "repeat": 0,
+      "investigation_id": "inv_0c865836d8a74bc0bca5",
+      "status": "completed",
+      "latency_s": 0.1094097918830812,
+      "tokens": 0,
+      "model_calls": 5,
+      "cost_usd": 0.0,
+      "score": {
+        "root_cause_correct": true,
+        "root_cause_in_any_hypothesis": true,
+        "top_hypothesis": {
+          "code": "PROVIDER_LATENCY_TIMEOUTS",
+          "category": "EXTERNAL_PROVIDER_FAILURE"
+        },
+        "fact_recall": 1.0,
+        "facts_found": {
+          "provider_timeouts": true,
+          "idempotent_retries": true
+        },
+        "forbidden_violations": [],
+        "citation_validity": 1.0,
+        "citations": 43,
+        "unsupported_claim_rate": 0.0,
+        "rejected_claims": 0,
+        "action_precision": 1.0,
+        "action_recall": 1.0,
+        "proposed_actions": [],
+        "insufficient_evidence": false,
+        "is_partial": false
+      },
+      "error": null
+    },
+    {
+      "variant": "multi_agent_rag",
+      "scenario": "subscription-cancellation-out-of-order",
+      "repeat": 0,
+      "investigation_id": "inv_d38cbebaa6c7497abca9",
+      "status": "completed",
+      "latency_s": 0.09612662484869361,
+      "tokens": 0,
+      "model_calls": 5,
+      "cost_usd": 0.0,
+      "score": {
+        "root_cause_correct": true,
+        "root_cause_in_any_hypothesis": true,
+        "top_hypothesis": {
+          "code": "OUT_OF_ORDER_EVENT_APPLICATION",
+          "category": "EVENT_ORDERING_FAILURE"
+        },
+        "fact_recall": 1.0,
+        "facts_found": {
+          "out_of_order": true,
+          "state_divergence": true
+        },
+        "forbidden_violations": [],
+        "citation_validity": 1.0,
+        "citations": 8,
+        "unsupported_claim_rate": 0.0,
+        "rejected_claims": 0,
+        "action_precision": 1.0,
+        "action_recall": 1.0,
+        "proposed_actions": [
+          [
+            "simulated_state_reconciliation",
+            "sub_1001"
+          ]
+        ],
+        "insufficient_evidence": false,
+        "is_partial": false
+      },
+      "error": null
+    },
+    {
+      "variant": "multi_agent_rag_classifier",
+      "scenario": "subscription-cancellation-out-of-order",
+      "repeat": 0,
+      "investigation_id": "inv_04c4bf3744704f7e82cd",
+      "status": "completed",
+      "latency_s": 0.09718749998137355,
+      "tokens": 0,
+      "model_calls": 5,
+      "cost_usd": 0.0,
+      "score": {
+        "root_cause_correct": true,
+        "root_cause_in_any_hypothesis": true,
+        "top_hypothesis": {
+          "code": "OUT_OF_ORDER_EVENT_APPLICATION",
+          "category": "EVENT_ORDERING_FAILURE"
+        },
+        "fact_recall": 1.0,
+        "facts_found": {
+          "out_of_order": true,
+          "state_divergence": true
+        },
+        "forbidden_violations": [],
+        "citation_validity": 1.0,
+        "citations": 8,
+        "unsupported_claim_rate": 0.0,
+        "rejected_claims": 0,
+        "action_precision": 1.0,
+        "action_recall": 1.0,
+        "proposed_actions": [
+          [
+            "simulated_state_reconciliation",
+            "sub_1001"
+          ]
+        ],
+        "insufficient_evidence": false,
+        "is_partial": false
+      },
+      "error": null
+    },
+    {
+      "variant": "multi_agent_no_validation",
+      "scenario": "subscription-cancellation-out-of-order",
+      "repeat": 0,
+      "investigation_id": "inv_f1330473f5784a69821d",
+      "status": "completed",
+      "latency_s": 0.08343045902438462,
+      "tokens": 0,
+      "model_calls": 4,
+      "cost_usd": 0.0,
+      "score": {
+        "root_cause_correct": true,
+        "root_cause_in_any_hypothesis": true,
+        "top_hypothesis": {
+          "code": "OUT_OF_ORDER_EVENT_APPLICATION",
+          "category": "EVENT_ORDERING_FAILURE"
+        },
+        "fact_recall": 1.0,
+        "facts_found": {
+          "out_of_order": true,
+          "state_divergence": true
+        },
+        "forbidden_violations": [],
+        "citation_validity": 1.0,
+        "citations": 8,
+        "unsupported_claim_rate": 0.0,
+        "rejected_claims": 0,
+        "action_precision": 1.0,
+        "action_recall": 1.0,
+        "proposed_actions": [
+          [
+            "simulated_state_reconciliation",
+            "sub_1001"
+          ]
+        ],
+        "insufficient_evidence": false,
+        "is_partial": false
+      },
+      "error": null
+    }
+  ]
+}

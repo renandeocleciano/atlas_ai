@@ -1,0 +1,424 @@
+{
+  "variants": {
+    "single_agent": {
+      "scenarios": 4,
+      "model_calls": 16,
+      "input_tokens": 50618,
+      "output_tokens_cap": 43200,
+      "cost_usd": 0.099055,
+      "unpriced_calls": 0,
+      "models": [
+        "openai:gpt-5-mini"
+      ],
+      "model_calls_per_investigation": 4.0,
+      "input_tokens_per_investigation": 12654.5,
+      "output_tokens_cap_per_investigation": 10800.0,
+      "investigations": 12,
+      "estimated_cost_usd": 0.2972
+    },
+    "single_agent_rag": {
+      "scenarios": 4,
+      "model_calls": 16,
+      "input_tokens": 54659,
+      "output_tokens_cap": 43200,
+      "cost_usd": 0.100066,
+      "unpriced_calls": 0,
+      "models": [
+        "openai:gpt-5-mini"
+      ],
+      "model_calls_per_investigation": 4.0,
+      "input_tokens_per_investigation": 13664.8,
+      "output_tokens_cap_per_investigation": 10800.0,
+      "investigations": 12,
+      "estimated_cost_usd": 0.3002
+    },
+    "multi_agent_rag": {
+      "scenarios": 4,
+      "model_calls": 24,
+      "input_tokens": 32196,
+      "output_tokens_cap": 35000,
+      "cost_usd": 0.080709,
+      "unpriced_calls": 0,
+      "models": [
+        "gemini:gemini-2.5-flash",
+        "openai:gpt-5-mini"
+      ],
+      "model_calls_per_investigation": 6.0,
+      "input_tokens_per_investigation": 8049.0,
+      "output_tokens_cap_per_investigation": 8750.0,
+      "investigations": 12,
+      "estimated_cost_usd": 0.2421
+    },
+    "multi_agent_rag_classifier": {
+      "scenarios": 4,
+      "model_calls": 24,
+      "input_tokens": 32491,
+      "output_tokens_cap": 35000,
+      "cost_usd": 0.080784,
+      "unpriced_calls": 0,
+      "models": [
+        "gemini:gemini-2.5-flash",
+        "openai:gpt-5-mini"
+      ],
+      "model_calls_per_investigation": 6.0,
+      "input_tokens_per_investigation": 8122.8,
+      "output_tokens_cap_per_investigation": 8750.0,
+      "investigations": 12,
+      "estimated_cost_usd": 0.2424
+    },
+    "multi_agent_no_validation": {
+      "scenarios": 4,
+      "model_calls": 20,
+      "input_tokens": 27012,
+      "output_tokens_cap": 30200,
+      "cost_usd": 0.067154,
+      "unpriced_calls": 0,
+      "models": [
+        "openai:gpt-5-mini"
+      ],
+      "model_calls_per_investigation": 5.0,
+      "input_tokens_per_investigation": 6753.0,
+      "output_tokens_cap_per_investigation": 7550.0,
+      "investigations": 12,
+      "estimated_cost_usd": 0.2015
+    }
+  },
+  "repeats": 3,
+  "investigations": 60,
+  "estimated_model_calls": 300,
+  "estimated_cost_usd": 1.2834,
+  "worst_case_cost_usd": 60.0,
+  "assumptions": {
+    "input_tokens": "prompt characters / 4",
+    "output_tokens": "request max_output_tokens (upper bound)",
+    "not_modelled": "retries, repair attempts, fallbacks, extra rounds or steps chosen by a live model",
+    "worst_case": "investigations x per-investigation cost budget"
+  },
+  "kind": "live_evaluation_plan",
+  "created_at": "2026-12-02 03:58:34.136836+00:00",
+  "dataset_version": "incidents-v1",
+  "prompt_version": "0b8a795719ed",
+  "routing": {
+    "classify_incident": {
+      "primary": "openai:gpt-5-mini",
+      "fallbacks": [
+        "gemini:gemini-2.5-flash"
+      ],
+      "allow_fallback": true,
+      "rationale": "Short structured output; classification is advisory input to planning, so a fallback is acceptable and is recorded.",
+      "provider_available": true
+    },
+    "plan_investigation": {
+      "primary": "openai:gpt-5-mini",
+      "fallbacks": [
+        "gemini:gemini-2.5-flash"
+      ],
+      "allow_fallback": true,
+      "rationale": "Plan output is constrained to enums and validated; a different model cannot widen tool access.",
+      "provider_available": true
+    },
+    "interpret_evidence": {
+      "primary": "openai:gpt-5-mini",
+      "fallbacks": [
+        "gemini:gemini-2.5-flash"
+      ],
+      "allow_fallback": true,
+      "rationale": "Hypotheses are grounded against the evidence registry after generation, so provider differences cannot introduce unverified citations.",
+      "provider_available": true
+    },
+    "validate_findings": {
+      "primary": "gemini:gemini-2.5-flash",
+      "fallbacks": [],
+      "allow_fallback": false,
+      "rationale": "Deliberately a different model family from the interpreter to reduce correlated errors. No fallback: a same-family critic would defeat the purpose; if unavailable, validation degrades to deterministic checks and the report says so.",
+      "provider_available": true
+    },
+    "synthesize_report": {
+      "primary": "openai:gpt-5-mini",
+      "fallbacks": [
+        "gemini:gemini-2.5-flash"
+      ],
+      "allow_fallback": true,
+      "rationale": "Report text is assembled around grounded findings; provenance records the model used.",
+      "provider_available": true
+    },
+    "single_agent_investigation": {
+      "primary": "openai:gpt-5-mini",
+      "fallbacks": [],
+      "allow_fallback": false,
+      "rationale": "Evaluation baseline. Same model as the multi-agent interpreter so the comparison isolates architecture, not model choice.",
+      "provider_available": true
+    }
+  },
+  "per_run": [
+    {
+      "variant": "single_agent",
+      "scenario": "checkout-db-lock-contention",
+      "status": "completed",
+      "model_calls": 4,
+      "input_tokens": 11202,
+      "output_tokens": 10800,
+      "cost_usd": 0.024401,
+      "unpriced_calls": 0,
+      "models": [
+        "openai:gpt-5-mini"
+      ]
+    },
+    {
+      "variant": "single_agent",
+      "scenario": "duplicate-payment-after-timeout",
+      "status": "completed",
+      "model_calls": 4,
+      "input_tokens": 15074,
+      "output_tokens": 10800,
+      "cost_usd": 0.025368,
+      "unpriced_calls": 0,
+      "models": [
+        "openai:gpt-5-mini"
+      ]
+    },
+    {
+      "variant": "single_agent",
+      "scenario": "provider-latency-no-duplicate",
+      "status": "completed",
+      "model_calls": 4,
+      "input_tokens": 15029,
+      "output_tokens": 10800,
+      "cost_usd": 0.025357,
+      "unpriced_calls": 0,
+      "models": [
+        "openai:gpt-5-mini"
+      ]
+    },
+    {
+      "variant": "single_agent",
+      "scenario": "subscription-cancellation-out-of-order",
+      "status": "completed",
+      "model_calls": 4,
+      "input_tokens": 9313,
+      "output_tokens": 10800,
+      "cost_usd": 0.023929,
+      "unpriced_calls": 0,
+      "models": [
+        "openai:gpt-5-mini"
+      ]
+    },
+    {
+      "variant": "single_agent_rag",
+      "scenario": "checkout-db-lock-contention",
+      "status": "completed",
+      "model_calls": 4,
+      "input_tokens": 12236,
+      "output_tokens": 10800,
+      "cost_usd": 0.024659,
+      "unpriced_calls": 0,
+      "models": [
+        "openai:gpt-5-mini"
+      ]
+    },
+    {
+      "variant": "single_agent_rag",
+      "scenario": "duplicate-payment-after-timeout",
+      "status": "completed",
+      "model_calls": 4,
+      "input_tokens": 15735,
+      "output_tokens": 10800,
+      "cost_usd": 0.025533,
+      "unpriced_calls": 0,
+      "models": [
+        "openai:gpt-5-mini"
+      ]
+    },
+    {
+      "variant": "single_agent_rag",
+      "scenario": "provider-latency-no-duplicate",
+      "status": "completed",
+      "model_calls": 4,
+      "input_tokens": 15690,
+      "output_tokens": 10800,
+      "cost_usd": 0.025524,
+      "unpriced_calls": 0,
+      "models": [
+        "openai:gpt-5-mini"
+      ]
+    },
+    {
+      "variant": "single_agent_rag",
+      "scenario": "subscription-cancellation-out-of-order",
+      "status": "completed",
+      "model_calls": 4,
+      "input_tokens": 10998,
+      "output_tokens": 10800,
+      "cost_usd": 0.02435,
+      "unpriced_calls": 0,
+      "models": [
+        "openai:gpt-5-mini"
+      ]
+    },
+    {
+      "variant": "multi_agent_rag",
+      "scenario": "checkout-db-lock-contention",
+      "status": "completed",
+      "model_calls": 7,
+      "input_tokens": 8988,
+      "output_tokens": 10100,
+      "cost_usd": 0.023104,
+      "unpriced_calls": 0,
+      "models": [
+        "gemini:gemini-2.5-flash",
+        "openai:gpt-5-mini"
+      ]
+    },
+    {
+      "variant": "multi_agent_rag",
+      "scenario": "duplicate-payment-after-timeout",
+      "status": "completed",
+      "model_calls": 6,
+      "input_tokens": 10875,
+      "output_tokens": 8800,
+      "cost_usd": 0.021016,
+      "unpriced_calls": 0,
+      "models": [
+        "gemini:gemini-2.5-flash",
+        "openai:gpt-5-mini"
+      ]
+    },
+    {
+      "variant": "multi_agent_rag",
+      "scenario": "provider-latency-no-duplicate",
+      "status": "completed",
+      "model_calls": 6,
+      "input_tokens": 8013,
+      "output_tokens": 8800,
+      "cost_usd": 0.020274,
+      "unpriced_calls": 0,
+      "models": [
+        "gemini:gemini-2.5-flash",
+        "openai:gpt-5-mini"
+      ]
+    },
+    {
+      "variant": "multi_agent_rag",
+      "scenario": "subscription-cancellation-out-of-order",
+      "status": "completed",
+      "model_calls": 5,
+      "input_tokens": 4320,
+      "output_tokens": 7300,
+      "cost_usd": 0.016315,
+      "unpriced_calls": 0,
+      "models": [
+        "gemini:gemini-2.5-flash",
+        "openai:gpt-5-mini"
+      ]
+    },
+    {
+      "variant": "multi_agent_rag_classifier",
+      "scenario": "checkout-db-lock-contention",
+      "status": "completed",
+      "model_calls": 7,
+      "input_tokens": 9102,
+      "output_tokens": 10100,
+      "cost_usd": 0.023133,
+      "unpriced_calls": 0,
+      "models": [
+        "gemini:gemini-2.5-flash",
+        "openai:gpt-5-mini"
+      ]
+    },
+    {
+      "variant": "multi_agent_rag_classifier",
+      "scenario": "duplicate-payment-after-timeout",
+      "status": "completed",
+      "model_calls": 6,
+      "input_tokens": 10937,
+      "output_tokens": 8800,
+      "cost_usd": 0.021032,
+      "unpriced_calls": 0,
+      "models": [
+        "gemini:gemini-2.5-flash",
+        "openai:gpt-5-mini"
+      ]
+    },
+    {
+      "variant": "multi_agent_rag_classifier",
+      "scenario": "provider-latency-no-duplicate",
+      "status": "completed",
+      "model_calls": 6,
+      "input_tokens": 8077,
+      "output_tokens": 8800,
+      "cost_usd": 0.02029,
+      "unpriced_calls": 0,
+      "models": [
+        "gemini:gemini-2.5-flash",
+        "openai:gpt-5-mini"
+      ]
+    },
+    {
+      "variant": "multi_agent_rag_classifier",
+      "scenario": "subscription-cancellation-out-of-order",
+      "status": "completed",
+      "model_calls": 5,
+      "input_tokens": 4375,
+      "output_tokens": 7300,
+      "cost_usd": 0.016329,
+      "unpriced_calls": 0,
+      "models": [
+        "gemini:gemini-2.5-flash",
+        "openai:gpt-5-mini"
+      ]
+    },
+    {
+      "variant": "multi_agent_no_validation",
+      "scenario": "checkout-db-lock-contention",
+      "status": "completed",
+      "model_calls": 6,
+      "input_tokens": 7844,
+      "output_tokens": 8900,
+      "cost_usd": 0.019761,
+      "unpriced_calls": 0,
+      "models": [
+        "openai:gpt-5-mini"
+      ]
+    },
+    {
+      "variant": "multi_agent_no_validation",
+      "scenario": "duplicate-payment-after-timeout",
+      "status": "completed",
+      "model_calls": 5,
+      "input_tokens": 8943,
+      "output_tokens": 7600,
+      "cost_usd": 0.017436,
+      "unpriced_calls": 0,
+      "models": [
+        "openai:gpt-5-mini"
+      ]
+    },
+    {
+      "variant": "multi_agent_no_validation",
+      "scenario": "provider-latency-no-duplicate",
+      "status": "completed",
+      "model_calls": 5,
+      "input_tokens": 6613,
+      "output_tokens": 7600,
+      "cost_usd": 0.016854,
+      "unpriced_calls": 0,
+      "models": [
+        "openai:gpt-5-mini"
+      ]
+    },
+    {
+      "variant": "multi_agent_no_validation",
+      "scenario": "subscription-cancellation-out-of-order",
+      "status": "completed",
+      "model_calls": 4,
+      "input_tokens": 3612,
+      "output_tokens": 6100,
+      "cost_usd": 0.013103,
+      "unpriced_calls": 0,
+      "models": [
+        "openai:gpt-5-mini"
+      ]
+    }
+  ],
+  "note": "Dry run: no provider was called. Estimates, not measurements."
+}
