@@ -161,3 +161,33 @@ def test_finetuned_backend_ignores_newer_non_finetuned_registry_entries(
 
         with session_scope(db_url) as s:
             s.execute(text("DELETE FROM model_registry WHERE name LIKE '%-test'"))
+
+
+def test_ingestion_ids_are_deterministic_so_rankings_reproduce(
+    container: Container, db_url: str, tmp_path: Path
+) -> None:
+    """Ranking ties are broken by chunk ID. Random IDs made the same corpus rank differently in two
+    databases (retrieval-v1 lexical MRR 0.766 in one, 0.802 in a clean clone). Re-ingesting into an
+    empty table must produce the same document and chunk IDs."""
+    doc_path = tmp_path / "runbooks" / "deterministic.md"
+    doc_path.parent.mkdir()
+    doc_path.write_text(
+        "---\ntitle: Deterministic\ndoc_type: runbook\n---\n\n## A\n\nFirst part.\n\n## B\n\nSecond.\n"
+    )
+
+    def ingest_and_read() -> list[tuple[str, str]]:
+        doc = load_document(doc_path, tmp_path)
+        container.documents.ingest(doc, chunk_document(doc), container.embed, "local:hash-768")
+        with session_scope(db_url) as s:
+            rows = s.execute(
+                text(
+                    "SELECT d.id, c.id FROM documents d JOIN document_chunks c ON c.document_id = d.id "
+                    "WHERE d.doc_key = 'runbooks/deterministic.md' ORDER BY c.chunk_index"
+                )
+            ).all()
+            s.execute(text("DELETE FROM documents WHERE doc_key = 'runbooks/deterministic.md'"))
+        return [(r[0], r[1]) for r in rows]
+
+    first = ingest_and_read()
+    assert len(first) >= 2
+    assert ingest_and_read() == first

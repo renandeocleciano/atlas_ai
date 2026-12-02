@@ -16,7 +16,7 @@ from atlas.infrastructure.orm import ChunkEmbeddingRow, DocumentChunkRow, Docume
 from atlas.retrieval.documents import Chunk, LoadedDocument
 from atlas.retrieval.safety import detect_injection
 from atlas.retrieval.search import Candidate
-from atlas.shared.ids import new_id
+from atlas.shared.ids import stable_hash
 
 _SAFE_TERM = re.compile(r"^[a-z0-9_]+$")
 
@@ -67,8 +67,11 @@ class SqlDocumentStore:
                 version = (last or 0) + 1
                 action = "created"
             version = max(version, doc.declared_version or 0)
+            # Deterministic IDs: ranking ties are broken by chunk ID, so random IDs would make the
+            # same corpus rank differently in different databases.
             row = DocumentRow(
-                id=new_id("doc"),
+                id="doc_"
+                + stable_hash("document", doc.doc_key, str(version), doc.checksum, length=20),
                 doc_key=doc.doc_key,
                 version=version,
                 title=doc.title,
@@ -83,7 +86,7 @@ class SqlDocumentStore:
             s.flush()
             chunk_rows = [
                 DocumentChunkRow(
-                    id=new_id("chk"),
+                    id="chk_" + stable_hash("chunk", row.id, str(c.index), c.checksum, length=20),
                     document_id=row.id,
                     chunk_index=c.index,
                     section=c.section,
