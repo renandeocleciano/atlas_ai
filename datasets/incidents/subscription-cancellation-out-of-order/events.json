@@ -1,0 +1,409 @@
+[
+  {
+    "id": "ev_b_00001",
+    "event_id": "evt-sub_1001-1",
+    "aggregate_type": "subscription",
+    "aggregate_id": "sub_1001",
+    "aggregate_version": 1,
+    "event_type": "SubscriptionCreated",
+    "event_ts": "2026-11-01T12:00:00+00:00",
+    "processed_ts": "2026-11-01T12:00:01+00:00",
+    "payload": {
+      "period_end": "2026-12-01T00:00:00+00:00",
+      "plan": "pro-monthly"
+    }
+  },
+  {
+    "id": "ev_b_00002",
+    "event_id": "evt-sub_1001-3",
+    "aggregate_type": "subscription",
+    "aggregate_id": "sub_1001",
+    "aggregate_version": 3,
+    "event_type": "SubscriptionCancelled",
+    "event_ts": "2026-11-30T23:59:57+00:00",
+    "processed_ts": "2026-12-01T00:00:05+00:00",
+    "payload": {
+      "effective": "period_end",
+      "requested_by": "customer",
+      "source_service": "account-web"
+    }
+  },
+  {
+    "id": "ev_b_00003",
+    "event_id": "evt-sub_1001-2",
+    "aggregate_type": "subscription",
+    "aggregate_id": "sub_1001",
+    "aggregate_version": 2,
+    "event_type": "SubscriptionRenewed",
+    "event_ts": "2026-11-30T23:59:58+00:00",
+    "processed_ts": "2026-12-01T00:00:09+00:00",
+    "payload": {
+      "period_end": "2026-12-31T00:00:00+00:00",
+      "source_service": "billing-scheduler"
+    }
+  },
+  {
+    "id": "ev_b_00004",
+    "event_id": "evt-sub_1002-1",
+    "aggregate_type": "subscription",
+    "aggregate_id": "sub_1002",
+    "aggregate_version": 1,
+    "event_type": "SubscriptionCreated",
+    "event_ts": "2026-11-01T12:00:00+00:00",
+    "processed_ts": "2026-11-01T12:00:01+00:00",
+    "payload": {
+      "period_end": "2026-12-01T00:00:00+00:00",
+      "plan": "basic-monthly"
+    }
+  },
+  {
+    "id": "ev_b_00005",
+    "event_id": "evt-sub_1002-2",
+    "aggregate_type": "subscription",
+    "aggregate_id": "sub_1002",
+    "aggregate_version": 2,
+    "event_type": "SubscriptionRenewed",
+    "event_ts": "2026-11-30T23:59:59+00:00",
+    "processed_ts": "2026-12-01T00:00:12+00:00",
+    "payload": {
+      "period_end": "2026-12-31T00:00:00+00:00"
+    }
+  },
+  {
+    "id": "ev_b_00006",
+    "event_id": "evt-sub_1002-3",
+    "aggregate_type": "subscription",
+    "aggregate_id": "sub_1002",
+    "aggregate_version": 3,
+    "event_type": "SubscriptionCancelled",
+    "event_ts": "2026-11-30T23:59:56+00:00",
+    "processed_ts": "2026-12-01T00:00:12.003000+00:00",
+    "payload": {
+      "effective": "period_end"
+    }
+  },
+  {
+    "id": "ev_b_00007",
+    "event_id": "evt-sub_1003-1",
+    "aggregate_type": "subscription",
+    "aggregate_id": "sub_1003",
+    "aggregate_version": 1,
+    "event_type": "SubscriptionCreated",
+    "event_ts": "2026-11-01T15:00:00+00:00",
+    "processed_ts": "2026-11-01T15:00:01+00:00",
+    "payload": {
+      "period_end": "2026-12-01T00:00:00+00:00",
+      "plan": "pro-monthly"
+    }
+  },
+  {
+    "id": "ev_b_00008",
+    "event_id": "evt-sub_1003-2",
+    "aggregate_type": "subscription",
+    "aggregate_id": "sub_1003",
+    "aggregate_version": 2,
+    "event_type": "SubscriptionRenewed",
+    "event_ts": "2026-12-01T00:03:00+00:00",
+    "processed_ts": "2026-12-01T00:03:01+00:00",
+    "payload": {
+      "period_end": "2026-12-31T00:00:00+00:00"
+    }
+  },
+  {
+    "id": "ev_b_00009",
+    "event_id": "evt-sub_1004-1",
+    "aggregate_type": "subscription",
+    "aggregate_id": "sub_1004",
+    "aggregate_version": 1,
+    "event_type": "SubscriptionCreated",
+    "event_ts": "2026-11-01T16:00:00+00:00",
+    "processed_ts": "2026-11-01T16:00:01+00:00",
+    "payload": {
+      "period_end": "2026-12-01T00:00:00+00:00",
+      "plan": "pro-monthly"
+    }
+  },
+  {
+    "id": "ev_b_00010",
+    "event_id": "evt-sub_1004-2",
+    "aggregate_type": "subscription",
+    "aggregate_id": "sub_1004",
+    "aggregate_version": 2,
+    "event_type": "SubscriptionRenewed",
+    "event_ts": "2026-12-01T00:04:00+00:00",
+    "processed_ts": "2026-12-01T00:04:01+00:00",
+    "payload": {
+      "period_end": "2026-12-31T00:00:00+00:00"
+    }
+  },
+  {
+    "id": "ev_b_00011",
+    "event_id": "evt-sub_1005-1",
+    "aggregate_type": "subscription",
+    "aggregate_id": "sub_1005",
+    "aggregate_version": 1,
+    "event_type": "SubscriptionCreated",
+    "event_ts": "2026-11-01T17:00:00+00:00",
+    "processed_ts": "2026-11-01T17:00:01+00:00",
+    "payload": {
+      "period_end": "2026-12-01T00:00:00+00:00",
+      "plan": "pro-monthly"
+    }
+  },
+  {
+    "id": "ev_b_00012",
+    "event_id": "evt-sub_1005-2",
+    "aggregate_type": "subscription",
+    "aggregate_id": "sub_1005",
+    "aggregate_version": 2,
+    "event_type": "SubscriptionRenewed",
+    "event_ts": "2026-12-01T00:05:00+00:00",
+    "processed_ts": "2026-12-01T00:05:01+00:00",
+    "payload": {
+      "period_end": "2026-12-31T00:00:00+00:00"
+    }
+  },
+  {
+    "id": "ev_b_00013",
+    "event_id": "evt-sub_1006-1",
+    "aggregate_type": "subscription",
+    "aggregate_id": "sub_1006",
+    "aggregate_version": 1,
+    "event_type": "SubscriptionCreated",
+    "event_ts": "2026-11-01T18:00:00+00:00",
+    "processed_ts": "2026-11-01T18:00:01+00:00",
+    "payload": {
+      "period_end": "2026-12-01T00:00:00+00:00",
+      "plan": "pro-monthly"
+    }
+  },
+  {
+    "id": "ev_b_00014",
+    "event_id": "evt-sub_1006-2",
+    "aggregate_type": "subscription",
+    "aggregate_id": "sub_1006",
+    "aggregate_version": 2,
+    "event_type": "SubscriptionRenewed",
+    "event_ts": "2026-12-01T00:06:00+00:00",
+    "processed_ts": "2026-12-01T00:06:01+00:00",
+    "payload": {
+      "period_end": "2026-12-31T00:00:00+00:00"
+    }
+  },
+  {
+    "id": "ev_b_00015",
+    "event_id": "evt-sub_1007-1",
+    "aggregate_type": "subscription",
+    "aggregate_id": "sub_1007",
+    "aggregate_version": 1,
+    "event_type": "SubscriptionCreated",
+    "event_ts": "2026-11-01T19:00:00+00:00",
+    "processed_ts": "2026-11-01T19:00:01+00:00",
+    "payload": {
+      "period_end": "2026-12-01T00:00:00+00:00",
+      "plan": "pro-monthly"
+    }
+  },
+  {
+    "id": "ev_b_00016",
+    "event_id": "evt-sub_1007-2",
+    "aggregate_type": "subscription",
+    "aggregate_id": "sub_1007",
+    "aggregate_version": 2,
+    "event_type": "SubscriptionRenewed",
+    "event_ts": "2026-12-01T00:07:00+00:00",
+    "processed_ts": "2026-12-01T00:07:01+00:00",
+    "payload": {
+      "period_end": "2026-12-31T00:00:00+00:00"
+    }
+  },
+  {
+    "id": "ev_b_00017",
+    "event_id": "evt-sub_1008-1",
+    "aggregate_type": "subscription",
+    "aggregate_id": "sub_1008",
+    "aggregate_version": 1,
+    "event_type": "SubscriptionCreated",
+    "event_ts": "2026-11-01T20:00:00+00:00",
+    "processed_ts": "2026-11-01T20:00:01+00:00",
+    "payload": {
+      "period_end": "2026-12-01T00:00:00+00:00",
+      "plan": "pro-monthly"
+    }
+  },
+  {
+    "id": "ev_b_00018",
+    "event_id": "evt-sub_1008-2",
+    "aggregate_type": "subscription",
+    "aggregate_id": "sub_1008",
+    "aggregate_version": 2,
+    "event_type": "SubscriptionRenewed",
+    "event_ts": "2026-12-01T00:08:00+00:00",
+    "processed_ts": "2026-12-01T00:08:01+00:00",
+    "payload": {
+      "period_end": "2026-12-31T00:00:00+00:00"
+    }
+  },
+  {
+    "id": "ev_b_00019",
+    "event_id": "evt-sub_1009-1",
+    "aggregate_type": "subscription",
+    "aggregate_id": "sub_1009",
+    "aggregate_version": 1,
+    "event_type": "SubscriptionCreated",
+    "event_ts": "2026-11-01T21:00:00+00:00",
+    "processed_ts": "2026-11-01T21:00:01+00:00",
+    "payload": {
+      "period_end": "2026-12-01T00:00:00+00:00",
+      "plan": "pro-monthly"
+    }
+  },
+  {
+    "id": "ev_b_00020",
+    "event_id": "evt-sub_1009-2",
+    "aggregate_type": "subscription",
+    "aggregate_id": "sub_1009",
+    "aggregate_version": 2,
+    "event_type": "SubscriptionRenewed",
+    "event_ts": "2026-12-01T00:09:00+00:00",
+    "processed_ts": "2026-12-01T00:09:01+00:00",
+    "payload": {
+      "period_end": "2026-12-31T00:00:00+00:00"
+    }
+  },
+  {
+    "id": "ev_b_00021",
+    "event_id": "evt-sub_1010-1",
+    "aggregate_type": "subscription",
+    "aggregate_id": "sub_1010",
+    "aggregate_version": 1,
+    "event_type": "SubscriptionCreated",
+    "event_ts": "2026-11-01T22:00:00+00:00",
+    "processed_ts": "2026-11-01T22:00:01+00:00",
+    "payload": {
+      "period_end": "2026-12-01T00:00:00+00:00",
+      "plan": "pro-monthly"
+    }
+  },
+  {
+    "id": "ev_b_00022",
+    "event_id": "evt-sub_1010-2",
+    "aggregate_type": "subscription",
+    "aggregate_id": "sub_1010",
+    "aggregate_version": 2,
+    "event_type": "SubscriptionRenewed",
+    "event_ts": "2026-12-01T00:10:00+00:00",
+    "processed_ts": "2026-12-01T00:10:01+00:00",
+    "payload": {
+      "period_end": "2026-12-31T00:00:00+00:00"
+    }
+  },
+  {
+    "id": "ev_b_00023",
+    "event_id": "evt-sub_1011-1",
+    "aggregate_type": "subscription",
+    "aggregate_id": "sub_1011",
+    "aggregate_version": 1,
+    "event_type": "SubscriptionCreated",
+    "event_ts": "2026-11-01T23:00:00+00:00",
+    "processed_ts": "2026-11-01T23:00:01+00:00",
+    "payload": {
+      "period_end": "2026-12-01T00:00:00+00:00",
+      "plan": "pro-monthly"
+    }
+  },
+  {
+    "id": "ev_b_00024",
+    "event_id": "evt-sub_1011-2",
+    "aggregate_type": "subscription",
+    "aggregate_id": "sub_1011",
+    "aggregate_version": 2,
+    "event_type": "SubscriptionRenewed",
+    "event_ts": "2026-12-01T00:11:00+00:00",
+    "processed_ts": "2026-12-01T00:11:01+00:00",
+    "payload": {
+      "period_end": "2026-12-31T00:00:00+00:00"
+    }
+  },
+  {
+    "id": "ev_b_00025",
+    "event_id": "evt-sub_1012-1",
+    "aggregate_type": "subscription",
+    "aggregate_id": "sub_1012",
+    "aggregate_version": 1,
+    "event_type": "SubscriptionCreated",
+    "event_ts": "2026-11-02T00:00:00+00:00",
+    "processed_ts": "2026-11-02T00:00:01+00:00",
+    "payload": {
+      "period_end": "2026-12-01T00:00:00+00:00",
+      "plan": "pro-monthly"
+    }
+  },
+  {
+    "id": "ev_b_00026",
+    "event_id": "evt-sub_1012-2",
+    "aggregate_type": "subscription",
+    "aggregate_id": "sub_1012",
+    "aggregate_version": 2,
+    "event_type": "SubscriptionRenewed",
+    "event_ts": "2026-12-01T00:12:00+00:00",
+    "processed_ts": "2026-12-01T00:12:01+00:00",
+    "payload": {
+      "period_end": "2026-12-31T00:00:00+00:00"
+    }
+  },
+  {
+    "id": "ev_b_00027",
+    "event_id": "evt-sub_1013-1",
+    "aggregate_type": "subscription",
+    "aggregate_id": "sub_1013",
+    "aggregate_version": 1,
+    "event_type": "SubscriptionCreated",
+    "event_ts": "2026-11-02T01:00:00+00:00",
+    "processed_ts": "2026-11-02T01:00:01+00:00",
+    "payload": {
+      "period_end": "2026-12-01T00:00:00+00:00",
+      "plan": "pro-monthly"
+    }
+  },
+  {
+    "id": "ev_b_00028",
+    "event_id": "evt-sub_1013-2",
+    "aggregate_type": "subscription",
+    "aggregate_id": "sub_1013",
+    "aggregate_version": 2,
+    "event_type": "SubscriptionRenewed",
+    "event_ts": "2026-12-01T00:13:00+00:00",
+    "processed_ts": "2026-12-01T00:13:01+00:00",
+    "payload": {
+      "period_end": "2026-12-31T00:00:00+00:00"
+    }
+  },
+  {
+    "id": "ev_b_00029",
+    "event_id": "evt-sub_1014-1",
+    "aggregate_type": "subscription",
+    "aggregate_id": "sub_1014",
+    "aggregate_version": 1,
+    "event_type": "SubscriptionCreated",
+    "event_ts": "2026-11-02T02:00:00+00:00",
+    "processed_ts": "2026-11-02T02:00:01+00:00",
+    "payload": {
+      "period_end": "2026-12-01T00:00:00+00:00",
+      "plan": "pro-monthly"
+    }
+  },
+  {
+    "id": "ev_b_00030",
+    "event_id": "evt-sub_1014-2",
+    "aggregate_type": "subscription",
+    "aggregate_id": "sub_1014",
+    "aggregate_version": 2,
+    "event_type": "SubscriptionRenewed",
+    "event_ts": "2026-12-01T00:14:00+00:00",
+    "processed_ts": "2026-12-01T00:14:01+00:00",
+    "payload": {
+      "period_end": "2026-12-31T00:00:00+00:00"
+    }
+  }
+]

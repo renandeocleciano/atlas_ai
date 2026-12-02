@@ -1,0 +1,914 @@
+[
+  {
+    "id": "sp_a_00001",
+    "trace_id": "tr-4100",
+    "span_id": "sp_a_00001",
+    "parent_span_id": null,
+    "service": "payments-api",
+    "operation": "POST /payments",
+    "start_ts": "2026-11-18T09:30:00+00:00",
+    "duration_ms": 299.4,
+    "status": "ok",
+    "attributes": {}
+  },
+  {
+    "id": "sp_a_00002",
+    "trace_id": "tr-4100",
+    "span_id": "sp_a_00002",
+    "parent_span_id": "sp_a_00001",
+    "service": "payments-api",
+    "operation": "acmepay.charge",
+    "start_ts": "2026-11-18T09:30:00.010000+00:00",
+    "duration_ms": 259.4,
+    "status": "ok",
+    "attributes": {
+      "peer": "acmepay"
+    }
+  },
+  {
+    "id": "sp_a_00003",
+    "trace_id": "tr-4101",
+    "span_id": "sp_a_00003",
+    "parent_span_id": null,
+    "service": "payments-api",
+    "operation": "POST /payments",
+    "start_ts": "2026-11-18T09:31:21+00:00",
+    "duration_ms": 383.8,
+    "status": "ok",
+    "attributes": {}
+  },
+  {
+    "id": "sp_a_00004",
+    "trace_id": "tr-4101",
+    "span_id": "sp_a_00004",
+    "parent_span_id": "sp_a_00003",
+    "service": "payments-api",
+    "operation": "acmepay.charge",
+    "start_ts": "2026-11-18T09:31:21.010000+00:00",
+    "duration_ms": 343.8,
+    "status": "ok",
+    "attributes": {
+      "peer": "acmepay"
+    }
+  },
+  {
+    "id": "sp_a_00005",
+    "trace_id": "tr-4102",
+    "span_id": "sp_a_00005",
+    "parent_span_id": null,
+    "service": "payments-api",
+    "operation": "POST /payments",
+    "start_ts": "2026-11-18T09:33:01+00:00",
+    "duration_ms": 461.9,
+    "status": "ok",
+    "attributes": {}
+  },
+  {
+    "id": "sp_a_00006",
+    "trace_id": "tr-4102",
+    "span_id": "sp_a_00006",
+    "parent_span_id": "sp_a_00005",
+    "service": "payments-api",
+    "operation": "acmepay.charge",
+    "start_ts": "2026-11-18T09:33:01.010000+00:00",
+    "duration_ms": 421.9,
+    "status": "ok",
+    "attributes": {
+      "peer": "acmepay"
+    }
+  },
+  {
+    "id": "sp_a_00007",
+    "trace_id": "tr-4103",
+    "span_id": "sp_a_00007",
+    "parent_span_id": null,
+    "service": "payments-api",
+    "operation": "POST /payments",
+    "start_ts": "2026-11-18T09:33:42+00:00",
+    "duration_ms": 279.5,
+    "status": "ok",
+    "attributes": {}
+  },
+  {
+    "id": "sp_a_00008",
+    "trace_id": "tr-4103",
+    "span_id": "sp_a_00008",
+    "parent_span_id": "sp_a_00007",
+    "service": "payments-api",
+    "operation": "acmepay.charge",
+    "start_ts": "2026-11-18T09:33:42.010000+00:00",
+    "duration_ms": 239.5,
+    "status": "ok",
+    "attributes": {
+      "peer": "acmepay"
+    }
+  },
+  {
+    "id": "sp_a_00009",
+    "trace_id": "tr-4104",
+    "span_id": "sp_a_00009",
+    "parent_span_id": null,
+    "service": "payments-api",
+    "operation": "POST /payments",
+    "start_ts": "2026-11-18T09:34:44+00:00",
+    "duration_ms": 272.8,
+    "status": "ok",
+    "attributes": {}
+  },
+  {
+    "id": "sp_a_00010",
+    "trace_id": "tr-4104",
+    "span_id": "sp_a_00010",
+    "parent_span_id": "sp_a_00009",
+    "service": "payments-api",
+    "operation": "acmepay.charge",
+    "start_ts": "2026-11-18T09:34:44.010000+00:00",
+    "duration_ms": 232.8,
+    "status": "ok",
+    "attributes": {
+      "peer": "acmepay"
+    }
+  },
+  {
+    "id": "sp_a_00011",
+    "trace_id": "tr-4105",
+    "span_id": "sp_a_00011",
+    "parent_span_id": null,
+    "service": "payments-api",
+    "operation": "POST /payments",
+    "start_ts": "2026-11-18T09:35:50+00:00",
+    "duration_ms": 389.4,
+    "status": "ok",
+    "attributes": {}
+  },
+  {
+    "id": "sp_a_00012",
+    "trace_id": "tr-4105",
+    "span_id": "sp_a_00012",
+    "parent_span_id": "sp_a_00011",
+    "service": "payments-api",
+    "operation": "acmepay.charge",
+    "start_ts": "2026-11-18T09:35:50.010000+00:00",
+    "duration_ms": 349.4,
+    "status": "ok",
+    "attributes": {
+      "peer": "acmepay"
+    }
+  },
+  {
+    "id": "sp_a_00013",
+    "trace_id": "tr-4106",
+    "span_id": "sp_a_00013",
+    "parent_span_id": null,
+    "service": "payments-api",
+    "operation": "POST /payments",
+    "start_ts": "2026-11-18T09:36:35+00:00",
+    "duration_ms": 366.5,
+    "status": "ok",
+    "attributes": {}
+  },
+  {
+    "id": "sp_a_00014",
+    "trace_id": "tr-4106",
+    "span_id": "sp_a_00014",
+    "parent_span_id": "sp_a_00013",
+    "service": "payments-api",
+    "operation": "acmepay.charge",
+    "start_ts": "2026-11-18T09:36:35.010000+00:00",
+    "duration_ms": 326.5,
+    "status": "ok",
+    "attributes": {
+      "peer": "acmepay"
+    }
+  },
+  {
+    "id": "sp_a_00015",
+    "trace_id": "tr-4107",
+    "span_id": "sp_a_00015",
+    "parent_span_id": null,
+    "service": "payments-api",
+    "operation": "POST /payments",
+    "start_ts": "2026-11-18T09:38:19+00:00",
+    "duration_ms": 335.5,
+    "status": "ok",
+    "attributes": {}
+  },
+  {
+    "id": "sp_a_00016",
+    "trace_id": "tr-4107",
+    "span_id": "sp_a_00016",
+    "parent_span_id": "sp_a_00015",
+    "service": "payments-api",
+    "operation": "acmepay.charge",
+    "start_ts": "2026-11-18T09:38:19.010000+00:00",
+    "duration_ms": 295.5,
+    "status": "ok",
+    "attributes": {
+      "peer": "acmepay"
+    }
+  },
+  {
+    "id": "sp_a_00017",
+    "trace_id": "tr-4108",
+    "span_id": "sp_a_00017",
+    "parent_span_id": null,
+    "service": "payments-api",
+    "operation": "POST /payments",
+    "start_ts": "2026-11-18T09:39:47+00:00",
+    "duration_ms": 508.2,
+    "status": "ok",
+    "attributes": {}
+  },
+  {
+    "id": "sp_a_00018",
+    "trace_id": "tr-4108",
+    "span_id": "sp_a_00018",
+    "parent_span_id": "sp_a_00017",
+    "service": "payments-api",
+    "operation": "acmepay.charge",
+    "start_ts": "2026-11-18T09:39:47.010000+00:00",
+    "duration_ms": 468.2,
+    "status": "ok",
+    "attributes": {
+      "peer": "acmepay"
+    }
+  },
+  {
+    "id": "sp_a_00019",
+    "trace_id": "tr-4109",
+    "span_id": "sp_a_00019",
+    "parent_span_id": null,
+    "service": "payments-api",
+    "operation": "POST /payments",
+    "start_ts": "2026-11-18T09:40:36+00:00",
+    "duration_ms": 322.6,
+    "status": "ok",
+    "attributes": {}
+  },
+  {
+    "id": "sp_a_00020",
+    "trace_id": "tr-4109",
+    "span_id": "sp_a_00020",
+    "parent_span_id": "sp_a_00019",
+    "service": "payments-api",
+    "operation": "acmepay.charge",
+    "start_ts": "2026-11-18T09:40:36.010000+00:00",
+    "duration_ms": 282.6,
+    "status": "ok",
+    "attributes": {
+      "peer": "acmepay"
+    }
+  },
+  {
+    "id": "sp_a_00021",
+    "trace_id": "tr-4110",
+    "span_id": "sp_a_00021",
+    "parent_span_id": null,
+    "service": "payments-api",
+    "operation": "POST /payments",
+    "start_ts": "2026-11-18T09:41:36+00:00",
+    "duration_ms": 542.0,
+    "status": "ok",
+    "attributes": {}
+  },
+  {
+    "id": "sp_a_00022",
+    "trace_id": "tr-4110",
+    "span_id": "sp_a_00022",
+    "parent_span_id": "sp_a_00021",
+    "service": "payments-api",
+    "operation": "acmepay.charge",
+    "start_ts": "2026-11-18T09:41:36.010000+00:00",
+    "duration_ms": 502.0,
+    "status": "ok",
+    "attributes": {
+      "peer": "acmepay"
+    }
+  },
+  {
+    "id": "sp_a_00023",
+    "trace_id": "tr-4111",
+    "span_id": "sp_a_00023",
+    "parent_span_id": null,
+    "service": "payments-api",
+    "operation": "POST /payments",
+    "start_ts": "2026-11-18T09:42:58+00:00",
+    "duration_ms": 418.5,
+    "status": "ok",
+    "attributes": {}
+  },
+  {
+    "id": "sp_a_00024",
+    "trace_id": "tr-4111",
+    "span_id": "sp_a_00024",
+    "parent_span_id": "sp_a_00023",
+    "service": "payments-api",
+    "operation": "acmepay.charge",
+    "start_ts": "2026-11-18T09:42:58.010000+00:00",
+    "duration_ms": 378.5,
+    "status": "ok",
+    "attributes": {
+      "peer": "acmepay"
+    }
+  },
+  {
+    "id": "sp_a_00025",
+    "trace_id": "tr-4112",
+    "span_id": "sp_a_00025",
+    "parent_span_id": null,
+    "service": "payments-api",
+    "operation": "POST /payments",
+    "start_ts": "2026-11-18T09:44:14+00:00",
+    "duration_ms": 339.3,
+    "status": "ok",
+    "attributes": {}
+  },
+  {
+    "id": "sp_a_00026",
+    "trace_id": "tr-4112",
+    "span_id": "sp_a_00026",
+    "parent_span_id": "sp_a_00025",
+    "service": "payments-api",
+    "operation": "acmepay.charge",
+    "start_ts": "2026-11-18T09:44:14.010000+00:00",
+    "duration_ms": 299.3,
+    "status": "ok",
+    "attributes": {
+      "peer": "acmepay"
+    }
+  },
+  {
+    "id": "sp_a_00027",
+    "trace_id": "tr-4113",
+    "span_id": "sp_a_00027",
+    "parent_span_id": null,
+    "service": "payments-api",
+    "operation": "POST /payments",
+    "start_ts": "2026-11-18T09:45:58+00:00",
+    "duration_ms": 520.1,
+    "status": "ok",
+    "attributes": {}
+  },
+  {
+    "id": "sp_a_00028",
+    "trace_id": "tr-4113",
+    "span_id": "sp_a_00028",
+    "parent_span_id": "sp_a_00027",
+    "service": "payments-api",
+    "operation": "acmepay.charge",
+    "start_ts": "2026-11-18T09:45:58.010000+00:00",
+    "duration_ms": 480.1,
+    "status": "ok",
+    "attributes": {
+      "peer": "acmepay"
+    }
+  },
+  {
+    "id": "sp_a_00029",
+    "trace_id": "tr-4114",
+    "span_id": "sp_a_00029",
+    "parent_span_id": null,
+    "service": "payments-api",
+    "operation": "POST /payments",
+    "start_ts": "2026-11-18T09:47:06+00:00",
+    "duration_ms": 31900,
+    "status": "error",
+    "attributes": {}
+  },
+  {
+    "id": "sp_a_00030",
+    "trace_id": "tr-4114",
+    "span_id": "sp_a_00030",
+    "parent_span_id": "sp_a_00029",
+    "service": "payments-api",
+    "operation": "acmepay.charge",
+    "start_ts": "2026-11-18T09:47:06.012000+00:00",
+    "duration_ms": 30000,
+    "status": "timeout",
+    "attributes": {
+      "peer": "acmepay",
+      "http.timeout_ms": 30000
+    }
+  },
+  {
+    "id": "sp_a_00031",
+    "trace_id": "tr-4114",
+    "span_id": "sp_a_00031",
+    "parent_span_id": "sp_a_00029",
+    "service": "payments-api",
+    "operation": "acmepay.charge",
+    "start_ts": "2026-11-18T09:47:36.912000+00:00",
+    "duration_ms": 410,
+    "status": "ok",
+    "attributes": {
+      "peer": "acmepay",
+      "retry_attempt": 1
+    }
+  },
+  {
+    "id": "sp_a_00032",
+    "trace_id": "tr-4115",
+    "span_id": "sp_a_00032",
+    "parent_span_id": null,
+    "service": "payments-api",
+    "operation": "POST /payments",
+    "start_ts": "2026-11-18T10:00:00+00:00",
+    "duration_ms": 31900,
+    "status": "error",
+    "attributes": {}
+  },
+  {
+    "id": "sp_a_00033",
+    "trace_id": "tr-4115",
+    "span_id": "sp_a_00033",
+    "parent_span_id": "sp_a_00032",
+    "service": "payments-api",
+    "operation": "acmepay.charge",
+    "start_ts": "2026-11-18T10:00:00.012000+00:00",
+    "duration_ms": 30000,
+    "status": "timeout",
+    "attributes": {
+      "peer": "acmepay",
+      "http.timeout_ms": 30000
+    }
+  },
+  {
+    "id": "sp_a_00034",
+    "trace_id": "tr-4115",
+    "span_id": "sp_a_00034",
+    "parent_span_id": "sp_a_00032",
+    "service": "payments-api",
+    "operation": "acmepay.charge",
+    "start_ts": "2026-11-18T10:00:30.912000+00:00",
+    "duration_ms": 410,
+    "status": "ok",
+    "attributes": {
+      "peer": "acmepay",
+      "retry_attempt": 1
+    }
+  },
+  {
+    "id": "sp_a_00035",
+    "trace_id": "tr-4116",
+    "span_id": "sp_a_00035",
+    "parent_span_id": null,
+    "service": "payments-api",
+    "operation": "POST /payments",
+    "start_ts": "2026-11-18T10:01:38+00:00",
+    "duration_ms": 228.0,
+    "status": "ok",
+    "attributes": {}
+  },
+  {
+    "id": "sp_a_00036",
+    "trace_id": "tr-4116",
+    "span_id": "sp_a_00036",
+    "parent_span_id": "sp_a_00035",
+    "service": "payments-api",
+    "operation": "acmepay.charge",
+    "start_ts": "2026-11-18T10:01:38.010000+00:00",
+    "duration_ms": 188.0,
+    "status": "ok",
+    "attributes": {
+      "peer": "acmepay"
+    }
+  },
+  {
+    "id": "sp_a_00037",
+    "trace_id": "tr-4117",
+    "span_id": "sp_a_00037",
+    "parent_span_id": null,
+    "service": "payments-api",
+    "operation": "POST /payments",
+    "start_ts": "2026-11-18T10:04:33+00:00",
+    "duration_ms": 31900,
+    "status": "error",
+    "attributes": {}
+  },
+  {
+    "id": "sp_a_00038",
+    "trace_id": "tr-4117",
+    "span_id": "sp_a_00038",
+    "parent_span_id": "sp_a_00037",
+    "service": "payments-api",
+    "operation": "acmepay.charge",
+    "start_ts": "2026-11-18T10:04:33.012000+00:00",
+    "duration_ms": 30000,
+    "status": "timeout",
+    "attributes": {
+      "peer": "acmepay",
+      "http.timeout_ms": 30000
+    }
+  },
+  {
+    "id": "sp_a_00039",
+    "trace_id": "tr-4117",
+    "span_id": "sp_a_00039",
+    "parent_span_id": "sp_a_00037",
+    "service": "payments-api",
+    "operation": "acmepay.charge",
+    "start_ts": "2026-11-18T10:05:03.912000+00:00",
+    "duration_ms": 410,
+    "status": "ok",
+    "attributes": {
+      "peer": "acmepay",
+      "retry_attempt": 1
+    }
+  },
+  {
+    "id": "sp_a_00040",
+    "trace_id": "tr-4118",
+    "span_id": "sp_a_00040",
+    "parent_span_id": null,
+    "service": "payments-api",
+    "operation": "POST /payments",
+    "start_ts": "2026-11-18T10:07:32+00:00",
+    "duration_ms": 261.1,
+    "status": "ok",
+    "attributes": {}
+  },
+  {
+    "id": "sp_a_00041",
+    "trace_id": "tr-4118",
+    "span_id": "sp_a_00041",
+    "parent_span_id": "sp_a_00040",
+    "service": "payments-api",
+    "operation": "acmepay.charge",
+    "start_ts": "2026-11-18T10:07:32.010000+00:00",
+    "duration_ms": 221.1,
+    "status": "ok",
+    "attributes": {
+      "peer": "acmepay"
+    }
+  },
+  {
+    "id": "sp_a_00042",
+    "trace_id": "tr-4119",
+    "span_id": "sp_a_00042",
+    "parent_span_id": null,
+    "service": "payments-api",
+    "operation": "POST /payments",
+    "start_ts": "2026-11-18T10:09:30+00:00",
+    "duration_ms": 552.7,
+    "status": "ok",
+    "attributes": {}
+  },
+  {
+    "id": "sp_a_00043",
+    "trace_id": "tr-4119",
+    "span_id": "sp_a_00043",
+    "parent_span_id": "sp_a_00042",
+    "service": "payments-api",
+    "operation": "acmepay.charge",
+    "start_ts": "2026-11-18T10:09:30.010000+00:00",
+    "duration_ms": 512.7,
+    "status": "ok",
+    "attributes": {
+      "peer": "acmepay"
+    }
+  },
+  {
+    "id": "sp_a_00044",
+    "trace_id": "tr-4120",
+    "span_id": "sp_a_00044",
+    "parent_span_id": null,
+    "service": "payments-api",
+    "operation": "POST /payments",
+    "start_ts": "2026-11-18T10:12:13+00:00",
+    "duration_ms": 31900,
+    "status": "error",
+    "attributes": {}
+  },
+  {
+    "id": "sp_a_00045",
+    "trace_id": "tr-4120",
+    "span_id": "sp_a_00045",
+    "parent_span_id": "sp_a_00044",
+    "service": "payments-api",
+    "operation": "acmepay.charge",
+    "start_ts": "2026-11-18T10:12:13.012000+00:00",
+    "duration_ms": 30000,
+    "status": "timeout",
+    "attributes": {
+      "peer": "acmepay",
+      "http.timeout_ms": 30000
+    }
+  },
+  {
+    "id": "sp_a_00046",
+    "trace_id": "tr-4120",
+    "span_id": "sp_a_00046",
+    "parent_span_id": "sp_a_00044",
+    "service": "payments-api",
+    "operation": "acmepay.charge",
+    "start_ts": "2026-11-18T10:12:43.912000+00:00",
+    "duration_ms": 410,
+    "status": "ok",
+    "attributes": {
+      "peer": "acmepay",
+      "retry_attempt": 1
+    }
+  },
+  {
+    "id": "sp_a_00047",
+    "trace_id": "tr-4121",
+    "span_id": "sp_a_00047",
+    "parent_span_id": null,
+    "service": "payments-api",
+    "operation": "POST /payments",
+    "start_ts": "2026-11-18T10:16:07+00:00",
+    "duration_ms": 31900,
+    "status": "error",
+    "attributes": {}
+  },
+  {
+    "id": "sp_a_00048",
+    "trace_id": "tr-4121",
+    "span_id": "sp_a_00048",
+    "parent_span_id": "sp_a_00047",
+    "service": "payments-api",
+    "operation": "acmepay.charge",
+    "start_ts": "2026-11-18T10:16:07.012000+00:00",
+    "duration_ms": 30000,
+    "status": "timeout",
+    "attributes": {
+      "peer": "acmepay",
+      "http.timeout_ms": 30000
+    }
+  },
+  {
+    "id": "sp_a_00049",
+    "trace_id": "tr-4121",
+    "span_id": "sp_a_00049",
+    "parent_span_id": "sp_a_00047",
+    "service": "payments-api",
+    "operation": "acmepay.charge",
+    "start_ts": "2026-11-18T10:16:37.912000+00:00",
+    "duration_ms": 410,
+    "status": "ok",
+    "attributes": {
+      "peer": "acmepay",
+      "retry_attempt": 1
+    }
+  },
+  {
+    "id": "sp_a_00050",
+    "trace_id": "tr-4122",
+    "span_id": "sp_a_00050",
+    "parent_span_id": null,
+    "service": "payments-api",
+    "operation": "POST /payments",
+    "start_ts": "2026-11-18T10:18:07+00:00",
+    "duration_ms": 315.7,
+    "status": "ok",
+    "attributes": {}
+  },
+  {
+    "id": "sp_a_00051",
+    "trace_id": "tr-4122",
+    "span_id": "sp_a_00051",
+    "parent_span_id": "sp_a_00050",
+    "service": "payments-api",
+    "operation": "acmepay.charge",
+    "start_ts": "2026-11-18T10:18:07.010000+00:00",
+    "duration_ms": 275.7,
+    "status": "ok",
+    "attributes": {
+      "peer": "acmepay"
+    }
+  },
+  {
+    "id": "sp_a_00052",
+    "trace_id": "tr-4123",
+    "span_id": "sp_a_00052",
+    "parent_span_id": null,
+    "service": "payments-api",
+    "operation": "POST /payments",
+    "start_ts": "2026-11-18T10:19:47+00:00",
+    "duration_ms": 355.0,
+    "status": "ok",
+    "attributes": {}
+  },
+  {
+    "id": "sp_a_00053",
+    "trace_id": "tr-4123",
+    "span_id": "sp_a_00053",
+    "parent_span_id": "sp_a_00052",
+    "service": "payments-api",
+    "operation": "acmepay.charge",
+    "start_ts": "2026-11-18T10:19:47.010000+00:00",
+    "duration_ms": 315.0,
+    "status": "ok",
+    "attributes": {
+      "peer": "acmepay"
+    }
+  },
+  {
+    "id": "sp_a_00054",
+    "trace_id": "tr-4124",
+    "span_id": "sp_a_00054",
+    "parent_span_id": null,
+    "service": "payments-api",
+    "operation": "POST /payments",
+    "start_ts": "2026-11-18T10:20:46+00:00",
+    "duration_ms": 440.3,
+    "status": "ok",
+    "attributes": {}
+  },
+  {
+    "id": "sp_a_00055",
+    "trace_id": "tr-4124",
+    "span_id": "sp_a_00055",
+    "parent_span_id": "sp_a_00054",
+    "service": "payments-api",
+    "operation": "acmepay.charge",
+    "start_ts": "2026-11-18T10:20:46.010000+00:00",
+    "duration_ms": 400.3,
+    "status": "ok",
+    "attributes": {
+      "peer": "acmepay"
+    }
+  },
+  {
+    "id": "sp_a_00056",
+    "trace_id": "tr-4125",
+    "span_id": "sp_a_00056",
+    "parent_span_id": null,
+    "service": "payments-api",
+    "operation": "POST /payments",
+    "start_ts": "2026-11-18T10:22:11+00:00",
+    "duration_ms": 308.6,
+    "status": "ok",
+    "attributes": {}
+  },
+  {
+    "id": "sp_a_00057",
+    "trace_id": "tr-4125",
+    "span_id": "sp_a_00057",
+    "parent_span_id": "sp_a_00056",
+    "service": "payments-api",
+    "operation": "acmepay.charge",
+    "start_ts": "2026-11-18T10:22:11.010000+00:00",
+    "duration_ms": 268.6,
+    "status": "ok",
+    "attributes": {
+      "peer": "acmepay"
+    }
+  },
+  {
+    "id": "sp_a_00058",
+    "trace_id": "tr-4126",
+    "span_id": "sp_a_00058",
+    "parent_span_id": null,
+    "service": "payments-api",
+    "operation": "POST /payments",
+    "start_ts": "2026-11-18T10:23:08+00:00",
+    "duration_ms": 452.4,
+    "status": "ok",
+    "attributes": {}
+  },
+  {
+    "id": "sp_a_00059",
+    "trace_id": "tr-4126",
+    "span_id": "sp_a_00059",
+    "parent_span_id": "sp_a_00058",
+    "service": "payments-api",
+    "operation": "acmepay.charge",
+    "start_ts": "2026-11-18T10:23:08.010000+00:00",
+    "duration_ms": 412.4,
+    "status": "ok",
+    "attributes": {
+      "peer": "acmepay"
+    }
+  },
+  {
+    "id": "sp_a_00060",
+    "trace_id": "tr-4127",
+    "span_id": "sp_a_00060",
+    "parent_span_id": null,
+    "service": "payments-api",
+    "operation": "POST /payments",
+    "start_ts": "2026-11-18T10:24:48+00:00",
+    "duration_ms": 271.0,
+    "status": "ok",
+    "attributes": {}
+  },
+  {
+    "id": "sp_a_00061",
+    "trace_id": "tr-4127",
+    "span_id": "sp_a_00061",
+    "parent_span_id": "sp_a_00060",
+    "service": "payments-api",
+    "operation": "acmepay.charge",
+    "start_ts": "2026-11-18T10:24:48.010000+00:00",
+    "duration_ms": 231.0,
+    "status": "ok",
+    "attributes": {
+      "peer": "acmepay"
+    }
+  },
+  {
+    "id": "sp_a_00062",
+    "trace_id": "tr-4128",
+    "span_id": "sp_a_00062",
+    "parent_span_id": null,
+    "service": "payments-api",
+    "operation": "POST /payments",
+    "start_ts": "2026-11-18T10:26:05+00:00",
+    "duration_ms": 521.8,
+    "status": "ok",
+    "attributes": {}
+  },
+  {
+    "id": "sp_a_00063",
+    "trace_id": "tr-4128",
+    "span_id": "sp_a_00063",
+    "parent_span_id": "sp_a_00062",
+    "service": "payments-api",
+    "operation": "acmepay.charge",
+    "start_ts": "2026-11-18T10:26:05.010000+00:00",
+    "duration_ms": 481.8,
+    "status": "ok",
+    "attributes": {
+      "peer": "acmepay"
+    }
+  },
+  {
+    "id": "sp_a_00064",
+    "trace_id": "tr-4129",
+    "span_id": "sp_a_00064",
+    "parent_span_id": null,
+    "service": "payments-api",
+    "operation": "POST /payments",
+    "start_ts": "2026-11-18T10:27:44+00:00",
+    "duration_ms": 508.7,
+    "status": "ok",
+    "attributes": {}
+  },
+  {
+    "id": "sp_a_00065",
+    "trace_id": "tr-4129",
+    "span_id": "sp_a_00065",
+    "parent_span_id": "sp_a_00064",
+    "service": "payments-api",
+    "operation": "acmepay.charge",
+    "start_ts": "2026-11-18T10:27:44.010000+00:00",
+    "duration_ms": 468.7,
+    "status": "ok",
+    "attributes": {
+      "peer": "acmepay"
+    }
+  },
+  {
+    "id": "sp_a_00066",
+    "trace_id": "tr-4130",
+    "span_id": "sp_a_00066",
+    "parent_span_id": null,
+    "service": "payments-api",
+    "operation": "POST /payments",
+    "start_ts": "2026-11-18T10:29:10+00:00",
+    "duration_ms": 443.6,
+    "status": "ok",
+    "attributes": {}
+  },
+  {
+    "id": "sp_a_00067",
+    "trace_id": "tr-4130",
+    "span_id": "sp_a_00067",
+    "parent_span_id": "sp_a_00066",
+    "service": "payments-api",
+    "operation": "acmepay.charge",
+    "start_ts": "2026-11-18T10:29:10.010000+00:00",
+    "duration_ms": 403.6,
+    "status": "ok",
+    "attributes": {
+      "peer": "acmepay"
+    }
+  },
+  {
+    "id": "sp_a_00068",
+    "trace_id": "tr-4131",
+    "span_id": "sp_a_00068",
+    "parent_span_id": null,
+    "service": "payments-api",
+    "operation": "POST /payments",
+    "start_ts": "2026-11-18T10:30:42+00:00",
+    "duration_ms": 241.6,
+    "status": "ok",
+    "attributes": {}
+  },
+  {
+    "id": "sp_a_00069",
+    "trace_id": "tr-4131",
+    "span_id": "sp_a_00069",
+    "parent_span_id": "sp_a_00068",
+    "service": "payments-api",
+    "operation": "acmepay.charge",
+    "start_ts": "2026-11-18T10:30:42.010000+00:00",
+    "duration_ms": 201.6,
+    "status": "ok",
+    "attributes": {
+      "peer": "acmepay"
+    }
+  }
+]

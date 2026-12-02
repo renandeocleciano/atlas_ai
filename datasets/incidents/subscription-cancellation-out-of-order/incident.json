@@ -1,0 +1,13 @@
+{
+  "id": "inc_b_out_of_order",
+  "slug": "subscription-cancellation-out-of-order",
+  "title": "Cancelled subscription shown as active after renewal window",
+  "description": "A customer cancelled their subscription on Nov 30 shortly before midnight, but the account page still shows it as active and scheduled to renew. The nightly billing reconciliation reported one mismatch between the billing ledger and the subscription read model. A Kafka consumer group rebalance happened around midnight.",
+  "service": "subscriptions-consumer",
+  "reported_at": "2026-12-01T08:15:00+00:00",
+  "reported_severity": "SEV3",
+  "tags": [
+    "events",
+    "subscriptions"
+  ]
+}

@@ -1,0 +1,132 @@
+[project]
+name = "atlas-ai"
+version = "0.1.0"
+description = "Multi-agent incident intelligence platform. Evidence before autonomy."
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "fastapi>=0.165",
+    "uvicorn[standard]>=0.55",
+    "pydantic>=2.14",
+    "pydantic-settings>=2.16",
+    "sqlalchemy>=2.1",
+    "alembic>=1.20",
+    "psycopg[binary,pool]>=3.3",
+    "pgvector>=0.5",
+    "langgraph>=1.2",
+    "langgraph-checkpoint-postgres>=3.2",
+    "httpx>=0.29",
+    "openai>=3.62",
+    "google-genai>=3.6",
+    "structlog>=26.1",
+    "opentelemetry-api>=1.45",
+    "opentelemetry-sdk>=1.45",
+    "opentelemetry-exporter-otlp-proto-http>=1.45",
+    "scikit-learn>=1.9",
+    "pypdf>=6.0",
+]
+
+[project.optional-dependencies]
+# Local LoRA fine-tuning. Apple Silicon only (MLX). Never required for the core system.
+finetune-local = [
+    "mlx-lm>=0.32; sys_platform == 'darwin' and platform_machine == 'arm64'",
+]
+
+[project.scripts]
+atlas = "atlas.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2",
+    "pytest-cov>=7.0",
+    "ruff>=0.17",
+    "mypy>=2.4",
+    "import-linter>=2.5",
+]
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["packages/atlas", "apps/api/atlas_api", "workers/investigation_worker"]
+
+# ---------------------------------------------------------------- ruff
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+src = ["packages", "apps/api", "workers", "tests"]
+extend-exclude = ["apps/web", "migrations/versions"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "SIM", "RUF", "PTH", "DTZ", "T20"]
+ignore = [
+    "S101",   # assert is fine in tests and for type narrowing
+    "S311",   # random is used only for synthetic data generation, never for security
+    "RUF012", # pydantic/sqlalchemy class attributes
+    "RUF002", # en dashes in prose docstrings are intentional
+    "E501",   # the formatter owns line length; long string literals are left intact
+]
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["fastapi.Depends", "fastapi.Query", "fastapi.Header"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S105", "S106", "S108"]
+"packages/atlas/cli.py" = ["T20"]
+
+# ---------------------------------------------------------------- mypy
+[tool.mypy]
+python_version = "3.13"
+strict = true
+mypy_path = ["packages", "apps/api", "workers"]
+packages = ["atlas", "atlas_api", "investigation_worker"]
+plugins = ["pydantic.mypy"]
+warn_unused_ignores = true
+
+[[tool.mypy.overrides]]
+module = ["pgvector.*", "sklearn.*", "mlx_lm.*", "pypdf.*", "langgraph.*", "importlinter.*"]
+ignore_missing_imports = true
+
+# ---------------------------------------------------------------- pytest
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = [
+    "integration: needs PostgreSQL (DATABASE_URL)",
+    "e2e: runs a full investigation against PostgreSQL",
+    "live: calls a paid external model provider; opt-in with ATLAS_LIVE_TESTS=1",
+]
+
+# ---------------------------------------------------------------- import-linter
+[tool.importlinter]
+root_packages = ["atlas"]
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "Domain is independent of every other Atlas layer and of frameworks"
+type = "forbidden"
+source_modules = ["atlas.domain"]
+forbidden_modules = [
+    "atlas.application", "atlas.infrastructure", "atlas.agents", "atlas.retrieval",
+    "atlas.model_gateway", "atlas.evaluation", "atlas.fine_tuning",
+    "fastapi", "sqlalchemy", "langgraph", "openai", "google",
+]
+allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "Only composition roots may import infrastructure"
+type = "forbidden"
+source_modules = [
+    "atlas.domain", "atlas.application", "atlas.agents", "atlas.retrieval",
+    "atlas.model_gateway",
+]
+forbidden_modules = ["atlas.infrastructure"]
+
+[[tool.importlinter.contracts]]
+name = "Application layer does not depend on frameworks or providers"
+type = "forbidden"
+source_modules = ["atlas.application"]
+forbidden_modules = ["fastapi", "sqlalchemy", "langgraph", "openai", "google"]
+allow_indirect_imports = true

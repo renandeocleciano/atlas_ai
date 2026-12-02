@@ -1,0 +1,13 @@
+{
+  "id": "inc_d_provider_latency",
+  "slug": "provider-latency-no-duplicate",
+  "title": "Card provider latency and checkout timeouts",
+  "description": "Checkout p99 latency rose sharply between 16:05 and 16:30 UTC and several requests to AcmePay timed out. One customer asked whether they might have been charged twice. Determine whether any duplicate charge occurred.",
+  "service": "payments-api",
+  "reported_at": "2026-11-25T16:40:00+00:00",
+  "reported_severity": "SEV3",
+  "tags": [
+    "payments",
+    "provider"
+  ]
+}

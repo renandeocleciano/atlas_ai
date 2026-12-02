@@ -1,0 +1,13 @@
+{
+  "id": "inc_a_duplicate_payment",
+  "slug": "duplicate-payment-after-timeout",
+  "title": "Customers report being charged twice at checkout",
+  "description": "Support received 4 tickets between 10:05 and 10:40 UTC from customers who see two card charges for a single order. Around the same time the payments dashboard showed elevated latency calling the card provider (AcmePay). No alerts fired on the ledger.",
+  "service": "payments-api",
+  "reported_at": "2026-11-18T10:45:00+00:00",
+  "reported_severity": "SEV2",
+  "tags": [
+    "payments",
+    "customer-impact"
+  ]
+}

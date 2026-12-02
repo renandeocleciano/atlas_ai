@@ -1,0 +1,156 @@
+[
+  {
+    "id": "ss_b_00001",
+    "aggregate_type": "subscription",
+    "aggregate_id": "sub_1001",
+    "observed_state": {
+      "status": "active",
+      "period_end": "2026-12-31T00:00:00+00:00"
+    },
+    "observed_at": "2026-12-01T02:00:00+00:00",
+    "source": "subscriptions_read_model"
+  },
+  {
+    "id": "ss_b_00002",
+    "aggregate_type": "subscription",
+    "aggregate_id": "sub_1002",
+    "observed_state": {
+      "status": "cancel_at_period_end",
+      "period_end": "2026-12-31T00:00:00+00:00"
+    },
+    "observed_at": "2026-12-01T02:00:00+00:00",
+    "source": "subscriptions_read_model"
+  },
+  {
+    "id": "ss_b_00003",
+    "aggregate_type": "subscription",
+    "aggregate_id": "sub_1003",
+    "observed_state": {
+      "status": "active",
+      "period_end": "2026-12-31T00:00:00+00:00"
+    },
+    "observed_at": "2026-12-01T02:00:00+00:00",
+    "source": "subscriptions_read_model"
+  },
+  {
+    "id": "ss_b_00004",
+    "aggregate_type": "subscription",
+    "aggregate_id": "sub_1004",
+    "observed_state": {
+      "status": "active",
+      "period_end": "2026-12-31T00:00:00+00:00"
+    },
+    "observed_at": "2026-12-01T02:00:00+00:00",
+    "source": "subscriptions_read_model"
+  },
+  {
+    "id": "ss_b_00005",
+    "aggregate_type": "subscription",
+    "aggregate_id": "sub_1005",
+    "observed_state": {
+      "status": "active",
+      "period_end": "2026-12-31T00:00:00+00:00"
+    },
+    "observed_at": "2026-12-01T02:00:00+00:00",
+    "source": "subscriptions_read_model"
+  },
+  {
+    "id": "ss_b_00006",
+    "aggregate_type": "subscription",
+    "aggregate_id": "sub_1006",
+    "observed_state": {
+      "status": "active",
+      "period_end": "2026-12-31T00:00:00+00:00"
+    },
+    "observed_at": "2026-12-01T02:00:00+00:00",
+    "source": "subscriptions_read_model"
+  },
+  {
+    "id": "ss_b_00007",
+    "aggregate_type": "subscription",
+    "aggregate_id": "sub_1007",
+    "observed_state": {
+      "status": "active",
+      "period_end": "2026-12-31T00:00:00+00:00"
+    },
+    "observed_at": "2026-12-01T02:00:00+00:00",
+    "source": "subscriptions_read_model"
+  },
+  {
+    "id": "ss_b_00008",
+    "aggregate_type": "subscription",
+    "aggregate_id": "sub_1008",
+    "observed_state": {
+      "status": "active",
+      "period_end": "2026-12-31T00:00:00+00:00"
+    },
+    "observed_at": "2026-12-01T02:00:00+00:00",
+    "source": "subscriptions_read_model"
+  },
+  {
+    "id": "ss_b_00009",
+    "aggregate_type": "subscription",
+    "aggregate_id": "sub_1009",
+    "observed_state": {
+      "status": "active",
+      "period_end": "2026-12-31T00:00:00+00:00"
+    },
+    "observed_at": "2026-12-01T02:00:00+00:00",
+    "source": "subscriptions_read_model"
+  },
+  {
+    "id": "ss_b_00010",
+    "aggregate_type": "subscription",
+    "aggregate_id": "sub_1010",
+    "observed_state": {
+      "status": "active",
+      "period_end": "2026-12-31T00:00:00+00:00"
+    },
+    "observed_at": "2026-12-01T02:00:00+00:00",
+    "source": "subscriptions_read_model"
+  },
+  {
+    "id": "ss_b_00011",
+    "aggregate_type": "subscription",
+    "aggregate_id": "sub_1011",
+    "observed_state": {
+      "status": "active",
+      "period_end": "2026-12-31T00:00:00+00:00"
+    },
+    "observed_at": "2026-12-01T02:00:00+00:00",
+    "source": "subscriptions_read_model"
+  },
+  {
+    "id": "ss_b_00012",
+    "aggregate_type": "subscription",
+    "aggregate_id": "sub_1012",
+    "observed_state": {
+      "status": "active",
+      "period_end": "2026-12-31T00:00:00+00:00"
+    },
+    "observed_at": "2026-12-01T02:00:00+00:00",
+    "source": "subscriptions_read_model"
+  },
+  {
+    "id": "ss_b_00013",
+    "aggregate_type": "subscription",
+    "aggregate_id": "sub_1013",
+    "observed_state": {
+      "status": "active",
+      "period_end": "2026-12-31T00:00:00+00:00"
+    },
+    "observed_at": "2026-12-01T02:00:00+00:00",
+    "source": "subscriptions_read_model"
+  },
+  {
+    "id": "ss_b_00014",
+    "aggregate_type": "subscription",
+    "aggregate_id": "sub_1014",
+    "observed_state": {
+      "status": "active",
+      "period_end": "2026-12-31T00:00:00+00:00"
+    },
+    "observed_at": "2026-12-01T02:00:00+00:00",
+    "source": "subscriptions_read_model"
+  }
+]

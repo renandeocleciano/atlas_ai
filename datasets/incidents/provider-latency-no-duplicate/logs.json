@@ -1,0 +1,1038 @@
+[
+  {
+    "id": "lg_d_00001",
+    "ts": "2026-11-25T16:00:00+00:00",
+    "service": "payments-api",
+    "level": "INFO",
+    "event": "payment.request_sent",
+    "message": "Charging order ord_6100",
+    "correlation_id": "req-6100",
+    "trace_id": "tr-6100",
+    "attributes": {
+      "order_id": "ord_6100",
+      "idempotency_key": "idem-42388854fe9e",
+      "attempt": 1,
+      "peer": "acmepay"
+    }
+  },
+  {
+    "id": "lg_d_00002",
+    "ts": "2026-11-25T16:00:00.429076+00:00",
+    "service": "payments-api",
+    "level": "INFO",
+    "event": "payment.captured",
+    "message": "Order ord_6100 captured",
+    "correlation_id": "req-6100",
+    "trace_id": "tr-6100",
+    "attributes": {
+      "order_id": "ord_6100",
+      "provider_ref": "ap_ce61faf1b0"
+    }
+  },
+  {
+    "id": "lg_d_00003",
+    "ts": "2026-11-25T16:01:14+00:00",
+    "service": "payments-api",
+    "level": "INFO",
+    "event": "payment.request_sent",
+    "message": "Charging order ord_6101",
+    "correlation_id": "req-6101",
+    "trace_id": "tr-6101",
+    "attributes": {
+      "order_id": "ord_6101",
+      "idempotency_key": "idem-41c22e10228d",
+      "attempt": 1,
+      "peer": "acmepay"
+    }
+  },
+  {
+    "id": "lg_d_00004",
+    "ts": "2026-11-25T16:01:14.438377+00:00",
+    "service": "payments-api",
+    "level": "INFO",
+    "event": "payment.captured",
+    "message": "Order ord_6101 captured",
+    "correlation_id": "req-6101",
+    "trace_id": "tr-6101",
+    "attributes": {
+      "order_id": "ord_6101",
+      "provider_ref": "ap_edd4707ad4"
+    }
+  },
+  {
+    "id": "lg_d_00005",
+    "ts": "2026-11-25T16:02:29+00:00",
+    "service": "payments-api",
+    "level": "INFO",
+    "event": "payment.request_sent",
+    "message": "Charging order ord_6102",
+    "correlation_id": "req-6102",
+    "trace_id": "tr-6102",
+    "attributes": {
+      "order_id": "ord_6102",
+      "idempotency_key": "idem-f8c978408677",
+      "attempt": 1,
+      "peer": "acmepay"
+    }
+  },
+  {
+    "id": "lg_d_00006",
+    "ts": "2026-11-25T16:02:29.523002+00:00",
+    "service": "payments-api",
+    "level": "INFO",
+    "event": "payment.captured",
+    "message": "Order ord_6102 captured",
+    "correlation_id": "req-6102",
+    "trace_id": "tr-6102",
+    "attributes": {
+      "order_id": "ord_6102",
+      "provider_ref": "ap_083089c825"
+    }
+  },
+  {
+    "id": "lg_d_00007",
+    "ts": "2026-11-25T16:03:14+00:00",
+    "service": "payments-api",
+    "level": "INFO",
+    "event": "payment.request_sent",
+    "message": "Charging order ord_6103",
+    "correlation_id": "req-6103",
+    "trace_id": "tr-6103",
+    "attributes": {
+      "order_id": "ord_6103",
+      "idempotency_key": "idem-be573bd6701d",
+      "attempt": 1,
+      "peer": "acmepay"
+    }
+  },
+  {
+    "id": "lg_d_00008",
+    "ts": "2026-11-25T16:03:14.304746+00:00",
+    "service": "payments-api",
+    "level": "INFO",
+    "event": "payment.captured",
+    "message": "Order ord_6103 captured",
+    "correlation_id": "req-6103",
+    "trace_id": "tr-6103",
+    "attributes": {
+      "order_id": "ord_6103",
+      "provider_ref": "ap_1ebe137788"
+    }
+  },
+  {
+    "id": "lg_d_00009",
+    "ts": "2026-11-25T16:04:26+00:00",
+    "service": "payments-api",
+    "level": "INFO",
+    "event": "payment.request_sent",
+    "message": "Charging order ord_6104",
+    "correlation_id": "req-6104",
+    "trace_id": "tr-6104",
+    "attributes": {
+      "order_id": "ord_6104",
+      "idempotency_key": "idem-75974101fe36",
+      "attempt": 1,
+      "peer": "acmepay"
+    }
+  },
+  {
+    "id": "lg_d_00010",
+    "ts": "2026-11-25T16:04:26.333291+00:00",
+    "service": "payments-api",
+    "level": "INFO",
+    "event": "payment.captured",
+    "message": "Order ord_6104 captured",
+    "correlation_id": "req-6104",
+    "trace_id": "tr-6104",
+    "attributes": {
+      "order_id": "ord_6104",
+      "provider_ref": "ap_9918151215"
+    }
+  },
+  {
+    "id": "lg_d_00011",
+    "ts": "2026-11-25T16:05:53+00:00",
+    "service": "payments-api",
+    "level": "INFO",
+    "event": "payment.request_sent",
+    "message": "Charging order ord_6105",
+    "correlation_id": "req-6105",
+    "trace_id": "tr-6105",
+    "attributes": {
+      "order_id": "ord_6105",
+      "idempotency_key": "idem-74a418f2605b",
+      "attempt": 1,
+      "peer": "acmepay"
+    }
+  },
+  {
+    "id": "lg_d_00012",
+    "ts": "2026-11-25T16:05:53.291294+00:00",
+    "service": "payments-api",
+    "level": "INFO",
+    "event": "payment.captured",
+    "message": "Order ord_6105 captured",
+    "correlation_id": "req-6105",
+    "trace_id": "tr-6105",
+    "attributes": {
+      "order_id": "ord_6105",
+      "provider_ref": "ap_ac87fdf7f3"
+    }
+  },
+  {
+    "id": "lg_d_00013",
+    "ts": "2026-11-25T16:06:53+00:00",
+    "service": "payments-api",
+    "level": "INFO",
+    "event": "payment.request_sent",
+    "message": "Charging order ord_6106",
+    "correlation_id": "req-6106",
+    "trace_id": "tr-6106",
+    "attributes": {
+      "order_id": "ord_6106",
+      "idempotency_key": "idem-962ec7a032cd",
+      "attempt": 1,
+      "peer": "acmepay"
+    }
+  },
+  {
+    "id": "lg_d_00014",
+    "ts": "2026-11-25T16:07:23.012000+00:00",
+    "service": "payments-api",
+    "level": "ERROR",
+    "event": "provider.timeout",
+    "message": "acmepay charge for ord_6106 timed out after 30000 ms; outcome unknown",
+    "correlation_id": "req-6106",
+    "trace_id": "tr-6106",
+    "attributes": {
+      "order_id": "ord_6106",
+      "idempotency_key": "idem-962ec7a032cd",
+      "error_type": "timeout",
+      "peer": "acmepay"
+    }
+  },
+  {
+    "id": "lg_d_00015",
+    "ts": "2026-11-25T16:07:23.912000+00:00",
+    "service": "payments-api",
+    "level": "WARN",
+    "event": "payment.retry_scheduled",
+    "message": "Retrying charge for ord_6106 (attempt 2)",
+    "correlation_id": "req-6106",
+    "trace_id": "tr-6106",
+    "attributes": {
+      "order_id": "ord_6106",
+      "retry_attempt": 1,
+      "idempotency_key": "idem-962ec7a032cd",
+      "reason": "timeout"
+    }
+  },
+  {
+    "id": "lg_d_00016",
+    "ts": "2026-11-25T16:07:24.342000+00:00",
+    "service": "payments-api",
+    "level": "INFO",
+    "event": "payment.captured",
+    "message": "Idempotent replay: provider returned original result",
+    "correlation_id": "req-6106",
+    "trace_id": "tr-6106",
+    "attributes": {
+      "order_id": "ord_6106",
+      "provider_ref": "ap_cea0e37487",
+      "retry_attempt": 1,
+      "idempotency_key": "idem-962ec7a032cd"
+    }
+  },
+  {
+    "id": "lg_d_00017",
+    "ts": "2026-11-25T16:08:03+00:00",
+    "service": "payments-api",
+    "level": "INFO",
+    "event": "payment.request_sent",
+    "message": "Charging order ord_6107",
+    "correlation_id": "req-6107",
+    "trace_id": "tr-6107",
+    "attributes": {
+      "order_id": "ord_6107",
+      "idempotency_key": "idem-a5e54d835082",
+      "attempt": 1,
+      "peer": "acmepay"
+    }
+  },
+  {
+    "id": "lg_d_00018",
+    "ts": "2026-11-25T16:08:03.328203+00:00",
+    "service": "payments-api",
+    "level": "INFO",
+    "event": "payment.captured",
+    "message": "Order ord_6107 captured",
+    "correlation_id": "req-6107",
+    "trace_id": "tr-6107",
+    "attributes": {
+      "order_id": "ord_6107",
+      "provider_ref": "ap_412a866228"
+    }
+  },
+  {
+    "id": "lg_d_00019",
+    "ts": "2026-11-25T16:08:35+00:00",
+    "service": "payments-api",
+    "level": "INFO",
+    "event": "payment.request_sent",
+    "message": "Charging order ord_6108",
+    "correlation_id": "req-6108",
+    "trace_id": "tr-6108",
+    "attributes": {
+      "order_id": "ord_6108",
+      "idempotency_key": "idem-23e40bfa4ed9",
+      "attempt": 1,
+      "peer": "acmepay"
+    }
+  },
+  {
+    "id": "lg_d_00020",
+    "ts": "2026-11-25T16:08:35.535913+00:00",
+    "service": "payments-api",
+    "level": "INFO",
+    "event": "payment.captured",
+    "message": "Order ord_6108 captured",
+    "correlation_id": "req-6108",
+    "trace_id": "tr-6108",
+    "attributes": {
+      "order_id": "ord_6108",
+      "provider_ref": "ap_b146958400"
+    }
+  },
+  {
+    "id": "lg_d_00021",
+    "ts": "2026-11-25T16:09:40+00:00",
+    "service": "payments-api",
+    "level": "INFO",
+    "event": "payment.request_sent",
+    "message": "Charging order ord_6109",
+    "correlation_id": "req-6109",
+    "trace_id": "tr-6109",
+    "attributes": {
+      "order_id": "ord_6109",
+      "idempotency_key": "idem-4cde3ff1f557",
+      "attempt": 1,
+      "peer": "acmepay"
+    }
+  },
+  {
+    "id": "lg_d_00022",
+    "ts": "2026-11-25T16:09:40.303346+00:00",
+    "service": "payments-api",
+    "level": "INFO",
+    "event": "payment.captured",
+    "message": "Order ord_6109 captured",
+    "correlation_id": "req-6109",
+    "trace_id": "tr-6109",
+    "attributes": {
+      "order_id": "ord_6109",
+      "provider_ref": "ap_30fef46aca"
+    }
+  },
+  {
+    "id": "lg_d_00023",
+    "ts": "2026-11-25T16:10:46+00:00",
+    "service": "payments-api",
+    "level": "INFO",
+    "event": "payment.request_sent",
+    "message": "Charging order ord_6110",
+    "correlation_id": "req-6110",
+    "trace_id": "tr-6110",
+    "attributes": {
+      "order_id": "ord_6110",
+      "idempotency_key": "idem-e97a8d66ac61",
+      "attempt": 1,
+      "peer": "acmepay"
+    }
+  },
+  {
+    "id": "lg_d_00024",
+    "ts": "2026-11-25T16:10:46.389154+00:00",
+    "service": "payments-api",
+    "level": "INFO",
+    "event": "payment.captured",
+    "message": "Order ord_6110 captured",
+    "correlation_id": "req-6110",
+    "trace_id": "tr-6110",
+    "attributes": {
+      "order_id": "ord_6110",
+      "provider_ref": "ap_63cd950957"
+    }
+  },
+  {
+    "id": "lg_d_00025",
+    "ts": "2026-11-25T16:12:06+00:00",
+    "service": "payments-api",
+    "level": "INFO",
+    "event": "payment.request_sent",
+    "message": "Charging order ord_6111",
+    "correlation_id": "req-6111",
+    "trace_id": "tr-6111",
+    "attributes": {
+      "order_id": "ord_6111",
+      "idempotency_key": "idem-3e6c2f1509a3",
+      "attempt": 1,
+      "peer": "acmepay"
+    }
+  },
+  {
+    "id": "lg_d_00026",
+    "ts": "2026-11-25T16:12:36.012000+00:00",
+    "service": "payments-api",
+    "level": "ERROR",
+    "event": "provider.timeout",
+    "message": "acmepay charge for ord_6111 timed out after 30000 ms; outcome unknown",
+    "correlation_id": "req-6111",
+    "trace_id": "tr-6111",
+    "attributes": {
+      "order_id": "ord_6111",
+      "idempotency_key": "idem-3e6c2f1509a3",
+      "error_type": "timeout",
+      "peer": "acmepay"
+    }
+  },
+  {
+    "id": "lg_d_00027",
+    "ts": "2026-11-25T16:12:36.912000+00:00",
+    "service": "payments-api",
+    "level": "WARN",
+    "event": "payment.retry_scheduled",
+    "message": "Retrying charge for ord_6111 (attempt 2)",
+    "correlation_id": "req-6111",
+    "trace_id": "tr-6111",
+    "attributes": {
+      "order_id": "ord_6111",
+      "retry_attempt": 1,
+      "idempotency_key": "idem-3e6c2f1509a3",
+      "reason": "timeout"
+    }
+  },
+  {
+    "id": "lg_d_00028",
+    "ts": "2026-11-25T16:12:37.342000+00:00",
+    "service": "payments-api",
+    "level": "INFO",
+    "event": "payment.captured",
+    "message": "Idempotent replay: provider returned original result",
+    "correlation_id": "req-6111",
+    "trace_id": "tr-6111",
+    "attributes": {
+      "order_id": "ord_6111",
+      "provider_ref": "ap_168c15fc55",
+      "retry_attempt": 1,
+      "idempotency_key": "idem-3e6c2f1509a3"
+    }
+  },
+  {
+    "id": "lg_d_00029",
+    "ts": "2026-11-25T16:12:36+00:00",
+    "service": "payments-api",
+    "level": "INFO",
+    "event": "payment.request_sent",
+    "message": "Charging order ord_6112",
+    "correlation_id": "req-6112",
+    "trace_id": "tr-6112",
+    "attributes": {
+      "order_id": "ord_6112",
+      "idempotency_key": "idem-6bab45656067",
+      "attempt": 1,
+      "peer": "acmepay"
+    }
+  },
+  {
+    "id": "lg_d_00030",
+    "ts": "2026-11-25T16:12:36.445071+00:00",
+    "service": "payments-api",
+    "level": "INFO",
+    "event": "payment.captured",
+    "message": "Order ord_6112 captured",
+    "correlation_id": "req-6112",
+    "trace_id": "tr-6112",
+    "attributes": {
+      "order_id": "ord_6112",
+      "provider_ref": "ap_9a3bd8c1c1"
+    }
+  },
+  {
+    "id": "lg_d_00031",
+    "ts": "2026-11-25T16:13:52+00:00",
+    "service": "payments-api",
+    "level": "INFO",
+    "event": "payment.request_sent",
+    "message": "Charging order ord_6113",
+    "correlation_id": "req-6113",
+    "trace_id": "tr-6113",
+    "attributes": {
+      "order_id": "ord_6113",
+      "idempotency_key": "idem-2168342ebe43",
+      "attempt": 1,
+      "peer": "acmepay"
+    }
+  },
+  {
+    "id": "lg_d_00032",
+    "ts": "2026-11-25T16:13:52.528934+00:00",
+    "service": "payments-api",
+    "level": "INFO",
+    "event": "payment.captured",
+    "message": "Order ord_6113 captured",
+    "correlation_id": "req-6113",
+    "trace_id": "tr-6113",
+    "attributes": {
+      "order_id": "ord_6113",
+      "provider_ref": "ap_b2e99c1c38"
+    }
+  },
+  {
+    "id": "lg_d_00033",
+    "ts": "2026-11-25T16:14:33+00:00",
+    "service": "payments-api",
+    "level": "INFO",
+    "event": "payment.request_sent",
+    "message": "Charging order ord_6114",
+    "correlation_id": "req-6114",
+    "trace_id": "tr-6114",
+    "attributes": {
+      "order_id": "ord_6114",
+      "idempotency_key": "idem-336bcdb8dca9",
+      "attempt": 1,
+      "peer": "acmepay"
+    }
+  },
+  {
+    "id": "lg_d_00034",
+    "ts": "2026-11-25T16:14:33.428375+00:00",
+    "service": "payments-api",
+    "level": "INFO",
+    "event": "payment.captured",
+    "message": "Order ord_6114 captured",
+    "correlation_id": "req-6114",
+    "trace_id": "tr-6114",
+    "attributes": {
+      "order_id": "ord_6114",
+      "provider_ref": "ap_8408deb1f2"
+    }
+  },
+  {
+    "id": "lg_d_00035",
+    "ts": "2026-11-25T16:15:12+00:00",
+    "service": "payments-api",
+    "level": "INFO",
+    "event": "payment.request_sent",
+    "message": "Charging order ord_6115",
+    "correlation_id": "req-6115",
+    "trace_id": "tr-6115",
+    "attributes": {
+      "order_id": "ord_6115",
+      "idempotency_key": "idem-8a289622bc89",
+      "attempt": 1,
+      "peer": "acmepay"
+    }
+  },
+  {
+    "id": "lg_d_00036",
+    "ts": "2026-11-25T16:15:12.402921+00:00",
+    "service": "payments-api",
+    "level": "INFO",
+    "event": "payment.captured",
+    "message": "Order ord_6115 captured",
+    "correlation_id": "req-6115",
+    "trace_id": "tr-6115",
+    "attributes": {
+      "order_id": "ord_6115",
+      "provider_ref": "ap_e3b833485f"
+    }
+  },
+  {
+    "id": "lg_d_00037",
+    "ts": "2026-11-25T16:16:38+00:00",
+    "service": "payments-api",
+    "level": "INFO",
+    "event": "payment.request_sent",
+    "message": "Charging order ord_6116",
+    "correlation_id": "req-6116",
+    "trace_id": "tr-6116",
+    "attributes": {
+      "order_id": "ord_6116",
+      "idempotency_key": "idem-ff2775381d44",
+      "attempt": 1,
+      "peer": "acmepay"
+    }
+  },
+  {
+    "id": "lg_d_00038",
+    "ts": "2026-11-25T16:16:38.395358+00:00",
+    "service": "payments-api",
+    "level": "INFO",
+    "event": "payment.captured",
+    "message": "Order ord_6116 captured",
+    "correlation_id": "req-6116",
+    "trace_id": "tr-6116",
+    "attributes": {
+      "order_id": "ord_6116",
+      "provider_ref": "ap_a5b39092c7"
+    }
+  },
+  {
+    "id": "lg_d_00039",
+    "ts": "2026-11-25T16:18:04+00:00",
+    "service": "payments-api",
+    "level": "INFO",
+    "event": "payment.request_sent",
+    "message": "Charging order ord_6117",
+    "correlation_id": "req-6117",
+    "trace_id": "tr-6117",
+    "attributes": {
+      "order_id": "ord_6117",
+      "idempotency_key": "idem-bed0f5ff7302",
+      "attempt": 1,
+      "peer": "acmepay"
+    }
+  },
+  {
+    "id": "lg_d_00040",
+    "ts": "2026-11-25T16:18:34.012000+00:00",
+    "service": "payments-api",
+    "level": "ERROR",
+    "event": "provider.timeout",
+    "message": "acmepay charge for ord_6117 timed out after 30000 ms; outcome unknown",
+    "correlation_id": "req-6117",
+    "trace_id": "tr-6117",
+    "attributes": {
+      "order_id": "ord_6117",
+      "idempotency_key": "idem-bed0f5ff7302",
+      "error_type": "timeout",
+      "peer": "acmepay"
+    }
+  },
+  {
+    "id": "lg_d_00041",
+    "ts": "2026-11-25T16:18:34.912000+00:00",
+    "service": "payments-api",
+    "level": "WARN",
+    "event": "payment.retry_scheduled",
+    "message": "Retrying charge for ord_6117 (attempt 2)",
+    "correlation_id": "req-6117",
+    "trace_id": "tr-6117",
+    "attributes": {
+      "order_id": "ord_6117",
+      "retry_attempt": 1,
+      "idempotency_key": "idem-bed0f5ff7302",
+      "reason": "timeout"
+    }
+  },
+  {
+    "id": "lg_d_00042",
+    "ts": "2026-11-25T16:18:35.342000+00:00",
+    "service": "payments-api",
+    "level": "INFO",
+    "event": "payment.captured",
+    "message": "Idempotent replay: provider returned original result",
+    "correlation_id": "req-6117",
+    "trace_id": "tr-6117",
+    "attributes": {
+      "order_id": "ord_6117",
+      "provider_ref": "ap_e43f074bc2",
+      "retry_attempt": 1,
+      "idempotency_key": "idem-bed0f5ff7302"
+    }
+  },
+  {
+    "id": "lg_d_00043",
+    "ts": "2026-11-25T16:19:33+00:00",
+    "service": "payments-api",
+    "level": "INFO",
+    "event": "payment.request_sent",
+    "message": "Charging order ord_6118",
+    "correlation_id": "req-6118",
+    "trace_id": "tr-6118",
+    "attributes": {
+      "order_id": "ord_6118",
+      "idempotency_key": "idem-f4f56dc1dafb",
+      "attempt": 1,
+      "peer": "acmepay"
+    }
+  },
+  {
+    "id": "lg_d_00044",
+    "ts": "2026-11-25T16:19:33.459826+00:00",
+    "service": "payments-api",
+    "level": "INFO",
+    "event": "payment.captured",
+    "message": "Order ord_6118 captured",
+    "correlation_id": "req-6118",
+    "trace_id": "tr-6118",
+    "attributes": {
+      "order_id": "ord_6118",
+      "provider_ref": "ap_9f44991a79"
+    }
+  },
+  {
+    "id": "lg_d_00045",
+    "ts": "2026-11-25T16:20:47+00:00",
+    "service": "payments-api",
+    "level": "INFO",
+    "event": "payment.request_sent",
+    "message": "Charging order ord_6119",
+    "correlation_id": "req-6119",
+    "trace_id": "tr-6119",
+    "attributes": {
+      "order_id": "ord_6119",
+      "idempotency_key": "idem-6355b8c97297",
+      "attempt": 1,
+      "peer": "acmepay"
+    }
+  },
+  {
+    "id": "lg_d_00046",
+    "ts": "2026-11-25T16:20:47.498603+00:00",
+    "service": "payments-api",
+    "level": "INFO",
+    "event": "payment.captured",
+    "message": "Order ord_6119 captured",
+    "correlation_id": "req-6119",
+    "trace_id": "tr-6119",
+    "attributes": {
+      "order_id": "ord_6119",
+      "provider_ref": "ap_fcd89e9be6"
+    }
+  },
+  {
+    "id": "lg_d_00047",
+    "ts": "2026-11-25T16:21:59+00:00",
+    "service": "payments-api",
+    "level": "INFO",
+    "event": "payment.request_sent",
+    "message": "Charging order ord_6120",
+    "correlation_id": "req-6120",
+    "trace_id": "tr-6120",
+    "attributes": {
+      "order_id": "ord_6120",
+      "idempotency_key": "idem-7ff603b05551",
+      "attempt": 1,
+      "peer": "acmepay"
+    }
+  },
+  {
+    "id": "lg_d_00048",
+    "ts": "2026-11-25T16:21:59.359021+00:00",
+    "service": "payments-api",
+    "level": "INFO",
+    "event": "payment.captured",
+    "message": "Order ord_6120 captured",
+    "correlation_id": "req-6120",
+    "trace_id": "tr-6120",
+    "attributes": {
+      "order_id": "ord_6120",
+      "provider_ref": "ap_c2a7f715a0"
+    }
+  },
+  {
+    "id": "lg_d_00049",
+    "ts": "2026-11-25T16:23:28+00:00",
+    "service": "payments-api",
+    "level": "INFO",
+    "event": "payment.request_sent",
+    "message": "Charging order ord_6121",
+    "correlation_id": "req-6121",
+    "trace_id": "tr-6121",
+    "attributes": {
+      "order_id": "ord_6121",
+      "idempotency_key": "idem-e9753983687c",
+      "attempt": 1,
+      "peer": "acmepay"
+    }
+  },
+  {
+    "id": "lg_d_00050",
+    "ts": "2026-11-25T16:23:28.438613+00:00",
+    "service": "payments-api",
+    "level": "INFO",
+    "event": "payment.captured",
+    "message": "Order ord_6121 captured",
+    "correlation_id": "req-6121",
+    "trace_id": "tr-6121",
+    "attributes": {
+      "order_id": "ord_6121",
+      "provider_ref": "ap_d1ba382bef"
+    }
+  },
+  {
+    "id": "lg_d_00051",
+    "ts": "2026-11-25T16:24:57+00:00",
+    "service": "payments-api",
+    "level": "INFO",
+    "event": "payment.request_sent",
+    "message": "Charging order ord_6122",
+    "correlation_id": "req-6122",
+    "trace_id": "tr-6122",
+    "attributes": {
+      "order_id": "ord_6122",
+      "idempotency_key": "idem-1931423e1f8c",
+      "attempt": 1,
+      "peer": "acmepay"
+    }
+  },
+  {
+    "id": "lg_d_00052",
+    "ts": "2026-11-25T16:24:57.508886+00:00",
+    "service": "payments-api",
+    "level": "INFO",
+    "event": "payment.captured",
+    "message": "Order ord_6122 captured",
+    "correlation_id": "req-6122",
+    "trace_id": "tr-6122",
+    "attributes": {
+      "order_id": "ord_6122",
+      "provider_ref": "ap_595ebcf290"
+    }
+  },
+  {
+    "id": "lg_d_00053",
+    "ts": "2026-11-25T16:26:16+00:00",
+    "service": "payments-api",
+    "level": "INFO",
+    "event": "payment.request_sent",
+    "message": "Charging order ord_6123",
+    "correlation_id": "req-6123",
+    "trace_id": "tr-6123",
+    "attributes": {
+      "order_id": "ord_6123",
+      "idempotency_key": "idem-109ff359ef4f",
+      "attempt": 1,
+      "peer": "acmepay"
+    }
+  },
+  {
+    "id": "lg_d_00054",
+    "ts": "2026-11-25T16:26:46.012000+00:00",
+    "service": "payments-api",
+    "level": "ERROR",
+    "event": "provider.timeout",
+    "message": "acmepay charge for ord_6123 timed out after 30000 ms; outcome unknown",
+    "correlation_id": "req-6123",
+    "trace_id": "tr-6123",
+    "attributes": {
+      "order_id": "ord_6123",
+      "idempotency_key": "idem-109ff359ef4f",
+      "error_type": "timeout",
+      "peer": "acmepay"
+    }
+  },
+  {
+    "id": "lg_d_00055",
+    "ts": "2026-11-25T16:26:46.912000+00:00",
+    "service": "payments-api",
+    "level": "WARN",
+    "event": "payment.retry_scheduled",
+    "message": "Retrying charge for ord_6123 (attempt 2)",
+    "correlation_id": "req-6123",
+    "trace_id": "tr-6123",
+    "attributes": {
+      "order_id": "ord_6123",
+      "retry_attempt": 1,
+      "idempotency_key": "idem-109ff359ef4f",
+      "reason": "timeout"
+    }
+  },
+  {
+    "id": "lg_d_00056",
+    "ts": "2026-11-25T16:26:47.342000+00:00",
+    "service": "payments-api",
+    "level": "INFO",
+    "event": "payment.captured",
+    "message": "Idempotent replay: provider returned original result",
+    "correlation_id": "req-6123",
+    "trace_id": "tr-6123",
+    "attributes": {
+      "order_id": "ord_6123",
+      "provider_ref": "ap_8ab381145c",
+      "retry_attempt": 1,
+      "idempotency_key": "idem-109ff359ef4f"
+    }
+  },
+  {
+    "id": "lg_d_00057",
+    "ts": "2026-11-25T16:27:09+00:00",
+    "service": "payments-api",
+    "level": "INFO",
+    "event": "payment.request_sent",
+    "message": "Charging order ord_6124",
+    "correlation_id": "req-6124",
+    "trace_id": "tr-6124",
+    "attributes": {
+      "order_id": "ord_6124",
+      "idempotency_key": "idem-ee41d65c6a6a",
+      "attempt": 1,
+      "peer": "acmepay"
+    }
+  },
+  {
+    "id": "lg_d_00058",
+    "ts": "2026-11-25T16:27:09.463786+00:00",
+    "service": "payments-api",
+    "level": "INFO",
+    "event": "payment.captured",
+    "message": "Order ord_6124 captured",
+    "correlation_id": "req-6124",
+    "trace_id": "tr-6124",
+    "attributes": {
+      "order_id": "ord_6124",
+      "provider_ref": "ap_b940638af9"
+    }
+  },
+  {
+    "id": "lg_d_00059",
+    "ts": "2026-11-25T16:28:08+00:00",
+    "service": "payments-api",
+    "level": "INFO",
+    "event": "payment.request_sent",
+    "message": "Charging order ord_6125",
+    "correlation_id": "req-6125",
+    "trace_id": "tr-6125",
+    "attributes": {
+      "order_id": "ord_6125",
+      "idempotency_key": "idem-2ea6c40860ec",
+      "attempt": 1,
+      "peer": "acmepay"
+    }
+  },
+  {
+    "id": "lg_d_00060",
+    "ts": "2026-11-25T16:28:08.543417+00:00",
+    "service": "payments-api",
+    "level": "INFO",
+    "event": "payment.captured",
+    "message": "Order ord_6125 captured",
+    "correlation_id": "req-6125",
+    "trace_id": "tr-6125",
+    "attributes": {
+      "order_id": "ord_6125",
+      "provider_ref": "ap_876d60f6ab"
+    }
+  },
+  {
+    "id": "lg_d_00061",
+    "ts": "2026-11-25T16:28:44+00:00",
+    "service": "payments-api",
+    "level": "INFO",
+    "event": "payment.request_sent",
+    "message": "Charging order ord_6126",
+    "correlation_id": "req-6126",
+    "trace_id": "tr-6126",
+    "attributes": {
+      "order_id": "ord_6126",
+      "idempotency_key": "idem-3577466b2af3",
+      "attempt": 1,
+      "peer": "acmepay"
+    }
+  },
+  {
+    "id": "lg_d_00062",
+    "ts": "2026-11-25T16:28:44.405340+00:00",
+    "service": "payments-api",
+    "level": "INFO",
+    "event": "payment.captured",
+    "message": "Order ord_6126 captured",
+    "correlation_id": "req-6126",
+    "trace_id": "tr-6126",
+    "attributes": {
+      "order_id": "ord_6126",
+      "provider_ref": "ap_1447333d89"
+    }
+  },
+  {
+    "id": "lg_d_00063",
+    "ts": "2026-11-25T16:29:15+00:00",
+    "service": "payments-api",
+    "level": "INFO",
+    "event": "payment.request_sent",
+    "message": "Charging order ord_6127",
+    "correlation_id": "req-6127",
+    "trace_id": "tr-6127",
+    "attributes": {
+      "order_id": "ord_6127",
+      "idempotency_key": "idem-1c3a4eb01a7a",
+      "attempt": 1,
+      "peer": "acmepay"
+    }
+  },
+  {
+    "id": "lg_d_00064",
+    "ts": "2026-11-25T16:29:15.255662+00:00",
+    "service": "payments-api",
+    "level": "INFO",
+    "event": "payment.captured",
+    "message": "Order ord_6127 captured",
+    "correlation_id": "req-6127",
+    "trace_id": "tr-6127",
+    "attributes": {
+      "order_id": "ord_6127",
+      "provider_ref": "ap_d06079de14"
+    }
+  },
+  {
+    "id": "lg_d_00065",
+    "ts": "2026-11-25T16:30:03+00:00",
+    "service": "payments-api",
+    "level": "INFO",
+    "event": "payment.request_sent",
+    "message": "Charging order ord_6128",
+    "correlation_id": "req-6128",
+    "trace_id": "tr-6128",
+    "attributes": {
+      "order_id": "ord_6128",
+      "idempotency_key": "idem-0f64e02743ab",
+      "attempt": 1,
+      "peer": "acmepay"
+    }
+  },
+  {
+    "id": "lg_d_00066",
+    "ts": "2026-11-25T16:30:03.462066+00:00",
+    "service": "payments-api",
+    "level": "INFO",
+    "event": "payment.captured",
+    "message": "Order ord_6128 captured",
+    "correlation_id": "req-6128",
+    "trace_id": "tr-6128",
+    "attributes": {
+      "order_id": "ord_6128",
+      "provider_ref": "ap_70193eb0e7"
+    }
+  },
+  {
+    "id": "lg_d_00067",
+    "ts": "2026-11-25T16:31:27+00:00",
+    "service": "payments-api",
+    "level": "INFO",
+    "event": "payment.request_sent",
+    "message": "Charging order ord_6129",
+    "correlation_id": "req-6129",
+    "trace_id": "tr-6129",
+    "attributes": {
+      "order_id": "ord_6129",
+      "idempotency_key": "idem-5d45741dc58f",
+      "attempt": 1,
+      "peer": "acmepay"
+    }
+  },
+  {
+    "id": "lg_d_00068",
+    "ts": "2026-11-25T16:31:27.325812+00:00",
+    "service": "payments-api",
+    "level": "INFO",
+    "event": "payment.captured",
+    "message": "Order ord_6129 captured",
+    "correlation_id": "req-6129",
+    "trace_id": "tr-6129",
+    "attributes": {
+      "order_id": "ord_6129",
+      "provider_ref": "ap_faed1b9b23"
+    }
+  }
+]

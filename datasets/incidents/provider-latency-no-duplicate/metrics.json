@@ -1,0 +1,110 @@
+[
+  {
+    "id": "mt_d_00001",
+    "metric": "acmepay.latency_p99_ms",
+    "ts": "2026-11-25T16:00:00+00:00",
+    "value": 900,
+    "labels": {
+      "peer": "acmepay"
+    }
+  },
+  {
+    "id": "mt_d_00002",
+    "metric": "acmepay.latency_p99_ms",
+    "ts": "2026-11-25T16:05:00+00:00",
+    "value": 8616.14,
+    "labels": {
+      "peer": "acmepay"
+    }
+  },
+  {
+    "id": "mt_d_00003",
+    "metric": "acmepay.latency_p99_ms",
+    "ts": "2026-11-25T16:10:00+00:00",
+    "value": 18763.33,
+    "labels": {
+      "peer": "acmepay"
+    }
+  },
+  {
+    "id": "mt_d_00004",
+    "metric": "acmepay.latency_p99_ms",
+    "ts": "2026-11-25T16:15:00+00:00",
+    "value": 8063.39,
+    "labels": {
+      "peer": "acmepay"
+    }
+  },
+  {
+    "id": "mt_d_00005",
+    "metric": "acmepay.latency_p99_ms",
+    "ts": "2026-11-25T16:20:00+00:00",
+    "value": 27827.92,
+    "labels": {
+      "peer": "acmepay"
+    }
+  },
+  {
+    "id": "mt_d_00006",
+    "metric": "acmepay.latency_p99_ms",
+    "ts": "2026-11-25T16:25:00+00:00",
+    "value": 29563.83,
+    "labels": {
+      "peer": "acmepay"
+    }
+  },
+  {
+    "id": "mt_d_00007",
+    "metric": "acmepay.latency_p99_ms",
+    "ts": "2026-11-25T16:30:00+00:00",
+    "value": 18461.18,
+    "labels": {
+      "peer": "acmepay"
+    }
+  },
+  {
+    "id": "mt_d_00008",
+    "metric": "acmepay.latency_p99_ms",
+    "ts": "2026-11-25T16:35:00+00:00",
+    "value": 21723.7,
+    "labels": {
+      "peer": "acmepay"
+    }
+  },
+  {
+    "id": "mt_d_00009",
+    "metric": "acmepay.latency_p99_ms",
+    "ts": "2026-11-25T16:40:00+00:00",
+    "value": 900,
+    "labels": {
+      "peer": "acmepay"
+    }
+  },
+  {
+    "id": "mt_d_00010",
+    "metric": "acmepay.latency_p99_ms",
+    "ts": "2026-11-25T16:45:00+00:00",
+    "value": 900,
+    "labels": {
+      "peer": "acmepay"
+    }
+  },
+  {
+    "id": "mt_d_00011",
+    "metric": "acmepay.latency_p99_ms",
+    "ts": "2026-11-25T16:50:00+00:00",
+    "value": 900,
+    "labels": {
+      "peer": "acmepay"
+    }
+  },
+  {
+    "id": "mt_d_00012",
+    "metric": "acmepay.latency_p99_ms",
+    "ts": "2026-11-25T16:55:00+00:00",
+    "value": 900,
+    "labels": {
+      "peer": "acmepay"
+    }
+  }
+]

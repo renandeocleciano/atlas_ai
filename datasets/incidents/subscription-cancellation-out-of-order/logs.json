@@ -1,0 +1,304 @@
+[
+  {
+    "id": "lg_b_00001",
+    "ts": "2026-12-01T00:00:01+00:00",
+    "service": "subscriptions-consumer",
+    "level": "WARN",
+    "event": "consumer.rebalance",
+    "message": "Consumer group rebalance: partitions [5,6,7] reassigned",
+    "correlation_id": null,
+    "trace_id": null,
+    "attributes": {
+      "partitions": [
+        5,
+        6,
+        7
+      ],
+      "timeline": true
+    }
+  },
+  {
+    "id": "lg_b_00002",
+    "ts": "2026-12-01T00:00:05+00:00",
+    "service": "subscriptions-consumer",
+    "level": "WARN",
+    "event": "consumer.version_gap",
+    "message": "Version gap for sub_1001: last applied v1, received v3; applying (gap policy=apply)",
+    "correlation_id": "c-sub_1001",
+    "trace_id": null,
+    "attributes": {
+      "aggregate_id": "sub_1001",
+      "last_applied": 1,
+      "received": 3,
+      "gap_policy": "apply"
+    }
+  },
+  {
+    "id": "lg_b_00003",
+    "ts": "2026-12-01T00:00:05+00:00",
+    "service": "subscriptions-consumer",
+    "level": "INFO",
+    "event": "event.applied",
+    "message": "Applied SubscriptionCancelled v3 to sub_1001",
+    "correlation_id": "c-sub_1001",
+    "trace_id": null,
+    "attributes": {
+      "aggregate_id": "sub_1001",
+      "aggregate_version": 3,
+      "partition": 7
+    }
+  },
+  {
+    "id": "lg_b_00004",
+    "ts": "2026-12-01T00:00:09+00:00",
+    "service": "subscriptions-consumer",
+    "level": "INFO",
+    "event": "event.applied",
+    "message": "Applied SubscriptionRenewed v2 to sub_1001",
+    "correlation_id": "c-sub_1001",
+    "trace_id": null,
+    "attributes": {
+      "aggregate_id": "sub_1001",
+      "aggregate_version": 2,
+      "partition": 7,
+      "note": "write overwrote status"
+    }
+  },
+  {
+    "id": "lg_b_00005",
+    "ts": "2026-12-01T02:00:00+00:00",
+    "service": "billing-reconciler",
+    "level": "WARN",
+    "event": "reconciliation.mismatch",
+    "message": "Read model for sub_1001 shows status=active; billing shows cancellation requested",
+    "correlation_id": null,
+    "trace_id": null,
+    "attributes": {
+      "aggregate_id": "sub_1001",
+      "timeline": true
+    }
+  },
+  {
+    "id": "lg_b_00006",
+    "ts": "2026-12-01T00:00:06+00:00",
+    "service": "subscriptions-consumer",
+    "level": "INFO",
+    "event": "consumer.buffered",
+    "message": "Buffered v3 for sub_1002 until v2 arrives",
+    "correlation_id": "c-sub_1002",
+    "trace_id": null,
+    "attributes": {
+      "aggregate_id": "sub_1002"
+    }
+  },
+  {
+    "id": "lg_b_00007",
+    "ts": "2026-12-01T00:00:12+00:00",
+    "service": "subscriptions-consumer",
+    "level": "INFO",
+    "event": "event.applied",
+    "message": "Applied SubscriptionRenewed v2 to sub_1002",
+    "correlation_id": "c-sub_1002",
+    "trace_id": null,
+    "attributes": {
+      "aggregate_id": "sub_1002",
+      "aggregate_version": 2,
+      "partition": 7
+    }
+  },
+  {
+    "id": "lg_b_00008",
+    "ts": "2026-12-01T00:00:12.003000+00:00",
+    "service": "subscriptions-consumer",
+    "level": "INFO",
+    "event": "event.applied",
+    "message": "Applied SubscriptionCancelled v3 to sub_1002",
+    "correlation_id": "c-sub_1002",
+    "trace_id": null,
+    "attributes": {
+      "aggregate_id": "sub_1002",
+      "aggregate_version": 3,
+      "partition": 7
+    }
+  },
+  {
+    "id": "lg_b_00009",
+    "ts": "2026-12-01T00:03:01+00:00",
+    "service": "subscriptions-consumer",
+    "level": "INFO",
+    "event": "event.applied",
+    "message": "Applied SubscriptionRenewed v2 to sub_1003",
+    "correlation_id": "c-sub_1003",
+    "trace_id": null,
+    "attributes": {
+      "aggregate_id": "sub_1003",
+      "aggregate_version": 2,
+      "partition": 7
+    }
+  },
+  {
+    "id": "lg_b_00010",
+    "ts": "2026-12-01T00:04:01+00:00",
+    "service": "subscriptions-consumer",
+    "level": "INFO",
+    "event": "event.applied",
+    "message": "Applied SubscriptionRenewed v2 to sub_1004",
+    "correlation_id": "c-sub_1004",
+    "trace_id": null,
+    "attributes": {
+      "aggregate_id": "sub_1004",
+      "aggregate_version": 2,
+      "partition": 7
+    }
+  },
+  {
+    "id": "lg_b_00011",
+    "ts": "2026-12-01T00:05:01+00:00",
+    "service": "subscriptions-consumer",
+    "level": "INFO",
+    "event": "event.applied",
+    "message": "Applied SubscriptionRenewed v2 to sub_1005",
+    "correlation_id": "c-sub_1005",
+    "trace_id": null,
+    "attributes": {
+      "aggregate_id": "sub_1005",
+      "aggregate_version": 2,
+      "partition": 7
+    }
+  },
+  {
+    "id": "lg_b_00012",
+    "ts": "2026-12-01T00:06:01+00:00",
+    "service": "subscriptions-consumer",
+    "level": "INFO",
+    "event": "event.applied",
+    "message": "Applied SubscriptionRenewed v2 to sub_1006",
+    "correlation_id": "c-sub_1006",
+    "trace_id": null,
+    "attributes": {
+      "aggregate_id": "sub_1006",
+      "aggregate_version": 2,
+      "partition": 7
+    }
+  },
+  {
+    "id": "lg_b_00013",
+    "ts": "2026-12-01T00:07:01+00:00",
+    "service": "subscriptions-consumer",
+    "level": "INFO",
+    "event": "event.applied",
+    "message": "Applied SubscriptionRenewed v2 to sub_1007",
+    "correlation_id": "c-sub_1007",
+    "trace_id": null,
+    "attributes": {
+      "aggregate_id": "sub_1007",
+      "aggregate_version": 2,
+      "partition": 7
+    }
+  },
+  {
+    "id": "lg_b_00014",
+    "ts": "2026-12-01T00:08:01+00:00",
+    "service": "subscriptions-consumer",
+    "level": "INFO",
+    "event": "event.applied",
+    "message": "Applied SubscriptionRenewed v2 to sub_1008",
+    "correlation_id": "c-sub_1008",
+    "trace_id": null,
+    "attributes": {
+      "aggregate_id": "sub_1008",
+      "aggregate_version": 2,
+      "partition": 7
+    }
+  },
+  {
+    "id": "lg_b_00015",
+    "ts": "2026-12-01T00:09:01+00:00",
+    "service": "subscriptions-consumer",
+    "level": "INFO",
+    "event": "event.applied",
+    "message": "Applied SubscriptionRenewed v2 to sub_1009",
+    "correlation_id": "c-sub_1009",
+    "trace_id": null,
+    "attributes": {
+      "aggregate_id": "sub_1009",
+      "aggregate_version": 2,
+      "partition": 7
+    }
+  },
+  {
+    "id": "lg_b_00016",
+    "ts": "2026-12-01T00:10:01+00:00",
+    "service": "subscriptions-consumer",
+    "level": "INFO",
+    "event": "event.applied",
+    "message": "Applied SubscriptionRenewed v2 to sub_1010",
+    "correlation_id": "c-sub_1010",
+    "trace_id": null,
+    "attributes": {
+      "aggregate_id": "sub_1010",
+      "aggregate_version": 2,
+      "partition": 7
+    }
+  },
+  {
+    "id": "lg_b_00017",
+    "ts": "2026-12-01T00:11:01+00:00",
+    "service": "subscriptions-consumer",
+    "level": "INFO",
+    "event": "event.applied",
+    "message": "Applied SubscriptionRenewed v2 to sub_1011",
+    "correlation_id": "c-sub_1011",
+    "trace_id": null,
+    "attributes": {
+      "aggregate_id": "sub_1011",
+      "aggregate_version": 2,
+      "partition": 7
+    }
+  },
+  {
+    "id": "lg_b_00018",
+    "ts": "2026-12-01T00:12:01+00:00",
+    "service": "subscriptions-consumer",
+    "level": "INFO",
+    "event": "event.applied",
+    "message": "Applied SubscriptionRenewed v2 to sub_1012",
+    "correlation_id": "c-sub_1012",
+    "trace_id": null,
+    "attributes": {
+      "aggregate_id": "sub_1012",
+      "aggregate_version": 2,
+      "partition": 7
+    }
+  },
+  {
+    "id": "lg_b_00019",
+    "ts": "2026-12-01T00:13:01+00:00",
+    "service": "subscriptions-consumer",
+    "level": "INFO",
+    "event": "event.applied",
+    "message": "Applied SubscriptionRenewed v2 to sub_1013",
+    "correlation_id": "c-sub_1013",
+    "trace_id": null,
+    "attributes": {
+      "aggregate_id": "sub_1013",
+      "aggregate_version": 2,
+      "partition": 7
+    }
+  },
+  {
+    "id": "lg_b_00020",
+    "ts": "2026-12-01T00:14:01+00:00",
+    "service": "subscriptions-consumer",
+    "level": "INFO",
+    "event": "event.applied",
+    "message": "Applied SubscriptionRenewed v2 to sub_1014",
+    "correlation_id": "c-sub_1014",
+    "trace_id": null,
+    "attributes": {
+      "aggregate_id": "sub_1014",
+      "aggregate_version": 2,
+      "partition": 7
+    }
+  }
+]

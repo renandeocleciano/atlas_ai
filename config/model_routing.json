@@ -1,0 +1,49 @@
+{
+  "_comment": "Static task -> model routing. Model refs are provider:model. See docs/architecture/model-gateway.md for rationale. Verify model IDs against provider docs before live runs.",
+  "demo": {
+    "classify_incident":          {"primary": "deterministic:rules-v1", "rationale": "Demo mode: rule-based policy, no LLM."},
+    "plan_investigation":         {"primary": "deterministic:rules-v1", "rationale": "Demo mode: rule-based policy, no LLM."},
+    "interpret_evidence":         {"primary": "deterministic:rules-v1", "rationale": "Demo mode: rule-based policy, no LLM."},
+    "validate_findings":          {"primary": "deterministic:rules-v1", "rationale": "Demo mode: rule-based policy, no LLM."},
+    "synthesize_report":          {"primary": "deterministic:rules-v1", "rationale": "Demo mode: rule-based policy, no LLM."},
+    "single_agent_investigation": {"primary": "deterministic:rules-v1", "rationale": "Demo mode: the single-agent baseline needs a real LLM; the demo policy declines."}
+  },
+  "live": {
+    "classify_incident": {
+      "primary": "openai:gpt-5-mini",
+      "fallbacks": ["gemini:gemini-2.5-flash"],
+      "allow_fallback": true,
+      "rationale": "Short structured output; classification is advisory input to planning, so a fallback is acceptable and is recorded."
+    },
+    "plan_investigation": {
+      "primary": "openai:gpt-5-mini",
+      "fallbacks": ["gemini:gemini-2.5-flash"],
+      "allow_fallback": true,
+      "rationale": "Plan output is constrained to enums and validated; a different model cannot widen tool access."
+    },
+    "interpret_evidence": {
+      "primary": "openai:gpt-5-mini",
+      "fallbacks": ["gemini:gemini-2.5-flash"],
+      "allow_fallback": true,
+      "rationale": "Hypotheses are grounded against the evidence registry after generation, so provider differences cannot introduce unverified citations."
+    },
+    "validate_findings": {
+      "primary": "gemini:gemini-2.5-flash",
+      "fallbacks": [],
+      "allow_fallback": false,
+      "rationale": "Deliberately a different model family from the interpreter to reduce correlated errors. No fallback: a same-family critic would defeat the purpose; if unavailable, validation degrades to deterministic checks and the report says so."
+    },
+    "synthesize_report": {
+      "primary": "openai:gpt-5-mini",
+      "fallbacks": ["gemini:gemini-2.5-flash"],
+      "allow_fallback": true,
+      "rationale": "Report text is assembled around grounded findings; provenance records the model used."
+    },
+    "single_agent_investigation": {
+      "primary": "openai:gpt-5-mini",
+      "fallbacks": [],
+      "allow_fallback": false,
+      "rationale": "Evaluation baseline. Same model as the multi-agent interpreter so the comparison isolates architecture, not model choice."
+    }
+  }
+}

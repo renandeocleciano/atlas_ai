@@ -1,0 +1,18 @@
+{
+  "title": "Subscription domain events - schema contract",
+  "doc_type": "api_contract",
+  "service": "subscriptions-consumer",
+  "version": 4,
+  "owner": "subscriptions",
+  "description": "Events on the subscriptions topic are partitioned by aggregate_id. aggregate_version increases by exactly 1 per event and is the only ordering authority. event_ts is set by the producing service's local clock and must not be used for ordering.",
+  "events": {
+    "SubscriptionCreated": {"fields": ["plan", "period_end"]},
+    "SubscriptionRenewed": {"fields": ["period_end"], "note": "Emitted by billing-scheduler at period end."},
+    "SubscriptionCancelled": {"fields": ["effective", "requested_by"], "note": "effective=period_end means the subscription stays active until period_end and does not renew."}
+  },
+  "consumer_requirements": [
+    "Apply events strictly in aggregate_version order.",
+    "If a version gap is detected, buffer later versions until the missing version arrives or a timeout elapses, then alert. Do not apply out of order.",
+    "Applying an event must be idempotent by (aggregate_id, aggregate_version)."
+  ]
+}

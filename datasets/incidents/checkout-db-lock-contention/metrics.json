@@ -1,0 +1,5762 @@
+[
+  {
+    "id": "mt_c_00001",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:00:00+00:00",
+    "value": 1.1,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00002",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:00:00+00:00",
+    "value": 19.3,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00003",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:00:00+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00004",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:00:00+00:00",
+    "value": 32.98,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00005",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:00:15+00:00",
+    "value": 1.8,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00006",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:00:15+00:00",
+    "value": 8.85,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00007",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:00:15+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00008",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:00:15+00:00",
+    "value": 22.47,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00009",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:00:30+00:00",
+    "value": 1.3,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00010",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:00:30+00:00",
+    "value": 14.54,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00011",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:00:30+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00012",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:00:30+00:00",
+    "value": 28.99,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00013",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:00:45+00:00",
+    "value": 1.17,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00014",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:00:45+00:00",
+    "value": 16.64,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00015",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:00:45+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00016",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:00:45+00:00",
+    "value": 25.64,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00017",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:01:00+00:00",
+    "value": 1.85,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00018",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:01:00+00:00",
+    "value": 11.57,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00019",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:01:00+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00020",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:01:00+00:00",
+    "value": 24.65,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00021",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:01:15+00:00",
+    "value": 0.44,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00022",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:01:15+00:00",
+    "value": 11.68,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00023",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:01:15+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00024",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:01:15+00:00",
+    "value": 24.28,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00025",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:01:30+00:00",
+    "value": 1.76,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00026",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:01:30+00:00",
+    "value": 18.11,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00027",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:01:30+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00028",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:01:30+00:00",
+    "value": 29.04,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00029",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:01:45+00:00",
+    "value": 0.11,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00030",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:01:45+00:00",
+    "value": 10.25,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00031",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:01:45+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00032",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:01:45+00:00",
+    "value": 21.17,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00033",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:02:00+00:00",
+    "value": 0.06,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00034",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:02:00+00:00",
+    "value": 10.3,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00035",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:02:00+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00036",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:02:00+00:00",
+    "value": 30.61,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00037",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:02:15+00:00",
+    "value": 0.98,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00038",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:02:15+00:00",
+    "value": 17.9,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00039",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:02:15+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00040",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:02:15+00:00",
+    "value": 32.28,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00041",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:02:30+00:00",
+    "value": 0.08,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00042",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:02:30+00:00",
+    "value": 12.86,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00043",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:02:30+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00044",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:02:30+00:00",
+    "value": 26.88,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00045",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:02:45+00:00",
+    "value": 1.56,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00046",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:02:45+00:00",
+    "value": 16.38,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00047",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:02:45+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00048",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:02:45+00:00",
+    "value": 26.87,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00049",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:03:00+00:00",
+    "value": 1.82,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00050",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:03:00+00:00",
+    "value": 9.16,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00051",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:03:00+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00052",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:03:00+00:00",
+    "value": 22.19,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00053",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:03:15+00:00",
+    "value": 0.07,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00054",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:03:15+00:00",
+    "value": 15.51,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00055",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:03:15+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00056",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:03:15+00:00",
+    "value": 29.95,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00057",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:03:30+00:00",
+    "value": 0.91,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00058",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:03:30+00:00",
+    "value": 15.61,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00059",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:03:30+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00060",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:03:30+00:00",
+    "value": 23.34,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00061",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:03:45+00:00",
+    "value": 0.29,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00062",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:03:45+00:00",
+    "value": 16.62,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00063",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:03:45+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00064",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:03:45+00:00",
+    "value": 24.0,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00065",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:04:00+00:00",
+    "value": 1.05,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00066",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:04:00+00:00",
+    "value": 10.95,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00067",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:04:00+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00068",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:04:00+00:00",
+    "value": 21.2,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00069",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:04:15+00:00",
+    "value": 0.63,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00070",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:04:15+00:00",
+    "value": 19.44,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00071",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:04:15+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00072",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:04:15+00:00",
+    "value": 22.07,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00073",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:04:30+00:00",
+    "value": 0.35,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00074",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:04:30+00:00",
+    "value": 15.94,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00075",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:04:30+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00076",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:04:30+00:00",
+    "value": 29.06,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00077",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:04:45+00:00",
+    "value": 1.14,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00078",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:04:45+00:00",
+    "value": 18.07,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00079",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:04:45+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00080",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:04:45+00:00",
+    "value": 32.07,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00081",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:05:00+00:00",
+    "value": 0.25,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00082",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:05:00+00:00",
+    "value": 9.04,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00083",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:05:00+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00084",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:05:00+00:00",
+    "value": 26.21,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00085",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:05:15+00:00",
+    "value": 0.94,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00086",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:05:15+00:00",
+    "value": 13.77,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00087",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:05:15+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00088",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:05:15+00:00",
+    "value": 26.63,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00089",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:05:30+00:00",
+    "value": 0.44,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00090",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:05:30+00:00",
+    "value": 9.25,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00091",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:05:30+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00092",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:05:30+00:00",
+    "value": 32.36,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00093",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:05:45+00:00",
+    "value": 0.09,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00094",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:05:45+00:00",
+    "value": 13.18,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00095",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:05:45+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00096",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:05:45+00:00",
+    "value": 26.56,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00097",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:06:00+00:00",
+    "value": 0.55,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00098",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:06:00+00:00",
+    "value": 14.54,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00099",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:06:00+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00100",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:06:00+00:00",
+    "value": 26.74,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00101",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:06:15+00:00",
+    "value": 0.97,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00102",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:06:15+00:00",
+    "value": 12.76,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00103",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:06:15+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00104",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:06:15+00:00",
+    "value": 29.62,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00105",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:06:30+00:00",
+    "value": 1.44,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00106",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:06:30+00:00",
+    "value": 19.24,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00107",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:06:30+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00108",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:06:30+00:00",
+    "value": 34.81,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00109",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:06:45+00:00",
+    "value": 1.85,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00110",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:06:45+00:00",
+    "value": 15.19,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00111",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:06:45+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00112",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:06:45+00:00",
+    "value": 23.45,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00113",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:07:00+00:00",
+    "value": 0.98,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00114",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:07:00+00:00",
+    "value": 14.78,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00115",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:07:00+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00116",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:07:00+00:00",
+    "value": 25.38,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00117",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:07:15+00:00",
+    "value": 1.66,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00118",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:07:15+00:00",
+    "value": 10.72,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00119",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:07:15+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00120",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:07:15+00:00",
+    "value": 33.41,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00121",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:07:30+00:00",
+    "value": 0.83,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00122",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:07:30+00:00",
+    "value": 18.34,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00123",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:07:30+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00124",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:07:30+00:00",
+    "value": 33.01,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00125",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:07:45+00:00",
+    "value": 1.47,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00126",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:07:45+00:00",
+    "value": 10.94,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00127",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:07:45+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00128",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:07:45+00:00",
+    "value": 30.78,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00129",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:08:00+00:00",
+    "value": 0.36,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00130",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:08:00+00:00",
+    "value": 10.06,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00131",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:08:00+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00132",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:08:00+00:00",
+    "value": 27.24,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00133",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:08:15+00:00",
+    "value": 1.63,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00134",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:08:15+00:00",
+    "value": 8.37,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00135",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:08:15+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00136",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:08:15+00:00",
+    "value": 29.54,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00137",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:08:30+00:00",
+    "value": 1.88,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00138",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:08:30+00:00",
+    "value": 11.07,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00139",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:08:30+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00140",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:08:30+00:00",
+    "value": 26.56,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00141",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:08:45+00:00",
+    "value": 1.01,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00142",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:08:45+00:00",
+    "value": 15.83,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00143",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:08:45+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00144",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:08:45+00:00",
+    "value": 22.33,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00145",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:09:00+00:00",
+    "value": 1.63,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00146",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:09:00+00:00",
+    "value": 9.68,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00147",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:09:00+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00148",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:09:00+00:00",
+    "value": 31.99,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00149",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:09:15+00:00",
+    "value": 1.11,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00150",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:09:15+00:00",
+    "value": 11.66,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00151",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:09:15+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00152",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:09:15+00:00",
+    "value": 33.31,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00153",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:09:30+00:00",
+    "value": 0.63,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00154",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:09:30+00:00",
+    "value": 9.75,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00155",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:09:30+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00156",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:09:30+00:00",
+    "value": 22.78,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00157",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:09:45+00:00",
+    "value": 0.64,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00158",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:09:45+00:00",
+    "value": 16.26,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00159",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:09:45+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00160",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:09:45+00:00",
+    "value": 30.88,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00161",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:10:00+00:00",
+    "value": 56.79,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00162",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:10:00+00:00",
+    "value": 13.58,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00163",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:10:00+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00164",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:10:00+00:00",
+    "value": 52.02,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00165",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:10:15+00:00",
+    "value": 34.8,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00166",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:10:15+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00167",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:10:15+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00168",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:10:15+00:00",
+    "value": 40.55,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00169",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:10:30+00:00",
+    "value": 35.79,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00170",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:10:30+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00171",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:10:30+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00172",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:10:30+00:00",
+    "value": 35.56,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00173",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:10:45+00:00",
+    "value": 51.53,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00174",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:10:45+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00175",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:10:45+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00176",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:10:45+00:00",
+    "value": 49.28,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00177",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:11:00+00:00",
+    "value": 39.89,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00178",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:11:00+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00179",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:11:00+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00180",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:11:00+00:00",
+    "value": 53.91,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00181",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:11:15+00:00",
+    "value": 50.87,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00182",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:11:15+00:00",
+    "value": 12.45,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00183",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:11:15+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00184",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:11:15+00:00",
+    "value": 47.35,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00185",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:11:30+00:00",
+    "value": 43.89,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00186",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:11:30+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00187",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:11:30+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00188",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:11:30+00:00",
+    "value": 51.2,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00189",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:11:45+00:00",
+    "value": 59.99,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00190",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:11:45+00:00",
+    "value": 14.57,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00191",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:11:45+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00192",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:11:45+00:00",
+    "value": 52.82,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00193",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:12:00+00:00",
+    "value": 51.9,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00194",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:12:00+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00195",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:12:00+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00196",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:12:00+00:00",
+    "value": 48.84,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00197",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:12:15+00:00",
+    "value": 44.31,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00198",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:12:15+00:00",
+    "value": 19.32,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00199",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:12:15+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00200",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:12:15+00:00",
+    "value": 46.61,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00201",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:12:30+00:00",
+    "value": 47.64,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00202",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:12:30+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00203",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:12:30+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00204",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:12:30+00:00",
+    "value": 49.05,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00205",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:12:45+00:00",
+    "value": 57.37,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00206",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:12:45+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00207",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:12:45+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00208",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:12:45+00:00",
+    "value": 48.26,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00209",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:13:00+00:00",
+    "value": 54.4,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00210",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:13:00+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00211",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:13:00+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00212",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:13:00+00:00",
+    "value": 39.08,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00213",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:13:15+00:00",
+    "value": 44.16,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00214",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:13:15+00:00",
+    "value": 17.28,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00215",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:13:15+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00216",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:13:15+00:00",
+    "value": 52.75,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00217",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:13:30+00:00",
+    "value": 52.49,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00218",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:13:30+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00219",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:13:30+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00220",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:13:30+00:00",
+    "value": 41.16,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00221",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:13:45+00:00",
+    "value": 55.55,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00222",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:13:45+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00223",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:13:45+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00224",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:13:45+00:00",
+    "value": 47.85,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00225",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:14:00+00:00",
+    "value": 42.46,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00226",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:14:00+00:00",
+    "value": 11.77,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00227",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:14:00+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00228",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:14:00+00:00",
+    "value": 51.47,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00229",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:14:15+00:00",
+    "value": 36.33,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00230",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:14:15+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00231",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:14:15+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00232",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:14:15+00:00",
+    "value": 45.2,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00233",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:14:30+00:00",
+    "value": 35.06,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00234",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:14:30+00:00",
+    "value": 11.67,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00235",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:14:30+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00236",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:14:30+00:00",
+    "value": 45.83,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00237",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:14:45+00:00",
+    "value": 58.63,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00238",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:14:45+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00239",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:14:45+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00240",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:14:45+00:00",
+    "value": 41.68,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00241",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:15:00+00:00",
+    "value": 38.33,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00242",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:15:00+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00243",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:15:00+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00244",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:15:00+00:00",
+    "value": 38.8,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00245",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:15:15+00:00",
+    "value": 39.27,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00246",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:15:15+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00247",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:15:15+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00248",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:15:15+00:00",
+    "value": 36.39,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00249",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:15:30+00:00",
+    "value": 56.48,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00250",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:15:30+00:00",
+    "value": 19.22,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00251",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:15:30+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00252",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:15:30+00:00",
+    "value": 46.9,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00253",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:15:45+00:00",
+    "value": 47.5,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00254",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:15:45+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00255",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:15:45+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00256",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:15:45+00:00",
+    "value": 47.76,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00257",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:16:00+00:00",
+    "value": 47.6,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00258",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:16:00+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00259",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:16:00+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00260",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:16:00+00:00",
+    "value": 49.03,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00261",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:16:15+00:00",
+    "value": 56.5,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00262",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:16:15+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00263",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:16:15+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00264",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:16:15+00:00",
+    "value": 36.88,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00265",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:16:30+00:00",
+    "value": 37.01,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00266",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:16:30+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00267",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:16:30+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00268",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:16:30+00:00",
+    "value": 38.12,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00269",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:16:45+00:00",
+    "value": 35.14,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00270",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:16:45+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00271",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:16:45+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00272",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:16:45+00:00",
+    "value": 37.69,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00273",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:17:00+00:00",
+    "value": 48.09,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00274",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:17:00+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00275",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:17:00+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00276",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:17:00+00:00",
+    "value": 46.7,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00277",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:17:15+00:00",
+    "value": 52.28,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00278",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:17:15+00:00",
+    "value": 16.4,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00279",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:17:15+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00280",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:17:15+00:00",
+    "value": 50.94,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00281",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:17:30+00:00",
+    "value": 34.89,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00282",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:17:30+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00283",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:17:30+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00284",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:17:30+00:00",
+    "value": 49.4,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00285",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:17:45+00:00",
+    "value": 41.67,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00286",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:17:45+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00287",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:17:45+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00288",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:17:45+00:00",
+    "value": 41.17,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00289",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:18:00+00:00",
+    "value": 57.53,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00290",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:18:00+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00291",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:18:00+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00292",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:18:00+00:00",
+    "value": 41.9,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00293",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:18:15+00:00",
+    "value": 39.37,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00294",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:18:15+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00295",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:18:15+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00296",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:18:15+00:00",
+    "value": 40.43,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00297",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:18:30+00:00",
+    "value": 30.4,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00298",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:18:30+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00299",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:18:30+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00300",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:18:30+00:00",
+    "value": 37.65,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00301",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:18:45+00:00",
+    "value": 38.17,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00302",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:18:45+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00303",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:18:45+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00304",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:18:45+00:00",
+    "value": 38.04,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00305",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:19:00+00:00",
+    "value": 41.6,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00306",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:19:00+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00307",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:19:00+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00308",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:19:00+00:00",
+    "value": 40.6,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00309",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:19:15+00:00",
+    "value": 49.82,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00310",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:19:15+00:00",
+    "value": 18.01,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00311",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:19:15+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00312",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:19:15+00:00",
+    "value": 52.33,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00313",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:19:30+00:00",
+    "value": 48.93,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00314",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:19:30+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00315",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:19:30+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00316",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:19:30+00:00",
+    "value": 49.5,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00317",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:19:45+00:00",
+    "value": 59.69,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00318",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:19:45+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00319",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:19:45+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00320",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:19:45+00:00",
+    "value": 49.94,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00321",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:20:00+00:00",
+    "value": 40.21,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00322",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:20:00+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00323",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:20:00+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00324",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:20:00+00:00",
+    "value": 48.36,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00325",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:20:15+00:00",
+    "value": 48.29,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00326",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:20:15+00:00",
+    "value": 15.27,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00327",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:20:15+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00328",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:20:15+00:00",
+    "value": 46.18,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00329",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:20:30+00:00",
+    "value": 52.79,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00330",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:20:30+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00331",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:20:30+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00332",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:20:30+00:00",
+    "value": 49.01,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00333",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:20:45+00:00",
+    "value": 53.1,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00334",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:20:45+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00335",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:20:45+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00336",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:20:45+00:00",
+    "value": 41.13,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00337",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:21:00+00:00",
+    "value": 52.15,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00338",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:21:00+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00339",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:21:00+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00340",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:21:00+00:00",
+    "value": 48.1,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00341",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:21:15+00:00",
+    "value": 32.83,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00342",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:21:15+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00343",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:21:15+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00344",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:21:15+00:00",
+    "value": 44.58,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00345",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:21:30+00:00",
+    "value": 46.27,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00346",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:21:30+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00347",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:21:30+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00348",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:21:30+00:00",
+    "value": 50.5,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00349",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:21:45+00:00",
+    "value": 40.38,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00350",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:21:45+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00351",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:21:45+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00352",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:21:45+00:00",
+    "value": 35.43,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00353",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:22:00+00:00",
+    "value": 45.99,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00354",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:22:00+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00355",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:22:00+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00356",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:22:00+00:00",
+    "value": 53.62,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00357",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:22:15+00:00",
+    "value": 31.67,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00358",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:22:15+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00359",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:22:15+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00360",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:22:15+00:00",
+    "value": 43.9,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00361",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:22:30+00:00",
+    "value": 52.66,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00362",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:22:30+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00363",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:22:30+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00364",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:22:30+00:00",
+    "value": 41.14,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00365",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:22:45+00:00",
+    "value": 43.4,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00366",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:22:45+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00367",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:22:45+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00368",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:22:45+00:00",
+    "value": 48.15,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00369",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:23:00+00:00",
+    "value": 55.38,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00370",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:23:00+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00371",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:23:00+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00372",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:23:00+00:00",
+    "value": 35.48,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00373",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:23:15+00:00",
+    "value": 40.96,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00374",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:23:15+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00375",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:23:15+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00376",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:23:15+00:00",
+    "value": 42.34,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00377",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:23:30+00:00",
+    "value": 55.9,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00378",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:23:30+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00379",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:23:30+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00380",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:23:30+00:00",
+    "value": 51.11,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00381",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:23:45+00:00",
+    "value": 33.37,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00382",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:23:45+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00383",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:23:45+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00384",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:23:45+00:00",
+    "value": 51.3,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00385",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:24:00+00:00",
+    "value": 45.47,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00386",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:24:00+00:00",
+    "value": 9.76,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00387",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:24:00+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00388",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:24:00+00:00",
+    "value": 38.59,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00389",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:24:15+00:00",
+    "value": 1.99,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00390",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:24:15+00:00",
+    "value": 11.78,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00391",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:24:15+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00392",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:24:15+00:00",
+    "value": 24.18,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00393",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:24:30+00:00",
+    "value": 0.86,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00394",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:24:30+00:00",
+    "value": 11.12,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00395",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:24:30+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00396",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:24:30+00:00",
+    "value": 34.62,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00397",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:24:45+00:00",
+    "value": 1.76,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00398",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:24:45+00:00",
+    "value": 8.11,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00399",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:24:45+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00400",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:24:45+00:00",
+    "value": 22.58,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00401",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:25:00+00:00",
+    "value": 0.89,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00402",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:25:00+00:00",
+    "value": 13.45,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00403",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:25:00+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00404",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:25:00+00:00",
+    "value": 25.66,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00405",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:25:15+00:00",
+    "value": 0.88,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00406",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:25:15+00:00",
+    "value": 11.42,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00407",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:25:15+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00408",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:25:15+00:00",
+    "value": 22.46,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00409",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:25:30+00:00",
+    "value": 1.68,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00410",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:25:30+00:00",
+    "value": 16.57,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00411",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:25:30+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00412",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:25:30+00:00",
+    "value": 24.13,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00413",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:25:45+00:00",
+    "value": 0.74,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00414",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:25:45+00:00",
+    "value": 12.36,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00415",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:25:45+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00416",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:25:45+00:00",
+    "value": 22.33,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00417",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:26:00+00:00",
+    "value": 0.54,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00418",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:26:00+00:00",
+    "value": 18.49,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00419",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:26:00+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00420",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:26:00+00:00",
+    "value": 24.99,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00421",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:26:15+00:00",
+    "value": 1.22,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00422",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:26:15+00:00",
+    "value": 17.32,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00423",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:26:15+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00424",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:26:15+00:00",
+    "value": 28.39,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00425",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:26:30+00:00",
+    "value": 1.33,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00426",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:26:30+00:00",
+    "value": 13.38,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00427",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:26:30+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00428",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:26:30+00:00",
+    "value": 27.61,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00429",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:26:45+00:00",
+    "value": 0.53,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00430",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:26:45+00:00",
+    "value": 11.51,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00431",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:26:45+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00432",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:26:45+00:00",
+    "value": 28.5,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00433",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:27:00+00:00",
+    "value": 0.4,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00434",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:27:00+00:00",
+    "value": 11.47,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00435",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:27:00+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00436",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:27:00+00:00",
+    "value": 33.78,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00437",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:27:15+00:00",
+    "value": 0.3,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00438",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:27:15+00:00",
+    "value": 15.4,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00439",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:27:15+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00440",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:27:15+00:00",
+    "value": 30.49,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00441",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:27:30+00:00",
+    "value": 1.28,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00442",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:27:30+00:00",
+    "value": 16.34,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00443",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:27:30+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00444",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:27:30+00:00",
+    "value": 28.27,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00445",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:27:45+00:00",
+    "value": 1.61,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00446",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:27:45+00:00",
+    "value": 16.11,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00447",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:27:45+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00448",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:27:45+00:00",
+    "value": 22.16,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00449",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:28:00+00:00",
+    "value": 1.82,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00450",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:28:00+00:00",
+    "value": 10.57,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00451",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:28:00+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00452",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:28:00+00:00",
+    "value": 24.65,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00453",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:28:15+00:00",
+    "value": 1.26,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00454",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:28:15+00:00",
+    "value": 17.22,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00455",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:28:15+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00456",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:28:15+00:00",
+    "value": 22.73,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00457",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:28:30+00:00",
+    "value": 1.02,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00458",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:28:30+00:00",
+    "value": 15.16,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00459",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:28:30+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00460",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:28:30+00:00",
+    "value": 23.26,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00461",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:28:45+00:00",
+    "value": 1.32,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00462",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:28:45+00:00",
+    "value": 14.51,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00463",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:28:45+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00464",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:28:45+00:00",
+    "value": 30.62,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00465",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:29:00+00:00",
+    "value": 1.1,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00466",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:29:00+00:00",
+    "value": 13.34,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00467",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:29:00+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00468",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:29:00+00:00",
+    "value": 20.47,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00469",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:29:15+00:00",
+    "value": 0.32,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00470",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:29:15+00:00",
+    "value": 13.47,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00471",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:29:15+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00472",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:29:15+00:00",
+    "value": 27.82,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00473",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:29:30+00:00",
+    "value": 1.96,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00474",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:29:30+00:00",
+    "value": 13.76,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00475",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:29:30+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00476",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:29:30+00:00",
+    "value": 24.28,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00477",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:29:45+00:00",
+    "value": 0.61,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00478",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:29:45+00:00",
+    "value": 8.62,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00479",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:29:45+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00480",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:29:45+00:00",
+    "value": 21.02,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00481",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:30:00+00:00",
+    "value": 1.33,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00482",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:30:00+00:00",
+    "value": 19.78,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00483",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:30:00+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00484",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:30:00+00:00",
+    "value": 27.36,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00485",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:30:15+00:00",
+    "value": 1.26,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00486",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:30:15+00:00",
+    "value": 19.58,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00487",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:30:15+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00488",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:30:15+00:00",
+    "value": 26.36,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00489",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:30:30+00:00",
+    "value": 0.02,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00490",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:30:30+00:00",
+    "value": 16.0,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00491",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:30:30+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00492",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:30:30+00:00",
+    "value": 34.35,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00493",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:30:45+00:00",
+    "value": 1.87,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00494",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:30:45+00:00",
+    "value": 19.54,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00495",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:30:45+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00496",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:30:45+00:00",
+    "value": 22.46,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00497",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:31:00+00:00",
+    "value": 1.45,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00498",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:31:00+00:00",
+    "value": 10.12,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00499",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:31:00+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00500",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:31:00+00:00",
+    "value": 28.43,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00501",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:31:15+00:00",
+    "value": 1.12,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00502",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:31:15+00:00",
+    "value": 18.31,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00503",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:31:15+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00504",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:31:15+00:00",
+    "value": 34.46,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00505",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:31:30+00:00",
+    "value": 0.81,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00506",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:31:30+00:00",
+    "value": 14.66,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00507",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:31:30+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00508",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:31:30+00:00",
+    "value": 20.64,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00509",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:31:45+00:00",
+    "value": 1.1,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00510",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:31:45+00:00",
+    "value": 8.99,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00511",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:31:45+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00512",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:31:45+00:00",
+    "value": 32.06,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00513",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:32:00+00:00",
+    "value": 1.87,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00514",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:32:00+00:00",
+    "value": 16.73,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00515",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:32:00+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00516",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:32:00+00:00",
+    "value": 20.9,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00517",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:32:15+00:00",
+    "value": 1.99,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00518",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:32:15+00:00",
+    "value": 11.57,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00519",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:32:15+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00520",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:32:15+00:00",
+    "value": 24.09,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00521",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:32:30+00:00",
+    "value": 1.82,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00522",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:32:30+00:00",
+    "value": 9.13,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00523",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:32:30+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00524",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:32:30+00:00",
+    "value": 25.38,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00525",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:32:45+00:00",
+    "value": 1.86,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00526",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:32:45+00:00",
+    "value": 17.81,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00527",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:32:45+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00528",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:32:45+00:00",
+    "value": 25.51,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00529",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:33:00+00:00",
+    "value": 1.02,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00530",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:33:00+00:00",
+    "value": 19.26,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00531",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:33:00+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00532",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:33:00+00:00",
+    "value": 33.52,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00533",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:33:15+00:00",
+    "value": 1.86,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00534",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:33:15+00:00",
+    "value": 11.57,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00535",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:33:15+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00536",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:33:15+00:00",
+    "value": 26.06,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00537",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:33:30+00:00",
+    "value": 1.44,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00538",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:33:30+00:00",
+    "value": 18.11,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00539",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:33:30+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00540",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:33:30+00:00",
+    "value": 30.49,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00541",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:33:45+00:00",
+    "value": 0.36,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00542",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:33:45+00:00",
+    "value": 13.55,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00543",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:33:45+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00544",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:33:45+00:00",
+    "value": 32.31,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00545",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:34:00+00:00",
+    "value": 0.66,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00546",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:34:00+00:00",
+    "value": 16.5,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00547",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:34:00+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00548",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:34:00+00:00",
+    "value": 31.94,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00549",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:34:15+00:00",
+    "value": 0.38,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00550",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:34:15+00:00",
+    "value": 9.47,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00551",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:34:15+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00552",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:34:15+00:00",
+    "value": 33.58,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00553",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:34:30+00:00",
+    "value": 1.16,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00554",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:34:30+00:00",
+    "value": 9.49,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00555",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:34:30+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00556",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:34:30+00:00",
+    "value": 34.35,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00557",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:34:45+00:00",
+    "value": 0.02,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00558",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:34:45+00:00",
+    "value": 18.07,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00559",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:34:45+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00560",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:34:45+00:00",
+    "value": 29.86,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00561",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:35:00+00:00",
+    "value": 1.7,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00562",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:35:00+00:00",
+    "value": 13.47,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00563",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:35:00+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00564",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:35:00+00:00",
+    "value": 28.56,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00565",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:35:15+00:00",
+    "value": 1.22,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00566",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:35:15+00:00",
+    "value": 11.8,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00567",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:35:15+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00568",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:35:15+00:00",
+    "value": 21.15,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00569",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:35:30+00:00",
+    "value": 0.81,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00570",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:35:30+00:00",
+    "value": 11.58,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00571",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:35:30+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00572",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:35:30+00:00",
+    "value": 28.49,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00573",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:35:45+00:00",
+    "value": 0.84,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00574",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:35:45+00:00",
+    "value": 8.67,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00575",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:35:45+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00576",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:35:45+00:00",
+    "value": 26.17,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00577",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:36:00+00:00",
+    "value": 1.6,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00578",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:36:00+00:00",
+    "value": 14.99,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00579",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:36:00+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00580",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:36:00+00:00",
+    "value": 22.76,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00581",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:36:15+00:00",
+    "value": 0.66,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00582",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:36:15+00:00",
+    "value": 11.51,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00583",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:36:15+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00584",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:36:15+00:00",
+    "value": 25.82,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00585",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:36:30+00:00",
+    "value": 0.09,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00586",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:36:30+00:00",
+    "value": 9.01,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00587",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:36:30+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00588",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:36:30+00:00",
+    "value": 25.64,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00589",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:36:45+00:00",
+    "value": 1.71,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00590",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:36:45+00:00",
+    "value": 8.85,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00591",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:36:45+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00592",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:36:45+00:00",
+    "value": 30.52,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00593",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:37:00+00:00",
+    "value": 1.77,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00594",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:37:00+00:00",
+    "value": 18.73,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00595",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:37:00+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00596",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:37:00+00:00",
+    "value": 24.58,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00597",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:37:15+00:00",
+    "value": 1.62,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00598",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:37:15+00:00",
+    "value": 12.33,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00599",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:37:15+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00600",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:37:15+00:00",
+    "value": 22.91,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00601",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:37:30+00:00",
+    "value": 1.68,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00602",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:37:30+00:00",
+    "value": 12.94,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00603",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:37:30+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00604",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:37:30+00:00",
+    "value": 22.16,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00605",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:37:45+00:00",
+    "value": 0.18,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00606",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:37:45+00:00",
+    "value": 12.36,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00607",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:37:45+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00608",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:37:45+00:00",
+    "value": 32.32,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00609",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:38:00+00:00",
+    "value": 0.33,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00610",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:38:00+00:00",
+    "value": 11.17,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00611",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:38:00+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00612",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:38:00+00:00",
+    "value": 31.23,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00613",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:38:15+00:00",
+    "value": 0.92,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00614",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:38:15+00:00",
+    "value": 14.79,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00615",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:38:15+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00616",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:38:15+00:00",
+    "value": 29.06,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00617",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:38:30+00:00",
+    "value": 0.59,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00618",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:38:30+00:00",
+    "value": 16.18,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00619",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:38:30+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00620",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:38:30+00:00",
+    "value": 26.34,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00621",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:38:45+00:00",
+    "value": 1.65,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00622",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:38:45+00:00",
+    "value": 14.65,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00623",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:38:45+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00624",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:38:45+00:00",
+    "value": 27.71,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00625",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:39:00+00:00",
+    "value": 0.94,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00626",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:39:00+00:00",
+    "value": 12.52,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00627",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:39:00+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00628",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:39:00+00:00",
+    "value": 30.27,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00629",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:39:15+00:00",
+    "value": 1.73,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00630",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:39:15+00:00",
+    "value": 12.61,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00631",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:39:15+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00632",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:39:15+00:00",
+    "value": 30.53,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00633",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:39:30+00:00",
+    "value": 1.25,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00634",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:39:30+00:00",
+    "value": 9.13,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00635",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:39:30+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00636",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:39:30+00:00",
+    "value": 27.53,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00637",
+    "metric": "db.locks.waiting",
+    "ts": "2026-11-27T14:39:45+00:00",
+    "value": 0.98,
+    "labels": {
+      "db": "orders"
+    }
+  },
+  {
+    "id": "mt_c_00638",
+    "metric": "db.pool.in_use",
+    "ts": "2026-11-27T14:39:45+00:00",
+    "value": 16.93,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00639",
+    "metric": "db.pool.size",
+    "ts": "2026-11-27T14:39:45+00:00",
+    "value": 50,
+    "labels": {
+      "service": "inventory-service"
+    }
+  },
+  {
+    "id": "mt_c_00640",
+    "metric": "db.cpu_percent",
+    "ts": "2026-11-27T14:39:45+00:00",
+    "value": 32.93,
+    "labels": {
+      "db": "orders"
+    }
+  }
+]

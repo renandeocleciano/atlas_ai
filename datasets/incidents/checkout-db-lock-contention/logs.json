@@ -1,0 +1,5200 @@
+[
+  {
+    "id": "lg_c_00001",
+    "ts": "2026-11-27T14:10:00+00:00",
+    "service": "campaigns",
+    "level": "INFO",
+    "event": "campaign.started",
+    "message": "Flash sale started: SKU-HOT-42 at 70% off",
+    "correlation_id": null,
+    "trace_id": null,
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "timeline": true
+    }
+  },
+  {
+    "id": "lg_c_00002",
+    "ts": "2026-11-27T14:10:12.302350+00:00",
+    "service": "inventory-service",
+    "level": "ERROR",
+    "event": "db.lock_timeout",
+    "message": "lock_timeout (5000 ms) updating inventory_items for SKU-HOT-42",
+    "correlation_id": "req-c121",
+    "trace_id": "tr-c121",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "error_type": "lock_timeout"
+    }
+  },
+  {
+    "id": "lg_c_00003",
+    "ts": "2026-11-27T14:10:12.402350+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 2)",
+    "correlation_id": "req-c121",
+    "trace_id": "tr-c121",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 1,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00004",
+    "ts": "2026-11-27T14:10:12.502350+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 3)",
+    "correlation_id": "req-c121",
+    "trace_id": "tr-c121",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 2,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00005",
+    "ts": "2026-11-27T14:10:12.602350+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 4)",
+    "correlation_id": "req-c121",
+    "trace_id": "tr-c121",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 3,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00006",
+    "ts": "2026-11-27T14:10:12.702350+00:00",
+    "service": "checkout-api",
+    "level": "ERROR",
+    "event": "http.503",
+    "message": "Reservation failed after retries; returning 503",
+    "correlation_id": "req-c121",
+    "trace_id": "tr-c121",
+    "attributes": {
+      "status": 503
+    }
+  },
+  {
+    "id": "lg_c_00007",
+    "ts": "2026-11-27T14:10:20.875947+00:00",
+    "service": "inventory-service",
+    "level": "ERROR",
+    "event": "db.lock_timeout",
+    "message": "lock_timeout (5000 ms) updating inventory_items for SKU-HOT-42",
+    "correlation_id": "req-c123",
+    "trace_id": "tr-c123",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "error_type": "lock_timeout"
+    }
+  },
+  {
+    "id": "lg_c_00008",
+    "ts": "2026-11-27T14:10:20.975947+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 2)",
+    "correlation_id": "req-c123",
+    "trace_id": "tr-c123",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 1,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00009",
+    "ts": "2026-11-27T14:10:21.075947+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 3)",
+    "correlation_id": "req-c123",
+    "trace_id": "tr-c123",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 2,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00010",
+    "ts": "2026-11-27T14:10:21.175947+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 4)",
+    "correlation_id": "req-c123",
+    "trace_id": "tr-c123",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 3,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00011",
+    "ts": "2026-11-27T14:10:21.275947+00:00",
+    "service": "checkout-api",
+    "level": "ERROR",
+    "event": "http.503",
+    "message": "Reservation failed after retries; returning 503",
+    "correlation_id": "req-c123",
+    "trace_id": "tr-c123",
+    "attributes": {
+      "status": 503
+    }
+  },
+  {
+    "id": "lg_c_00012",
+    "ts": "2026-11-27T14:10:37.805819+00:00",
+    "service": "inventory-service",
+    "level": "ERROR",
+    "event": "db.lock_timeout",
+    "message": "lock_timeout (5000 ms) updating inventory_items for SKU-HOT-42",
+    "correlation_id": "req-c126",
+    "trace_id": "tr-c126",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "error_type": "lock_timeout"
+    }
+  },
+  {
+    "id": "lg_c_00013",
+    "ts": "2026-11-27T14:10:37.905819+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 2)",
+    "correlation_id": "req-c126",
+    "trace_id": "tr-c126",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 1,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00014",
+    "ts": "2026-11-27T14:10:38.005819+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 3)",
+    "correlation_id": "req-c126",
+    "trace_id": "tr-c126",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 2,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00015",
+    "ts": "2026-11-27T14:10:38.105819+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 4)",
+    "correlation_id": "req-c126",
+    "trace_id": "tr-c126",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 3,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00016",
+    "ts": "2026-11-27T14:10:38.205819+00:00",
+    "service": "checkout-api",
+    "level": "ERROR",
+    "event": "http.503",
+    "message": "Reservation failed after retries; returning 503",
+    "correlation_id": "req-c126",
+    "trace_id": "tr-c126",
+    "attributes": {
+      "status": 503
+    }
+  },
+  {
+    "id": "lg_c_00017",
+    "ts": "2026-11-27T14:10:58.748783+00:00",
+    "service": "inventory-service",
+    "level": "ERROR",
+    "event": "db.lock_timeout",
+    "message": "lock_timeout (5000 ms) updating inventory_items for SKU-HOT-42",
+    "correlation_id": "req-c130",
+    "trace_id": "tr-c130",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "error_type": "lock_timeout"
+    }
+  },
+  {
+    "id": "lg_c_00018",
+    "ts": "2026-11-27T14:10:58.848783+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 2)",
+    "correlation_id": "req-c130",
+    "trace_id": "tr-c130",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 1,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00019",
+    "ts": "2026-11-27T14:10:58.948783+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 3)",
+    "correlation_id": "req-c130",
+    "trace_id": "tr-c130",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 2,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00020",
+    "ts": "2026-11-27T14:10:59.048783+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 4)",
+    "correlation_id": "req-c130",
+    "trace_id": "tr-c130",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 3,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00021",
+    "ts": "2026-11-27T14:10:59.148783+00:00",
+    "service": "checkout-api",
+    "level": "ERROR",
+    "event": "http.503",
+    "message": "Reservation failed after retries; returning 503",
+    "correlation_id": "req-c130",
+    "trace_id": "tr-c130",
+    "attributes": {
+      "status": 503
+    }
+  },
+  {
+    "id": "lg_c_00022",
+    "ts": "2026-11-27T14:11:09.352233+00:00",
+    "service": "inventory-service",
+    "level": "ERROR",
+    "event": "db.lock_timeout",
+    "message": "lock_timeout (5000 ms) updating inventory_items for SKU-HOT-42",
+    "correlation_id": "req-c132",
+    "trace_id": "tr-c132",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "error_type": "lock_timeout"
+    }
+  },
+  {
+    "id": "lg_c_00023",
+    "ts": "2026-11-27T14:11:09.452233+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 2)",
+    "correlation_id": "req-c132",
+    "trace_id": "tr-c132",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 1,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00024",
+    "ts": "2026-11-27T14:11:09.552233+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 3)",
+    "correlation_id": "req-c132",
+    "trace_id": "tr-c132",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 2,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00025",
+    "ts": "2026-11-27T14:11:09.652233+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 4)",
+    "correlation_id": "req-c132",
+    "trace_id": "tr-c132",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 3,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00026",
+    "ts": "2026-11-27T14:11:09.752233+00:00",
+    "service": "checkout-api",
+    "level": "ERROR",
+    "event": "http.503",
+    "message": "Reservation failed after retries; returning 503",
+    "correlation_id": "req-c132",
+    "trace_id": "tr-c132",
+    "attributes": {
+      "status": 503
+    }
+  },
+  {
+    "id": "lg_c_00027",
+    "ts": "2026-11-27T14:11:14.936906+00:00",
+    "service": "inventory-service",
+    "level": "ERROR",
+    "event": "db.lock_timeout",
+    "message": "lock_timeout (5000 ms) updating inventory_items for SKU-HOT-42",
+    "correlation_id": "req-c133",
+    "trace_id": "tr-c133",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "error_type": "lock_timeout"
+    }
+  },
+  {
+    "id": "lg_c_00028",
+    "ts": "2026-11-27T14:11:15.036906+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 2)",
+    "correlation_id": "req-c133",
+    "trace_id": "tr-c133",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 1,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00029",
+    "ts": "2026-11-27T14:11:15.136906+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 3)",
+    "correlation_id": "req-c133",
+    "trace_id": "tr-c133",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 2,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00030",
+    "ts": "2026-11-27T14:11:15.236906+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 4)",
+    "correlation_id": "req-c133",
+    "trace_id": "tr-c133",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 3,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00031",
+    "ts": "2026-11-27T14:11:15.336906+00:00",
+    "service": "checkout-api",
+    "level": "ERROR",
+    "event": "http.503",
+    "message": "Reservation failed after retries; returning 503",
+    "correlation_id": "req-c133",
+    "trace_id": "tr-c133",
+    "attributes": {
+      "status": 503
+    }
+  },
+  {
+    "id": "lg_c_00032",
+    "ts": "2026-11-27T14:11:21.270327+00:00",
+    "service": "inventory-service",
+    "level": "ERROR",
+    "event": "db.lock_timeout",
+    "message": "lock_timeout (5000 ms) updating inventory_items for SKU-HOT-42",
+    "correlation_id": "req-c134",
+    "trace_id": "tr-c134",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "error_type": "lock_timeout"
+    }
+  },
+  {
+    "id": "lg_c_00033",
+    "ts": "2026-11-27T14:11:21.370327+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 2)",
+    "correlation_id": "req-c134",
+    "trace_id": "tr-c134",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 1,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00034",
+    "ts": "2026-11-27T14:11:21.470327+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 3)",
+    "correlation_id": "req-c134",
+    "trace_id": "tr-c134",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 2,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00035",
+    "ts": "2026-11-27T14:11:21.570327+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 4)",
+    "correlation_id": "req-c134",
+    "trace_id": "tr-c134",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 3,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00036",
+    "ts": "2026-11-27T14:11:21.670327+00:00",
+    "service": "checkout-api",
+    "level": "ERROR",
+    "event": "http.503",
+    "message": "Reservation failed after retries; returning 503",
+    "correlation_id": "req-c134",
+    "trace_id": "tr-c134",
+    "attributes": {
+      "status": 503
+    }
+  },
+  {
+    "id": "lg_c_00037",
+    "ts": "2026-11-27T14:11:39.997291+00:00",
+    "service": "inventory-service",
+    "level": "ERROR",
+    "event": "db.lock_timeout",
+    "message": "lock_timeout (5000 ms) updating inventory_items for SKU-HOT-42",
+    "correlation_id": "req-c138",
+    "trace_id": "tr-c138",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "error_type": "lock_timeout"
+    }
+  },
+  {
+    "id": "lg_c_00038",
+    "ts": "2026-11-27T14:11:40.097291+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 2)",
+    "correlation_id": "req-c138",
+    "trace_id": "tr-c138",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 1,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00039",
+    "ts": "2026-11-27T14:11:40.197291+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 3)",
+    "correlation_id": "req-c138",
+    "trace_id": "tr-c138",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 2,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00040",
+    "ts": "2026-11-27T14:11:40.297291+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 4)",
+    "correlation_id": "req-c138",
+    "trace_id": "tr-c138",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 3,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00041",
+    "ts": "2026-11-27T14:11:40.397291+00:00",
+    "service": "checkout-api",
+    "level": "ERROR",
+    "event": "http.503",
+    "message": "Reservation failed after retries; returning 503",
+    "correlation_id": "req-c138",
+    "trace_id": "tr-c138",
+    "attributes": {
+      "status": 503
+    }
+  },
+  {
+    "id": "lg_c_00042",
+    "ts": "2026-11-27T14:11:52.830860+00:00",
+    "service": "inventory-service",
+    "level": "ERROR",
+    "event": "db.lock_timeout",
+    "message": "lock_timeout (5000 ms) updating inventory_items for SKU-HOT-42",
+    "correlation_id": "req-c140",
+    "trace_id": "tr-c140",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "error_type": "lock_timeout"
+    }
+  },
+  {
+    "id": "lg_c_00043",
+    "ts": "2026-11-27T14:11:52.930860+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 2)",
+    "correlation_id": "req-c140",
+    "trace_id": "tr-c140",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 1,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00044",
+    "ts": "2026-11-27T14:11:53.030860+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 3)",
+    "correlation_id": "req-c140",
+    "trace_id": "tr-c140",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 2,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00045",
+    "ts": "2026-11-27T14:11:53.130860+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 4)",
+    "correlation_id": "req-c140",
+    "trace_id": "tr-c140",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 3,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00046",
+    "ts": "2026-11-27T14:11:53.230860+00:00",
+    "service": "checkout-api",
+    "level": "ERROR",
+    "event": "http.503",
+    "message": "Reservation failed after retries; returning 503",
+    "correlation_id": "req-c140",
+    "trace_id": "tr-c140",
+    "attributes": {
+      "status": 503
+    }
+  },
+  {
+    "id": "lg_c_00047",
+    "ts": "2026-11-27T14:12:01.428017+00:00",
+    "service": "inventory-service",
+    "level": "ERROR",
+    "event": "db.lock_timeout",
+    "message": "lock_timeout (5000 ms) updating inventory_items for SKU-HOT-42",
+    "correlation_id": "req-c143",
+    "trace_id": "tr-c143",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "error_type": "lock_timeout"
+    }
+  },
+  {
+    "id": "lg_c_00048",
+    "ts": "2026-11-27T14:12:01.528017+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 2)",
+    "correlation_id": "req-c143",
+    "trace_id": "tr-c143",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 1,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00049",
+    "ts": "2026-11-27T14:12:01.628017+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 3)",
+    "correlation_id": "req-c143",
+    "trace_id": "tr-c143",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 2,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00050",
+    "ts": "2026-11-27T14:12:01.728017+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 4)",
+    "correlation_id": "req-c143",
+    "trace_id": "tr-c143",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 3,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00051",
+    "ts": "2026-11-27T14:12:01.828017+00:00",
+    "service": "checkout-api",
+    "level": "ERROR",
+    "event": "http.503",
+    "message": "Reservation failed after retries; returning 503",
+    "correlation_id": "req-c143",
+    "trace_id": "tr-c143",
+    "attributes": {
+      "status": 503
+    }
+  },
+  {
+    "id": "lg_c_00052",
+    "ts": "2026-11-27T14:12:11.345381+00:00",
+    "service": "inventory-service",
+    "level": "ERROR",
+    "event": "db.lock_timeout",
+    "message": "lock_timeout (5000 ms) updating inventory_items for SKU-HOT-42",
+    "correlation_id": "req-c145",
+    "trace_id": "tr-c145",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "error_type": "lock_timeout"
+    }
+  },
+  {
+    "id": "lg_c_00053",
+    "ts": "2026-11-27T14:12:11.445381+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 2)",
+    "correlation_id": "req-c145",
+    "trace_id": "tr-c145",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 1,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00054",
+    "ts": "2026-11-27T14:12:11.545381+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 3)",
+    "correlation_id": "req-c145",
+    "trace_id": "tr-c145",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 2,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00055",
+    "ts": "2026-11-27T14:12:11.645381+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 4)",
+    "correlation_id": "req-c145",
+    "trace_id": "tr-c145",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 3,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00056",
+    "ts": "2026-11-27T14:12:11.745381+00:00",
+    "service": "checkout-api",
+    "level": "ERROR",
+    "event": "http.503",
+    "message": "Reservation failed after retries; returning 503",
+    "correlation_id": "req-c145",
+    "trace_id": "tr-c145",
+    "attributes": {
+      "status": 503
+    }
+  },
+  {
+    "id": "lg_c_00057",
+    "ts": "2026-11-27T14:12:21.249352+00:00",
+    "service": "inventory-service",
+    "level": "ERROR",
+    "event": "db.lock_timeout",
+    "message": "lock_timeout (5000 ms) updating inventory_items for SKU-HOT-42",
+    "correlation_id": "req-c146",
+    "trace_id": "tr-c146",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "error_type": "lock_timeout"
+    }
+  },
+  {
+    "id": "lg_c_00058",
+    "ts": "2026-11-27T14:12:21.349352+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 2)",
+    "correlation_id": "req-c146",
+    "trace_id": "tr-c146",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 1,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00059",
+    "ts": "2026-11-27T14:12:21.449352+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 3)",
+    "correlation_id": "req-c146",
+    "trace_id": "tr-c146",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 2,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00060",
+    "ts": "2026-11-27T14:12:21.549352+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 4)",
+    "correlation_id": "req-c146",
+    "trace_id": "tr-c146",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 3,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00061",
+    "ts": "2026-11-27T14:12:21.649352+00:00",
+    "service": "checkout-api",
+    "level": "ERROR",
+    "event": "http.503",
+    "message": "Reservation failed after retries; returning 503",
+    "correlation_id": "req-c146",
+    "trace_id": "tr-c146",
+    "attributes": {
+      "status": 503
+    }
+  },
+  {
+    "id": "lg_c_00062",
+    "ts": "2026-11-27T14:12:23.751363+00:00",
+    "service": "inventory-service",
+    "level": "ERROR",
+    "event": "db.lock_timeout",
+    "message": "lock_timeout (5000 ms) updating inventory_items for SKU-HOT-42",
+    "correlation_id": "req-c147",
+    "trace_id": "tr-c147",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "error_type": "lock_timeout"
+    }
+  },
+  {
+    "id": "lg_c_00063",
+    "ts": "2026-11-27T14:12:23.851363+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 2)",
+    "correlation_id": "req-c147",
+    "trace_id": "tr-c147",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 1,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00064",
+    "ts": "2026-11-27T14:12:23.951363+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 3)",
+    "correlation_id": "req-c147",
+    "trace_id": "tr-c147",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 2,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00065",
+    "ts": "2026-11-27T14:12:24.051363+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 4)",
+    "correlation_id": "req-c147",
+    "trace_id": "tr-c147",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 3,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00066",
+    "ts": "2026-11-27T14:12:24.151363+00:00",
+    "service": "checkout-api",
+    "level": "ERROR",
+    "event": "http.503",
+    "message": "Reservation failed after retries; returning 503",
+    "correlation_id": "req-c147",
+    "trace_id": "tr-c147",
+    "attributes": {
+      "status": 503
+    }
+  },
+  {
+    "id": "lg_c_00067",
+    "ts": "2026-11-27T14:12:33.867019+00:00",
+    "service": "inventory-service",
+    "level": "ERROR",
+    "event": "db.lock_timeout",
+    "message": "lock_timeout (5000 ms) updating inventory_items for SKU-HOT-42",
+    "correlation_id": "req-c149",
+    "trace_id": "tr-c149",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "error_type": "lock_timeout"
+    }
+  },
+  {
+    "id": "lg_c_00068",
+    "ts": "2026-11-27T14:12:33.967019+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 2)",
+    "correlation_id": "req-c149",
+    "trace_id": "tr-c149",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 1,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00069",
+    "ts": "2026-11-27T14:12:34.067019+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 3)",
+    "correlation_id": "req-c149",
+    "trace_id": "tr-c149",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 2,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00070",
+    "ts": "2026-11-27T14:12:34.167019+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 4)",
+    "correlation_id": "req-c149",
+    "trace_id": "tr-c149",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 3,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00071",
+    "ts": "2026-11-27T14:12:34.267019+00:00",
+    "service": "checkout-api",
+    "level": "ERROR",
+    "event": "http.503",
+    "message": "Reservation failed after retries; returning 503",
+    "correlation_id": "req-c149",
+    "trace_id": "tr-c149",
+    "attributes": {
+      "status": 503
+    }
+  },
+  {
+    "id": "lg_c_00072",
+    "ts": "2026-11-27T14:12:37.196631+00:00",
+    "service": "inventory-service",
+    "level": "ERROR",
+    "event": "db.lock_timeout",
+    "message": "lock_timeout (5000 ms) updating inventory_items for SKU-HOT-42",
+    "correlation_id": "req-c150",
+    "trace_id": "tr-c150",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "error_type": "lock_timeout"
+    }
+  },
+  {
+    "id": "lg_c_00073",
+    "ts": "2026-11-27T14:12:37.296631+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 2)",
+    "correlation_id": "req-c150",
+    "trace_id": "tr-c150",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 1,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00074",
+    "ts": "2026-11-27T14:12:37.396631+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 3)",
+    "correlation_id": "req-c150",
+    "trace_id": "tr-c150",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 2,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00075",
+    "ts": "2026-11-27T14:12:37.496631+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 4)",
+    "correlation_id": "req-c150",
+    "trace_id": "tr-c150",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 3,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00076",
+    "ts": "2026-11-27T14:12:37.596631+00:00",
+    "service": "checkout-api",
+    "level": "ERROR",
+    "event": "http.503",
+    "message": "Reservation failed after retries; returning 503",
+    "correlation_id": "req-c150",
+    "trace_id": "tr-c150",
+    "attributes": {
+      "status": 503
+    }
+  },
+  {
+    "id": "lg_c_00077",
+    "ts": "2026-11-27T14:13:08.758493+00:00",
+    "service": "inventory-service",
+    "level": "ERROR",
+    "event": "db.lock_timeout",
+    "message": "lock_timeout (5000 ms) updating inventory_items for SKU-HOT-42",
+    "correlation_id": "req-c156",
+    "trace_id": "tr-c156",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "error_type": "lock_timeout"
+    }
+  },
+  {
+    "id": "lg_c_00078",
+    "ts": "2026-11-27T14:13:08.858493+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 2)",
+    "correlation_id": "req-c156",
+    "trace_id": "tr-c156",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 1,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00079",
+    "ts": "2026-11-27T14:13:08.958493+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 3)",
+    "correlation_id": "req-c156",
+    "trace_id": "tr-c156",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 2,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00080",
+    "ts": "2026-11-27T14:13:09.058493+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 4)",
+    "correlation_id": "req-c156",
+    "trace_id": "tr-c156",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 3,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00081",
+    "ts": "2026-11-27T14:13:09.158493+00:00",
+    "service": "checkout-api",
+    "level": "ERROR",
+    "event": "http.503",
+    "message": "Reservation failed after retries; returning 503",
+    "correlation_id": "req-c156",
+    "trace_id": "tr-c156",
+    "attributes": {
+      "status": 503
+    }
+  },
+  {
+    "id": "lg_c_00082",
+    "ts": "2026-11-27T14:13:16.226058+00:00",
+    "service": "inventory-service",
+    "level": "ERROR",
+    "event": "db.lock_timeout",
+    "message": "lock_timeout (5000 ms) updating inventory_items for SKU-HOT-42",
+    "correlation_id": "req-c157",
+    "trace_id": "tr-c157",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "error_type": "lock_timeout"
+    }
+  },
+  {
+    "id": "lg_c_00083",
+    "ts": "2026-11-27T14:13:16.326058+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 2)",
+    "correlation_id": "req-c157",
+    "trace_id": "tr-c157",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 1,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00084",
+    "ts": "2026-11-27T14:13:16.426058+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 3)",
+    "correlation_id": "req-c157",
+    "trace_id": "tr-c157",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 2,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00085",
+    "ts": "2026-11-27T14:13:16.526058+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 4)",
+    "correlation_id": "req-c157",
+    "trace_id": "tr-c157",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 3,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00086",
+    "ts": "2026-11-27T14:13:16.626058+00:00",
+    "service": "checkout-api",
+    "level": "ERROR",
+    "event": "http.503",
+    "message": "Reservation failed after retries; returning 503",
+    "correlation_id": "req-c157",
+    "trace_id": "tr-c157",
+    "attributes": {
+      "status": 503
+    }
+  },
+  {
+    "id": "lg_c_00087",
+    "ts": "2026-11-27T14:13:17.210414+00:00",
+    "service": "inventory-service",
+    "level": "ERROR",
+    "event": "db.lock_timeout",
+    "message": "lock_timeout (5000 ms) updating inventory_items for SKU-HOT-42",
+    "correlation_id": "req-c158",
+    "trace_id": "tr-c158",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "error_type": "lock_timeout"
+    }
+  },
+  {
+    "id": "lg_c_00088",
+    "ts": "2026-11-27T14:13:17.310414+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 2)",
+    "correlation_id": "req-c158",
+    "trace_id": "tr-c158",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 1,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00089",
+    "ts": "2026-11-27T14:13:17.410414+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 3)",
+    "correlation_id": "req-c158",
+    "trace_id": "tr-c158",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 2,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00090",
+    "ts": "2026-11-27T14:13:17.510414+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 4)",
+    "correlation_id": "req-c158",
+    "trace_id": "tr-c158",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 3,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00091",
+    "ts": "2026-11-27T14:13:17.610414+00:00",
+    "service": "checkout-api",
+    "level": "ERROR",
+    "event": "http.503",
+    "message": "Reservation failed after retries; returning 503",
+    "correlation_id": "req-c158",
+    "trace_id": "tr-c158",
+    "attributes": {
+      "status": 503
+    }
+  },
+  {
+    "id": "lg_c_00092",
+    "ts": "2026-11-27T14:13:23.782346+00:00",
+    "service": "inventory-service",
+    "level": "ERROR",
+    "event": "db.lock_timeout",
+    "message": "lock_timeout (5000 ms) updating inventory_items for SKU-HOT-42",
+    "correlation_id": "req-c159",
+    "trace_id": "tr-c159",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "error_type": "lock_timeout"
+    }
+  },
+  {
+    "id": "lg_c_00093",
+    "ts": "2026-11-27T14:13:23.882346+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 2)",
+    "correlation_id": "req-c159",
+    "trace_id": "tr-c159",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 1,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00094",
+    "ts": "2026-11-27T14:13:23.982346+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 3)",
+    "correlation_id": "req-c159",
+    "trace_id": "tr-c159",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 2,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00095",
+    "ts": "2026-11-27T14:13:24.082346+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 4)",
+    "correlation_id": "req-c159",
+    "trace_id": "tr-c159",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 3,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00096",
+    "ts": "2026-11-27T14:13:24.182346+00:00",
+    "service": "checkout-api",
+    "level": "ERROR",
+    "event": "http.503",
+    "message": "Reservation failed after retries; returning 503",
+    "correlation_id": "req-c159",
+    "trace_id": "tr-c159",
+    "attributes": {
+      "status": 503
+    }
+  },
+  {
+    "id": "lg_c_00097",
+    "ts": "2026-11-27T14:13:35.462205+00:00",
+    "service": "inventory-service",
+    "level": "ERROR",
+    "event": "db.lock_timeout",
+    "message": "lock_timeout (5000 ms) updating inventory_items for SKU-HOT-42",
+    "correlation_id": "req-c161",
+    "trace_id": "tr-c161",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "error_type": "lock_timeout"
+    }
+  },
+  {
+    "id": "lg_c_00098",
+    "ts": "2026-11-27T14:13:35.562205+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 2)",
+    "correlation_id": "req-c161",
+    "trace_id": "tr-c161",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 1,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00099",
+    "ts": "2026-11-27T14:13:35.662205+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 3)",
+    "correlation_id": "req-c161",
+    "trace_id": "tr-c161",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 2,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00100",
+    "ts": "2026-11-27T14:13:35.762205+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 4)",
+    "correlation_id": "req-c161",
+    "trace_id": "tr-c161",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 3,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00101",
+    "ts": "2026-11-27T14:13:35.862205+00:00",
+    "service": "checkout-api",
+    "level": "ERROR",
+    "event": "http.503",
+    "message": "Reservation failed after retries; returning 503",
+    "correlation_id": "req-c161",
+    "trace_id": "tr-c161",
+    "attributes": {
+      "status": 503
+    }
+  },
+  {
+    "id": "lg_c_00102",
+    "ts": "2026-11-27T14:13:47.028373+00:00",
+    "service": "inventory-service",
+    "level": "ERROR",
+    "event": "db.lock_timeout",
+    "message": "lock_timeout (5000 ms) updating inventory_items for SKU-HOT-42",
+    "correlation_id": "req-c164",
+    "trace_id": "tr-c164",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "error_type": "lock_timeout"
+    }
+  },
+  {
+    "id": "lg_c_00103",
+    "ts": "2026-11-27T14:13:47.128373+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 2)",
+    "correlation_id": "req-c164",
+    "trace_id": "tr-c164",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 1,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00104",
+    "ts": "2026-11-27T14:13:47.228373+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 3)",
+    "correlation_id": "req-c164",
+    "trace_id": "tr-c164",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 2,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00105",
+    "ts": "2026-11-27T14:13:47.328373+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 4)",
+    "correlation_id": "req-c164",
+    "trace_id": "tr-c164",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 3,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00106",
+    "ts": "2026-11-27T14:13:47.428373+00:00",
+    "service": "checkout-api",
+    "level": "ERROR",
+    "event": "http.503",
+    "message": "Reservation failed after retries; returning 503",
+    "correlation_id": "req-c164",
+    "trace_id": "tr-c164",
+    "attributes": {
+      "status": 503
+    }
+  },
+  {
+    "id": "lg_c_00107",
+    "ts": "2026-11-27T14:13:57.507600+00:00",
+    "service": "inventory-service",
+    "level": "ERROR",
+    "event": "db.lock_timeout",
+    "message": "lock_timeout (5000 ms) updating inventory_items for SKU-HOT-42",
+    "correlation_id": "req-c166",
+    "trace_id": "tr-c166",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "error_type": "lock_timeout"
+    }
+  },
+  {
+    "id": "lg_c_00108",
+    "ts": "2026-11-27T14:13:57.607600+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 2)",
+    "correlation_id": "req-c166",
+    "trace_id": "tr-c166",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 1,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00109",
+    "ts": "2026-11-27T14:13:57.707600+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 3)",
+    "correlation_id": "req-c166",
+    "trace_id": "tr-c166",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 2,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00110",
+    "ts": "2026-11-27T14:13:57.807600+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 4)",
+    "correlation_id": "req-c166",
+    "trace_id": "tr-c166",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 3,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00111",
+    "ts": "2026-11-27T14:13:57.907600+00:00",
+    "service": "checkout-api",
+    "level": "ERROR",
+    "event": "http.503",
+    "message": "Reservation failed after retries; returning 503",
+    "correlation_id": "req-c166",
+    "trace_id": "tr-c166",
+    "attributes": {
+      "status": 503
+    }
+  },
+  {
+    "id": "lg_c_00112",
+    "ts": "2026-11-27T14:14:02.256043+00:00",
+    "service": "inventory-service",
+    "level": "ERROR",
+    "event": "db.lock_timeout",
+    "message": "lock_timeout (5000 ms) updating inventory_items for SKU-HOT-42",
+    "correlation_id": "req-c167",
+    "trace_id": "tr-c167",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "error_type": "lock_timeout"
+    }
+  },
+  {
+    "id": "lg_c_00113",
+    "ts": "2026-11-27T14:14:02.356043+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 2)",
+    "correlation_id": "req-c167",
+    "trace_id": "tr-c167",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 1,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00114",
+    "ts": "2026-11-27T14:14:02.456043+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 3)",
+    "correlation_id": "req-c167",
+    "trace_id": "tr-c167",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 2,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00115",
+    "ts": "2026-11-27T14:14:02.556043+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 4)",
+    "correlation_id": "req-c167",
+    "trace_id": "tr-c167",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 3,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00116",
+    "ts": "2026-11-27T14:14:02.656043+00:00",
+    "service": "checkout-api",
+    "level": "ERROR",
+    "event": "http.503",
+    "message": "Reservation failed after retries; returning 503",
+    "correlation_id": "req-c167",
+    "trace_id": "tr-c167",
+    "attributes": {
+      "status": 503
+    }
+  },
+  {
+    "id": "lg_c_00117",
+    "ts": "2026-11-27T14:14:09.348391+00:00",
+    "service": "inventory-service",
+    "level": "ERROR",
+    "event": "db.lock_timeout",
+    "message": "lock_timeout (5000 ms) updating inventory_items for SKU-HOT-42",
+    "correlation_id": "req-c168",
+    "trace_id": "tr-c168",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "error_type": "lock_timeout"
+    }
+  },
+  {
+    "id": "lg_c_00118",
+    "ts": "2026-11-27T14:14:09.448391+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 2)",
+    "correlation_id": "req-c168",
+    "trace_id": "tr-c168",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 1,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00119",
+    "ts": "2026-11-27T14:14:09.548391+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 3)",
+    "correlation_id": "req-c168",
+    "trace_id": "tr-c168",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 2,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00120",
+    "ts": "2026-11-27T14:14:09.648391+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 4)",
+    "correlation_id": "req-c168",
+    "trace_id": "tr-c168",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 3,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00121",
+    "ts": "2026-11-27T14:14:09.748391+00:00",
+    "service": "checkout-api",
+    "level": "ERROR",
+    "event": "http.503",
+    "message": "Reservation failed after retries; returning 503",
+    "correlation_id": "req-c168",
+    "trace_id": "tr-c168",
+    "attributes": {
+      "status": 503
+    }
+  },
+  {
+    "id": "lg_c_00122",
+    "ts": "2026-11-27T14:14:14.009484+00:00",
+    "service": "inventory-service",
+    "level": "ERROR",
+    "event": "db.lock_timeout",
+    "message": "lock_timeout (5000 ms) updating inventory_items for SKU-HOT-42",
+    "correlation_id": "req-c169",
+    "trace_id": "tr-c169",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "error_type": "lock_timeout"
+    }
+  },
+  {
+    "id": "lg_c_00123",
+    "ts": "2026-11-27T14:14:14.109484+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 2)",
+    "correlation_id": "req-c169",
+    "trace_id": "tr-c169",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 1,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00124",
+    "ts": "2026-11-27T14:14:14.209484+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 3)",
+    "correlation_id": "req-c169",
+    "trace_id": "tr-c169",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 2,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00125",
+    "ts": "2026-11-27T14:14:14.309484+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 4)",
+    "correlation_id": "req-c169",
+    "trace_id": "tr-c169",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 3,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00126",
+    "ts": "2026-11-27T14:14:14.409484+00:00",
+    "service": "checkout-api",
+    "level": "ERROR",
+    "event": "http.503",
+    "message": "Reservation failed after retries; returning 503",
+    "correlation_id": "req-c169",
+    "trace_id": "tr-c169",
+    "attributes": {
+      "status": 503
+    }
+  },
+  {
+    "id": "lg_c_00127",
+    "ts": "2026-11-27T14:14:20.552442+00:00",
+    "service": "inventory-service",
+    "level": "ERROR",
+    "event": "db.lock_timeout",
+    "message": "lock_timeout (5000 ms) updating inventory_items for SKU-HOT-42",
+    "correlation_id": "req-c171",
+    "trace_id": "tr-c171",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "error_type": "lock_timeout"
+    }
+  },
+  {
+    "id": "lg_c_00128",
+    "ts": "2026-11-27T14:14:20.652442+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 2)",
+    "correlation_id": "req-c171",
+    "trace_id": "tr-c171",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 1,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00129",
+    "ts": "2026-11-27T14:14:20.752442+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 3)",
+    "correlation_id": "req-c171",
+    "trace_id": "tr-c171",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 2,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00130",
+    "ts": "2026-11-27T14:14:20.852442+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 4)",
+    "correlation_id": "req-c171",
+    "trace_id": "tr-c171",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 3,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00131",
+    "ts": "2026-11-27T14:14:20.952442+00:00",
+    "service": "checkout-api",
+    "level": "ERROR",
+    "event": "http.503",
+    "message": "Reservation failed after retries; returning 503",
+    "correlation_id": "req-c171",
+    "trace_id": "tr-c171",
+    "attributes": {
+      "status": 503
+    }
+  },
+  {
+    "id": "lg_c_00132",
+    "ts": "2026-11-27T14:14:30.851511+00:00",
+    "service": "inventory-service",
+    "level": "ERROR",
+    "event": "db.lock_timeout",
+    "message": "lock_timeout (5000 ms) updating inventory_items for SKU-HOT-42",
+    "correlation_id": "req-c172",
+    "trace_id": "tr-c172",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "error_type": "lock_timeout"
+    }
+  },
+  {
+    "id": "lg_c_00133",
+    "ts": "2026-11-27T14:14:30.951511+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 2)",
+    "correlation_id": "req-c172",
+    "trace_id": "tr-c172",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 1,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00134",
+    "ts": "2026-11-27T14:14:31.051511+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 3)",
+    "correlation_id": "req-c172",
+    "trace_id": "tr-c172",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 2,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00135",
+    "ts": "2026-11-27T14:14:31.151511+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 4)",
+    "correlation_id": "req-c172",
+    "trace_id": "tr-c172",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 3,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00136",
+    "ts": "2026-11-27T14:14:31.251511+00:00",
+    "service": "checkout-api",
+    "level": "ERROR",
+    "event": "http.503",
+    "message": "Reservation failed after retries; returning 503",
+    "correlation_id": "req-c172",
+    "trace_id": "tr-c172",
+    "attributes": {
+      "status": 503
+    }
+  },
+  {
+    "id": "lg_c_00137",
+    "ts": "2026-11-27T14:14:31.296436+00:00",
+    "service": "inventory-service",
+    "level": "ERROR",
+    "event": "db.lock_timeout",
+    "message": "lock_timeout (5000 ms) updating inventory_items for SKU-HOT-42",
+    "correlation_id": "req-c173",
+    "trace_id": "tr-c173",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "error_type": "lock_timeout"
+    }
+  },
+  {
+    "id": "lg_c_00138",
+    "ts": "2026-11-27T14:14:31.396436+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 2)",
+    "correlation_id": "req-c173",
+    "trace_id": "tr-c173",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 1,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00139",
+    "ts": "2026-11-27T14:14:31.496436+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 3)",
+    "correlation_id": "req-c173",
+    "trace_id": "tr-c173",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 2,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00140",
+    "ts": "2026-11-27T14:14:31.596436+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 4)",
+    "correlation_id": "req-c173",
+    "trace_id": "tr-c173",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 3,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00141",
+    "ts": "2026-11-27T14:14:31.696436+00:00",
+    "service": "checkout-api",
+    "level": "ERROR",
+    "event": "http.503",
+    "message": "Reservation failed after retries; returning 503",
+    "correlation_id": "req-c173",
+    "trace_id": "tr-c173",
+    "attributes": {
+      "status": 503
+    }
+  },
+  {
+    "id": "lg_c_00142",
+    "ts": "2026-11-27T14:14:46.324582+00:00",
+    "service": "inventory-service",
+    "level": "ERROR",
+    "event": "db.lock_timeout",
+    "message": "lock_timeout (5000 ms) updating inventory_items for SKU-HOT-42",
+    "correlation_id": "req-c175",
+    "trace_id": "tr-c175",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "error_type": "lock_timeout"
+    }
+  },
+  {
+    "id": "lg_c_00143",
+    "ts": "2026-11-27T14:14:46.424582+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 2)",
+    "correlation_id": "req-c175",
+    "trace_id": "tr-c175",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 1,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00144",
+    "ts": "2026-11-27T14:14:46.524582+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 3)",
+    "correlation_id": "req-c175",
+    "trace_id": "tr-c175",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 2,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00145",
+    "ts": "2026-11-27T14:14:46.624582+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 4)",
+    "correlation_id": "req-c175",
+    "trace_id": "tr-c175",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 3,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00146",
+    "ts": "2026-11-27T14:14:46.724582+00:00",
+    "service": "checkout-api",
+    "level": "ERROR",
+    "event": "http.503",
+    "message": "Reservation failed after retries; returning 503",
+    "correlation_id": "req-c175",
+    "trace_id": "tr-c175",
+    "attributes": {
+      "status": 503
+    }
+  },
+  {
+    "id": "lg_c_00147",
+    "ts": "2026-11-27T14:14:55.093865+00:00",
+    "service": "inventory-service",
+    "level": "ERROR",
+    "event": "db.lock_timeout",
+    "message": "lock_timeout (5000 ms) updating inventory_items for SKU-HOT-42",
+    "correlation_id": "req-c177",
+    "trace_id": "tr-c177",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "error_type": "lock_timeout"
+    }
+  },
+  {
+    "id": "lg_c_00148",
+    "ts": "2026-11-27T14:14:55.193865+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 2)",
+    "correlation_id": "req-c177",
+    "trace_id": "tr-c177",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 1,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00149",
+    "ts": "2026-11-27T14:14:55.293865+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 3)",
+    "correlation_id": "req-c177",
+    "trace_id": "tr-c177",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 2,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00150",
+    "ts": "2026-11-27T14:14:55.393865+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 4)",
+    "correlation_id": "req-c177",
+    "trace_id": "tr-c177",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 3,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00151",
+    "ts": "2026-11-27T14:14:55.493865+00:00",
+    "service": "checkout-api",
+    "level": "ERROR",
+    "event": "http.503",
+    "message": "Reservation failed after retries; returning 503",
+    "correlation_id": "req-c177",
+    "trace_id": "tr-c177",
+    "attributes": {
+      "status": 503
+    }
+  },
+  {
+    "id": "lg_c_00152",
+    "ts": "2026-11-27T14:15:15.094794+00:00",
+    "service": "inventory-service",
+    "level": "ERROR",
+    "event": "db.lock_timeout",
+    "message": "lock_timeout (5000 ms) updating inventory_items for SKU-HOT-42",
+    "correlation_id": "req-c181",
+    "trace_id": "tr-c181",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "error_type": "lock_timeout"
+    }
+  },
+  {
+    "id": "lg_c_00153",
+    "ts": "2026-11-27T14:15:15.194794+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 2)",
+    "correlation_id": "req-c181",
+    "trace_id": "tr-c181",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 1,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00154",
+    "ts": "2026-11-27T14:15:15.294794+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 3)",
+    "correlation_id": "req-c181",
+    "trace_id": "tr-c181",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 2,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00155",
+    "ts": "2026-11-27T14:15:15.394794+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 4)",
+    "correlation_id": "req-c181",
+    "trace_id": "tr-c181",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 3,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00156",
+    "ts": "2026-11-27T14:15:15.494794+00:00",
+    "service": "checkout-api",
+    "level": "ERROR",
+    "event": "http.503",
+    "message": "Reservation failed after retries; returning 503",
+    "correlation_id": "req-c181",
+    "trace_id": "tr-c181",
+    "attributes": {
+      "status": 503
+    }
+  },
+  {
+    "id": "lg_c_00157",
+    "ts": "2026-11-27T14:15:35.887985+00:00",
+    "service": "inventory-service",
+    "level": "ERROR",
+    "event": "db.lock_timeout",
+    "message": "lock_timeout (5000 ms) updating inventory_items for SKU-HOT-42",
+    "correlation_id": "req-c185",
+    "trace_id": "tr-c185",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "error_type": "lock_timeout"
+    }
+  },
+  {
+    "id": "lg_c_00158",
+    "ts": "2026-11-27T14:15:35.987985+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 2)",
+    "correlation_id": "req-c185",
+    "trace_id": "tr-c185",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 1,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00159",
+    "ts": "2026-11-27T14:15:36.087985+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 3)",
+    "correlation_id": "req-c185",
+    "trace_id": "tr-c185",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 2,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00160",
+    "ts": "2026-11-27T14:15:36.187985+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 4)",
+    "correlation_id": "req-c185",
+    "trace_id": "tr-c185",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 3,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00161",
+    "ts": "2026-11-27T14:15:36.287985+00:00",
+    "service": "checkout-api",
+    "level": "ERROR",
+    "event": "http.503",
+    "message": "Reservation failed after retries; returning 503",
+    "correlation_id": "req-c185",
+    "trace_id": "tr-c185",
+    "attributes": {
+      "status": 503
+    }
+  },
+  {
+    "id": "lg_c_00162",
+    "ts": "2026-11-27T14:15:44.499613+00:00",
+    "service": "inventory-service",
+    "level": "ERROR",
+    "event": "db.lock_timeout",
+    "message": "lock_timeout (5000 ms) updating inventory_items for SKU-HOT-42",
+    "correlation_id": "req-c187",
+    "trace_id": "tr-c187",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "error_type": "lock_timeout"
+    }
+  },
+  {
+    "id": "lg_c_00163",
+    "ts": "2026-11-27T14:15:44.599613+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 2)",
+    "correlation_id": "req-c187",
+    "trace_id": "tr-c187",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 1,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00164",
+    "ts": "2026-11-27T14:15:44.699613+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 3)",
+    "correlation_id": "req-c187",
+    "trace_id": "tr-c187",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 2,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00165",
+    "ts": "2026-11-27T14:15:44.799613+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 4)",
+    "correlation_id": "req-c187",
+    "trace_id": "tr-c187",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 3,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00166",
+    "ts": "2026-11-27T14:15:44.899613+00:00",
+    "service": "checkout-api",
+    "level": "ERROR",
+    "event": "http.503",
+    "message": "Reservation failed after retries; returning 503",
+    "correlation_id": "req-c187",
+    "trace_id": "tr-c187",
+    "attributes": {
+      "status": 503
+    }
+  },
+  {
+    "id": "lg_c_00167",
+    "ts": "2026-11-27T14:16:10.845679+00:00",
+    "service": "inventory-service",
+    "level": "ERROR",
+    "event": "db.lock_timeout",
+    "message": "lock_timeout (5000 ms) updating inventory_items for SKU-HOT-42",
+    "correlation_id": "req-c192",
+    "trace_id": "tr-c192",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "error_type": "lock_timeout"
+    }
+  },
+  {
+    "id": "lg_c_00168",
+    "ts": "2026-11-27T14:16:10.945679+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 2)",
+    "correlation_id": "req-c192",
+    "trace_id": "tr-c192",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 1,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00169",
+    "ts": "2026-11-27T14:16:11.045679+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 3)",
+    "correlation_id": "req-c192",
+    "trace_id": "tr-c192",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 2,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00170",
+    "ts": "2026-11-27T14:16:11.145679+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 4)",
+    "correlation_id": "req-c192",
+    "trace_id": "tr-c192",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 3,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00171",
+    "ts": "2026-11-27T14:16:11.245679+00:00",
+    "service": "checkout-api",
+    "level": "ERROR",
+    "event": "http.503",
+    "message": "Reservation failed after retries; returning 503",
+    "correlation_id": "req-c192",
+    "trace_id": "tr-c192",
+    "attributes": {
+      "status": 503
+    }
+  },
+  {
+    "id": "lg_c_00172",
+    "ts": "2026-11-27T14:16:24.353625+00:00",
+    "service": "inventory-service",
+    "level": "ERROR",
+    "event": "db.lock_timeout",
+    "message": "lock_timeout (5000 ms) updating inventory_items for SKU-HOT-42",
+    "correlation_id": "req-c195",
+    "trace_id": "tr-c195",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "error_type": "lock_timeout"
+    }
+  },
+  {
+    "id": "lg_c_00173",
+    "ts": "2026-11-27T14:16:24.453625+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 2)",
+    "correlation_id": "req-c195",
+    "trace_id": "tr-c195",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 1,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00174",
+    "ts": "2026-11-27T14:16:24.553625+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 3)",
+    "correlation_id": "req-c195",
+    "trace_id": "tr-c195",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 2,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00175",
+    "ts": "2026-11-27T14:16:24.653625+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 4)",
+    "correlation_id": "req-c195",
+    "trace_id": "tr-c195",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 3,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00176",
+    "ts": "2026-11-27T14:16:24.753625+00:00",
+    "service": "checkout-api",
+    "level": "ERROR",
+    "event": "http.503",
+    "message": "Reservation failed after retries; returning 503",
+    "correlation_id": "req-c195",
+    "trace_id": "tr-c195",
+    "attributes": {
+      "status": 503
+    }
+  },
+  {
+    "id": "lg_c_00177",
+    "ts": "2026-11-27T14:16:35.566864+00:00",
+    "service": "inventory-service",
+    "level": "ERROR",
+    "event": "db.lock_timeout",
+    "message": "lock_timeout (5000 ms) updating inventory_items for SKU-HOT-42",
+    "correlation_id": "req-c197",
+    "trace_id": "tr-c197",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "error_type": "lock_timeout"
+    }
+  },
+  {
+    "id": "lg_c_00178",
+    "ts": "2026-11-27T14:16:35.666864+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 2)",
+    "correlation_id": "req-c197",
+    "trace_id": "tr-c197",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 1,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00179",
+    "ts": "2026-11-27T14:16:35.766864+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 3)",
+    "correlation_id": "req-c197",
+    "trace_id": "tr-c197",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 2,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00180",
+    "ts": "2026-11-27T14:16:35.866864+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 4)",
+    "correlation_id": "req-c197",
+    "trace_id": "tr-c197",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 3,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00181",
+    "ts": "2026-11-27T14:16:35.966864+00:00",
+    "service": "checkout-api",
+    "level": "ERROR",
+    "event": "http.503",
+    "message": "Reservation failed after retries; returning 503",
+    "correlation_id": "req-c197",
+    "trace_id": "tr-c197",
+    "attributes": {
+      "status": 503
+    }
+  },
+  {
+    "id": "lg_c_00182",
+    "ts": "2026-11-27T14:16:39.835300+00:00",
+    "service": "inventory-service",
+    "level": "ERROR",
+    "event": "db.lock_timeout",
+    "message": "lock_timeout (5000 ms) updating inventory_items for SKU-HOT-42",
+    "correlation_id": "req-c198",
+    "trace_id": "tr-c198",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "error_type": "lock_timeout"
+    }
+  },
+  {
+    "id": "lg_c_00183",
+    "ts": "2026-11-27T14:16:39.935300+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 2)",
+    "correlation_id": "req-c198",
+    "trace_id": "tr-c198",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 1,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00184",
+    "ts": "2026-11-27T14:16:40.035300+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 3)",
+    "correlation_id": "req-c198",
+    "trace_id": "tr-c198",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 2,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00185",
+    "ts": "2026-11-27T14:16:40.135300+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 4)",
+    "correlation_id": "req-c198",
+    "trace_id": "tr-c198",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 3,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00186",
+    "ts": "2026-11-27T14:16:40.235300+00:00",
+    "service": "checkout-api",
+    "level": "ERROR",
+    "event": "http.503",
+    "message": "Reservation failed after retries; returning 503",
+    "correlation_id": "req-c198",
+    "trace_id": "tr-c198",
+    "attributes": {
+      "status": 503
+    }
+  },
+  {
+    "id": "lg_c_00187",
+    "ts": "2026-11-27T14:16:51.168648+00:00",
+    "service": "inventory-service",
+    "level": "ERROR",
+    "event": "db.lock_timeout",
+    "message": "lock_timeout (5000 ms) updating inventory_items for SKU-HOT-42",
+    "correlation_id": "req-c200",
+    "trace_id": "tr-c200",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "error_type": "lock_timeout"
+    }
+  },
+  {
+    "id": "lg_c_00188",
+    "ts": "2026-11-27T14:16:51.268648+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 2)",
+    "correlation_id": "req-c200",
+    "trace_id": "tr-c200",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 1,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00189",
+    "ts": "2026-11-27T14:16:51.368648+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 3)",
+    "correlation_id": "req-c200",
+    "trace_id": "tr-c200",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 2,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00190",
+    "ts": "2026-11-27T14:16:51.468648+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 4)",
+    "correlation_id": "req-c200",
+    "trace_id": "tr-c200",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 3,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00191",
+    "ts": "2026-11-27T14:16:51.568648+00:00",
+    "service": "checkout-api",
+    "level": "ERROR",
+    "event": "http.503",
+    "message": "Reservation failed after retries; returning 503",
+    "correlation_id": "req-c200",
+    "trace_id": "tr-c200",
+    "attributes": {
+      "status": 503
+    }
+  },
+  {
+    "id": "lg_c_00192",
+    "ts": "2026-11-27T14:16:52.932868+00:00",
+    "service": "inventory-service",
+    "level": "ERROR",
+    "event": "db.lock_timeout",
+    "message": "lock_timeout (5000 ms) updating inventory_items for SKU-HOT-42",
+    "correlation_id": "req-c201",
+    "trace_id": "tr-c201",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "error_type": "lock_timeout"
+    }
+  },
+  {
+    "id": "lg_c_00193",
+    "ts": "2026-11-27T14:16:53.032868+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 2)",
+    "correlation_id": "req-c201",
+    "trace_id": "tr-c201",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 1,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00194",
+    "ts": "2026-11-27T14:16:53.132868+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 3)",
+    "correlation_id": "req-c201",
+    "trace_id": "tr-c201",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 2,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00195",
+    "ts": "2026-11-27T14:16:53.232868+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 4)",
+    "correlation_id": "req-c201",
+    "trace_id": "tr-c201",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 3,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00196",
+    "ts": "2026-11-27T14:16:53.332868+00:00",
+    "service": "checkout-api",
+    "level": "ERROR",
+    "event": "http.503",
+    "message": "Reservation failed after retries; returning 503",
+    "correlation_id": "req-c201",
+    "trace_id": "tr-c201",
+    "attributes": {
+      "status": 503
+    }
+  },
+  {
+    "id": "lg_c_00197",
+    "ts": "2026-11-27T14:17:04.710729+00:00",
+    "service": "inventory-service",
+    "level": "ERROR",
+    "event": "db.lock_timeout",
+    "message": "lock_timeout (5000 ms) updating inventory_items for SKU-HOT-42",
+    "correlation_id": "req-c203",
+    "trace_id": "tr-c203",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "error_type": "lock_timeout"
+    }
+  },
+  {
+    "id": "lg_c_00198",
+    "ts": "2026-11-27T14:17:04.810729+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 2)",
+    "correlation_id": "req-c203",
+    "trace_id": "tr-c203",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 1,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00199",
+    "ts": "2026-11-27T14:17:04.910729+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 3)",
+    "correlation_id": "req-c203",
+    "trace_id": "tr-c203",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 2,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00200",
+    "ts": "2026-11-27T14:17:05.010729+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 4)",
+    "correlation_id": "req-c203",
+    "trace_id": "tr-c203",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 3,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00201",
+    "ts": "2026-11-27T14:17:05.110729+00:00",
+    "service": "checkout-api",
+    "level": "ERROR",
+    "event": "http.503",
+    "message": "Reservation failed after retries; returning 503",
+    "correlation_id": "req-c203",
+    "trace_id": "tr-c203",
+    "attributes": {
+      "status": 503
+    }
+  },
+  {
+    "id": "lg_c_00202",
+    "ts": "2026-11-27T14:17:11.753530+00:00",
+    "service": "inventory-service",
+    "level": "ERROR",
+    "event": "db.lock_timeout",
+    "message": "lock_timeout (5000 ms) updating inventory_items for SKU-HOT-42",
+    "correlation_id": "req-c204",
+    "trace_id": "tr-c204",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "error_type": "lock_timeout"
+    }
+  },
+  {
+    "id": "lg_c_00203",
+    "ts": "2026-11-27T14:17:11.853530+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 2)",
+    "correlation_id": "req-c204",
+    "trace_id": "tr-c204",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 1,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00204",
+    "ts": "2026-11-27T14:17:11.953530+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 3)",
+    "correlation_id": "req-c204",
+    "trace_id": "tr-c204",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 2,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00205",
+    "ts": "2026-11-27T14:17:12.053530+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 4)",
+    "correlation_id": "req-c204",
+    "trace_id": "tr-c204",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 3,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00206",
+    "ts": "2026-11-27T14:17:12.153530+00:00",
+    "service": "checkout-api",
+    "level": "ERROR",
+    "event": "http.503",
+    "message": "Reservation failed after retries; returning 503",
+    "correlation_id": "req-c204",
+    "trace_id": "tr-c204",
+    "attributes": {
+      "status": 503
+    }
+  },
+  {
+    "id": "lg_c_00207",
+    "ts": "2026-11-27T14:17:14.365359+00:00",
+    "service": "inventory-service",
+    "level": "ERROR",
+    "event": "db.lock_timeout",
+    "message": "lock_timeout (5000 ms) updating inventory_items for SKU-HOT-42",
+    "correlation_id": "req-c205",
+    "trace_id": "tr-c205",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "error_type": "lock_timeout"
+    }
+  },
+  {
+    "id": "lg_c_00208",
+    "ts": "2026-11-27T14:17:14.465359+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 2)",
+    "correlation_id": "req-c205",
+    "trace_id": "tr-c205",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 1,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00209",
+    "ts": "2026-11-27T14:17:14.565359+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 3)",
+    "correlation_id": "req-c205",
+    "trace_id": "tr-c205",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 2,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00210",
+    "ts": "2026-11-27T14:17:14.665359+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 4)",
+    "correlation_id": "req-c205",
+    "trace_id": "tr-c205",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 3,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00211",
+    "ts": "2026-11-27T14:17:14.765359+00:00",
+    "service": "checkout-api",
+    "level": "ERROR",
+    "event": "http.503",
+    "message": "Reservation failed after retries; returning 503",
+    "correlation_id": "req-c205",
+    "trace_id": "tr-c205",
+    "attributes": {
+      "status": 503
+    }
+  },
+  {
+    "id": "lg_c_00212",
+    "ts": "2026-11-27T14:17:22.576349+00:00",
+    "service": "inventory-service",
+    "level": "ERROR",
+    "event": "db.lock_timeout",
+    "message": "lock_timeout (5000 ms) updating inventory_items for SKU-HOT-42",
+    "correlation_id": "req-c207",
+    "trace_id": "tr-c207",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "error_type": "lock_timeout"
+    }
+  },
+  {
+    "id": "lg_c_00213",
+    "ts": "2026-11-27T14:17:22.676349+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 2)",
+    "correlation_id": "req-c207",
+    "trace_id": "tr-c207",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 1,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00214",
+    "ts": "2026-11-27T14:17:22.776349+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 3)",
+    "correlation_id": "req-c207",
+    "trace_id": "tr-c207",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 2,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00215",
+    "ts": "2026-11-27T14:17:22.876349+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 4)",
+    "correlation_id": "req-c207",
+    "trace_id": "tr-c207",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 3,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00216",
+    "ts": "2026-11-27T14:17:22.976349+00:00",
+    "service": "checkout-api",
+    "level": "ERROR",
+    "event": "http.503",
+    "message": "Reservation failed after retries; returning 503",
+    "correlation_id": "req-c207",
+    "trace_id": "tr-c207",
+    "attributes": {
+      "status": 503
+    }
+  },
+  {
+    "id": "lg_c_00217",
+    "ts": "2026-11-27T14:17:29.232595+00:00",
+    "service": "inventory-service",
+    "level": "ERROR",
+    "event": "db.lock_timeout",
+    "message": "lock_timeout (5000 ms) updating inventory_items for SKU-HOT-42",
+    "correlation_id": "req-c208",
+    "trace_id": "tr-c208",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "error_type": "lock_timeout"
+    }
+  },
+  {
+    "id": "lg_c_00218",
+    "ts": "2026-11-27T14:17:29.332595+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 2)",
+    "correlation_id": "req-c208",
+    "trace_id": "tr-c208",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 1,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00219",
+    "ts": "2026-11-27T14:17:29.432595+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 3)",
+    "correlation_id": "req-c208",
+    "trace_id": "tr-c208",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 2,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00220",
+    "ts": "2026-11-27T14:17:29.532595+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 4)",
+    "correlation_id": "req-c208",
+    "trace_id": "tr-c208",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 3,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00221",
+    "ts": "2026-11-27T14:17:29.632595+00:00",
+    "service": "checkout-api",
+    "level": "ERROR",
+    "event": "http.503",
+    "message": "Reservation failed after retries; returning 503",
+    "correlation_id": "req-c208",
+    "trace_id": "tr-c208",
+    "attributes": {
+      "status": 503
+    }
+  },
+  {
+    "id": "lg_c_00222",
+    "ts": "2026-11-27T14:18:01.103530+00:00",
+    "service": "inventory-service",
+    "level": "ERROR",
+    "event": "db.lock_timeout",
+    "message": "lock_timeout (5000 ms) updating inventory_items for SKU-HOT-42",
+    "correlation_id": "req-c214",
+    "trace_id": "tr-c214",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "error_type": "lock_timeout"
+    }
+  },
+  {
+    "id": "lg_c_00223",
+    "ts": "2026-11-27T14:18:01.203530+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 2)",
+    "correlation_id": "req-c214",
+    "trace_id": "tr-c214",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 1,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00224",
+    "ts": "2026-11-27T14:18:01.303530+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 3)",
+    "correlation_id": "req-c214",
+    "trace_id": "tr-c214",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 2,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00225",
+    "ts": "2026-11-27T14:18:01.403530+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 4)",
+    "correlation_id": "req-c214",
+    "trace_id": "tr-c214",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 3,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00226",
+    "ts": "2026-11-27T14:18:01.503530+00:00",
+    "service": "checkout-api",
+    "level": "ERROR",
+    "event": "http.503",
+    "message": "Reservation failed after retries; returning 503",
+    "correlation_id": "req-c214",
+    "trace_id": "tr-c214",
+    "attributes": {
+      "status": 503
+    }
+  },
+  {
+    "id": "lg_c_00227",
+    "ts": "2026-11-27T14:18:14.282769+00:00",
+    "service": "inventory-service",
+    "level": "ERROR",
+    "event": "db.lock_timeout",
+    "message": "lock_timeout (5000 ms) updating inventory_items for SKU-HOT-42",
+    "correlation_id": "req-c217",
+    "trace_id": "tr-c217",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "error_type": "lock_timeout"
+    }
+  },
+  {
+    "id": "lg_c_00228",
+    "ts": "2026-11-27T14:18:14.382769+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 2)",
+    "correlation_id": "req-c217",
+    "trace_id": "tr-c217",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 1,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00229",
+    "ts": "2026-11-27T14:18:14.482769+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 3)",
+    "correlation_id": "req-c217",
+    "trace_id": "tr-c217",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 2,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00230",
+    "ts": "2026-11-27T14:18:14.582769+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 4)",
+    "correlation_id": "req-c217",
+    "trace_id": "tr-c217",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 3,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00231",
+    "ts": "2026-11-27T14:18:14.682769+00:00",
+    "service": "checkout-api",
+    "level": "ERROR",
+    "event": "http.503",
+    "message": "Reservation failed after retries; returning 503",
+    "correlation_id": "req-c217",
+    "trace_id": "tr-c217",
+    "attributes": {
+      "status": 503
+    }
+  },
+  {
+    "id": "lg_c_00232",
+    "ts": "2026-11-27T14:18:18.636461+00:00",
+    "service": "inventory-service",
+    "level": "ERROR",
+    "event": "db.lock_timeout",
+    "message": "lock_timeout (5000 ms) updating inventory_items for SKU-HOT-42",
+    "correlation_id": "req-c218",
+    "trace_id": "tr-c218",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "error_type": "lock_timeout"
+    }
+  },
+  {
+    "id": "lg_c_00233",
+    "ts": "2026-11-27T14:18:18.736461+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 2)",
+    "correlation_id": "req-c218",
+    "trace_id": "tr-c218",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 1,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00234",
+    "ts": "2026-11-27T14:18:18.836461+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 3)",
+    "correlation_id": "req-c218",
+    "trace_id": "tr-c218",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 2,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00235",
+    "ts": "2026-11-27T14:18:18.936461+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 4)",
+    "correlation_id": "req-c218",
+    "trace_id": "tr-c218",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 3,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00236",
+    "ts": "2026-11-27T14:18:19.036461+00:00",
+    "service": "checkout-api",
+    "level": "ERROR",
+    "event": "http.503",
+    "message": "Reservation failed after retries; returning 503",
+    "correlation_id": "req-c218",
+    "trace_id": "tr-c218",
+    "attributes": {
+      "status": 503
+    }
+  },
+  {
+    "id": "lg_c_00237",
+    "ts": "2026-11-27T14:18:36.971006+00:00",
+    "service": "inventory-service",
+    "level": "ERROR",
+    "event": "db.lock_timeout",
+    "message": "lock_timeout (5000 ms) updating inventory_items for SKU-HOT-42",
+    "correlation_id": "req-c222",
+    "trace_id": "tr-c222",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "error_type": "lock_timeout"
+    }
+  },
+  {
+    "id": "lg_c_00238",
+    "ts": "2026-11-27T14:18:37.071006+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 2)",
+    "correlation_id": "req-c222",
+    "trace_id": "tr-c222",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 1,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00239",
+    "ts": "2026-11-27T14:18:37.171006+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 3)",
+    "correlation_id": "req-c222",
+    "trace_id": "tr-c222",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 2,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00240",
+    "ts": "2026-11-27T14:18:37.271006+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 4)",
+    "correlation_id": "req-c222",
+    "trace_id": "tr-c222",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 3,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00241",
+    "ts": "2026-11-27T14:18:37.371006+00:00",
+    "service": "checkout-api",
+    "level": "ERROR",
+    "event": "http.503",
+    "message": "Reservation failed after retries; returning 503",
+    "correlation_id": "req-c222",
+    "trace_id": "tr-c222",
+    "attributes": {
+      "status": 503
+    }
+  },
+  {
+    "id": "lg_c_00242",
+    "ts": "2026-11-27T14:19:02.361001+00:00",
+    "service": "inventory-service",
+    "level": "ERROR",
+    "event": "db.lock_timeout",
+    "message": "lock_timeout (5000 ms) updating inventory_items for SKU-HOT-42",
+    "correlation_id": "req-c227",
+    "trace_id": "tr-c227",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "error_type": "lock_timeout"
+    }
+  },
+  {
+    "id": "lg_c_00243",
+    "ts": "2026-11-27T14:19:02.461001+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 2)",
+    "correlation_id": "req-c227",
+    "trace_id": "tr-c227",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 1,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00244",
+    "ts": "2026-11-27T14:19:02.561001+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 3)",
+    "correlation_id": "req-c227",
+    "trace_id": "tr-c227",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 2,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00245",
+    "ts": "2026-11-27T14:19:02.661001+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 4)",
+    "correlation_id": "req-c227",
+    "trace_id": "tr-c227",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 3,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00246",
+    "ts": "2026-11-27T14:19:02.761001+00:00",
+    "service": "checkout-api",
+    "level": "ERROR",
+    "event": "http.503",
+    "message": "Reservation failed after retries; returning 503",
+    "correlation_id": "req-c227",
+    "trace_id": "tr-c227",
+    "attributes": {
+      "status": 503
+    }
+  },
+  {
+    "id": "lg_c_00247",
+    "ts": "2026-11-27T14:19:31.970358+00:00",
+    "service": "inventory-service",
+    "level": "ERROR",
+    "event": "db.lock_timeout",
+    "message": "lock_timeout (5000 ms) updating inventory_items for SKU-HOT-42",
+    "correlation_id": "req-c233",
+    "trace_id": "tr-c233",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "error_type": "lock_timeout"
+    }
+  },
+  {
+    "id": "lg_c_00248",
+    "ts": "2026-11-27T14:19:32.070358+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 2)",
+    "correlation_id": "req-c233",
+    "trace_id": "tr-c233",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 1,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00249",
+    "ts": "2026-11-27T14:19:32.170358+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 3)",
+    "correlation_id": "req-c233",
+    "trace_id": "tr-c233",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 2,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00250",
+    "ts": "2026-11-27T14:19:32.270358+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 4)",
+    "correlation_id": "req-c233",
+    "trace_id": "tr-c233",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 3,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00251",
+    "ts": "2026-11-27T14:19:32.370358+00:00",
+    "service": "checkout-api",
+    "level": "ERROR",
+    "event": "http.503",
+    "message": "Reservation failed after retries; returning 503",
+    "correlation_id": "req-c233",
+    "trace_id": "tr-c233",
+    "attributes": {
+      "status": 503
+    }
+  },
+  {
+    "id": "lg_c_00252",
+    "ts": "2026-11-27T14:19:46.869268+00:00",
+    "service": "inventory-service",
+    "level": "ERROR",
+    "event": "db.lock_timeout",
+    "message": "lock_timeout (5000 ms) updating inventory_items for SKU-HOT-42",
+    "correlation_id": "req-c235",
+    "trace_id": "tr-c235",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "error_type": "lock_timeout"
+    }
+  },
+  {
+    "id": "lg_c_00253",
+    "ts": "2026-11-27T14:19:46.969268+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 2)",
+    "correlation_id": "req-c235",
+    "trace_id": "tr-c235",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 1,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00254",
+    "ts": "2026-11-27T14:19:47.069268+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 3)",
+    "correlation_id": "req-c235",
+    "trace_id": "tr-c235",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 2,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00255",
+    "ts": "2026-11-27T14:19:47.169268+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 4)",
+    "correlation_id": "req-c235",
+    "trace_id": "tr-c235",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 3,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00256",
+    "ts": "2026-11-27T14:19:47.269268+00:00",
+    "service": "checkout-api",
+    "level": "ERROR",
+    "event": "http.503",
+    "message": "Reservation failed after retries; returning 503",
+    "correlation_id": "req-c235",
+    "trace_id": "tr-c235",
+    "attributes": {
+      "status": 503
+    }
+  },
+  {
+    "id": "lg_c_00257",
+    "ts": "2026-11-27T14:20:12.941453+00:00",
+    "service": "inventory-service",
+    "level": "ERROR",
+    "event": "db.lock_timeout",
+    "message": "lock_timeout (5000 ms) updating inventory_items for SKU-HOT-42",
+    "correlation_id": "req-c240",
+    "trace_id": "tr-c240",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "error_type": "lock_timeout"
+    }
+  },
+  {
+    "id": "lg_c_00258",
+    "ts": "2026-11-27T14:20:13.041453+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 2)",
+    "correlation_id": "req-c240",
+    "trace_id": "tr-c240",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 1,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00259",
+    "ts": "2026-11-27T14:20:13.141453+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 3)",
+    "correlation_id": "req-c240",
+    "trace_id": "tr-c240",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 2,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00260",
+    "ts": "2026-11-27T14:20:13.241453+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 4)",
+    "correlation_id": "req-c240",
+    "trace_id": "tr-c240",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 3,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00261",
+    "ts": "2026-11-27T14:20:13.341453+00:00",
+    "service": "checkout-api",
+    "level": "ERROR",
+    "event": "http.503",
+    "message": "Reservation failed after retries; returning 503",
+    "correlation_id": "req-c240",
+    "trace_id": "tr-c240",
+    "attributes": {
+      "status": 503
+    }
+  },
+  {
+    "id": "lg_c_00262",
+    "ts": "2026-11-27T14:20:13.975837+00:00",
+    "service": "inventory-service",
+    "level": "ERROR",
+    "event": "db.lock_timeout",
+    "message": "lock_timeout (5000 ms) updating inventory_items for SKU-HOT-42",
+    "correlation_id": "req-c241",
+    "trace_id": "tr-c241",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "error_type": "lock_timeout"
+    }
+  },
+  {
+    "id": "lg_c_00263",
+    "ts": "2026-11-27T14:20:14.075837+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 2)",
+    "correlation_id": "req-c241",
+    "trace_id": "tr-c241",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 1,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00264",
+    "ts": "2026-11-27T14:20:14.175837+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 3)",
+    "correlation_id": "req-c241",
+    "trace_id": "tr-c241",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 2,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00265",
+    "ts": "2026-11-27T14:20:14.275837+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 4)",
+    "correlation_id": "req-c241",
+    "trace_id": "tr-c241",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 3,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00266",
+    "ts": "2026-11-27T14:20:14.375837+00:00",
+    "service": "checkout-api",
+    "level": "ERROR",
+    "event": "http.503",
+    "message": "Reservation failed after retries; returning 503",
+    "correlation_id": "req-c241",
+    "trace_id": "tr-c241",
+    "attributes": {
+      "status": 503
+    }
+  },
+  {
+    "id": "lg_c_00267",
+    "ts": "2026-11-27T14:20:18.458870+00:00",
+    "service": "inventory-service",
+    "level": "ERROR",
+    "event": "db.lock_timeout",
+    "message": "lock_timeout (5000 ms) updating inventory_items for SKU-HOT-42",
+    "correlation_id": "req-c242",
+    "trace_id": "tr-c242",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "error_type": "lock_timeout"
+    }
+  },
+  {
+    "id": "lg_c_00268",
+    "ts": "2026-11-27T14:20:18.558870+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 2)",
+    "correlation_id": "req-c242",
+    "trace_id": "tr-c242",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 1,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00269",
+    "ts": "2026-11-27T14:20:18.658870+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 3)",
+    "correlation_id": "req-c242",
+    "trace_id": "tr-c242",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 2,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00270",
+    "ts": "2026-11-27T14:20:18.758870+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 4)",
+    "correlation_id": "req-c242",
+    "trace_id": "tr-c242",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 3,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00271",
+    "ts": "2026-11-27T14:20:18.858870+00:00",
+    "service": "checkout-api",
+    "level": "ERROR",
+    "event": "http.503",
+    "message": "Reservation failed after retries; returning 503",
+    "correlation_id": "req-c242",
+    "trace_id": "tr-c242",
+    "attributes": {
+      "status": 503
+    }
+  },
+  {
+    "id": "lg_c_00272",
+    "ts": "2026-11-27T14:20:33.779684+00:00",
+    "service": "inventory-service",
+    "level": "ERROR",
+    "event": "db.lock_timeout",
+    "message": "lock_timeout (5000 ms) updating inventory_items for SKU-HOT-42",
+    "correlation_id": "req-c245",
+    "trace_id": "tr-c245",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "error_type": "lock_timeout"
+    }
+  },
+  {
+    "id": "lg_c_00273",
+    "ts": "2026-11-27T14:20:33.879684+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 2)",
+    "correlation_id": "req-c245",
+    "trace_id": "tr-c245",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 1,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00274",
+    "ts": "2026-11-27T14:20:33.979684+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 3)",
+    "correlation_id": "req-c245",
+    "trace_id": "tr-c245",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 2,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00275",
+    "ts": "2026-11-27T14:20:34.079684+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 4)",
+    "correlation_id": "req-c245",
+    "trace_id": "tr-c245",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 3,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00276",
+    "ts": "2026-11-27T14:20:34.179684+00:00",
+    "service": "checkout-api",
+    "level": "ERROR",
+    "event": "http.503",
+    "message": "Reservation failed after retries; returning 503",
+    "correlation_id": "req-c245",
+    "trace_id": "tr-c245",
+    "attributes": {
+      "status": 503
+    }
+  },
+  {
+    "id": "lg_c_00277",
+    "ts": "2026-11-27T14:21:01.654137+00:00",
+    "service": "inventory-service",
+    "level": "ERROR",
+    "event": "db.lock_timeout",
+    "message": "lock_timeout (5000 ms) updating inventory_items for SKU-HOT-42",
+    "correlation_id": "req-c250",
+    "trace_id": "tr-c250",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "error_type": "lock_timeout"
+    }
+  },
+  {
+    "id": "lg_c_00278",
+    "ts": "2026-11-27T14:21:01.754137+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 2)",
+    "correlation_id": "req-c250",
+    "trace_id": "tr-c250",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 1,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00279",
+    "ts": "2026-11-27T14:21:01.854137+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 3)",
+    "correlation_id": "req-c250",
+    "trace_id": "tr-c250",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 2,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00280",
+    "ts": "2026-11-27T14:21:01.954137+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 4)",
+    "correlation_id": "req-c250",
+    "trace_id": "tr-c250",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 3,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00281",
+    "ts": "2026-11-27T14:21:02.054137+00:00",
+    "service": "checkout-api",
+    "level": "ERROR",
+    "event": "http.503",
+    "message": "Reservation failed after retries; returning 503",
+    "correlation_id": "req-c250",
+    "trace_id": "tr-c250",
+    "attributes": {
+      "status": 503
+    }
+  },
+  {
+    "id": "lg_c_00282",
+    "ts": "2026-11-27T14:21:09.193715+00:00",
+    "service": "inventory-service",
+    "level": "ERROR",
+    "event": "db.lock_timeout",
+    "message": "lock_timeout (5000 ms) updating inventory_items for SKU-HOT-42",
+    "correlation_id": "req-c252",
+    "trace_id": "tr-c252",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "error_type": "lock_timeout"
+    }
+  },
+  {
+    "id": "lg_c_00283",
+    "ts": "2026-11-27T14:21:09.293715+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 2)",
+    "correlation_id": "req-c252",
+    "trace_id": "tr-c252",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 1,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00284",
+    "ts": "2026-11-27T14:21:09.393715+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 3)",
+    "correlation_id": "req-c252",
+    "trace_id": "tr-c252",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 2,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00285",
+    "ts": "2026-11-27T14:21:09.493715+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 4)",
+    "correlation_id": "req-c252",
+    "trace_id": "tr-c252",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 3,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00286",
+    "ts": "2026-11-27T14:21:09.593715+00:00",
+    "service": "checkout-api",
+    "level": "ERROR",
+    "event": "http.503",
+    "message": "Reservation failed after retries; returning 503",
+    "correlation_id": "req-c252",
+    "trace_id": "tr-c252",
+    "attributes": {
+      "status": 503
+    }
+  },
+  {
+    "id": "lg_c_00287",
+    "ts": "2026-11-27T14:21:17.631885+00:00",
+    "service": "inventory-service",
+    "level": "ERROR",
+    "event": "db.lock_timeout",
+    "message": "lock_timeout (5000 ms) updating inventory_items for SKU-HOT-42",
+    "correlation_id": "req-c254",
+    "trace_id": "tr-c254",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "error_type": "lock_timeout"
+    }
+  },
+  {
+    "id": "lg_c_00288",
+    "ts": "2026-11-27T14:21:17.731885+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 2)",
+    "correlation_id": "req-c254",
+    "trace_id": "tr-c254",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 1,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00289",
+    "ts": "2026-11-27T14:21:17.831885+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 3)",
+    "correlation_id": "req-c254",
+    "trace_id": "tr-c254",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 2,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00290",
+    "ts": "2026-11-27T14:21:17.931885+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 4)",
+    "correlation_id": "req-c254",
+    "trace_id": "tr-c254",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 3,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00291",
+    "ts": "2026-11-27T14:21:18.031885+00:00",
+    "service": "checkout-api",
+    "level": "ERROR",
+    "event": "http.503",
+    "message": "Reservation failed after retries; returning 503",
+    "correlation_id": "req-c254",
+    "trace_id": "tr-c254",
+    "attributes": {
+      "status": 503
+    }
+  },
+  {
+    "id": "lg_c_00292",
+    "ts": "2026-11-27T14:21:21.134977+00:00",
+    "service": "inventory-service",
+    "level": "ERROR",
+    "event": "db.lock_timeout",
+    "message": "lock_timeout (5000 ms) updating inventory_items for SKU-HOT-42",
+    "correlation_id": "req-c255",
+    "trace_id": "tr-c255",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "error_type": "lock_timeout"
+    }
+  },
+  {
+    "id": "lg_c_00293",
+    "ts": "2026-11-27T14:21:21.234977+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 2)",
+    "correlation_id": "req-c255",
+    "trace_id": "tr-c255",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 1,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00294",
+    "ts": "2026-11-27T14:21:21.334977+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 3)",
+    "correlation_id": "req-c255",
+    "trace_id": "tr-c255",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 2,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00295",
+    "ts": "2026-11-27T14:21:21.434977+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 4)",
+    "correlation_id": "req-c255",
+    "trace_id": "tr-c255",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 3,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00296",
+    "ts": "2026-11-27T14:21:21.534977+00:00",
+    "service": "checkout-api",
+    "level": "ERROR",
+    "event": "http.503",
+    "message": "Reservation failed after retries; returning 503",
+    "correlation_id": "req-c255",
+    "trace_id": "tr-c255",
+    "attributes": {
+      "status": 503
+    }
+  },
+  {
+    "id": "lg_c_00297",
+    "ts": "2026-11-27T14:21:38.062014+00:00",
+    "service": "inventory-service",
+    "level": "ERROR",
+    "event": "db.lock_timeout",
+    "message": "lock_timeout (5000 ms) updating inventory_items for SKU-HOT-42",
+    "correlation_id": "req-c257",
+    "trace_id": "tr-c257",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "error_type": "lock_timeout"
+    }
+  },
+  {
+    "id": "lg_c_00298",
+    "ts": "2026-11-27T14:21:38.162014+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 2)",
+    "correlation_id": "req-c257",
+    "trace_id": "tr-c257",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 1,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00299",
+    "ts": "2026-11-27T14:21:38.262014+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 3)",
+    "correlation_id": "req-c257",
+    "trace_id": "tr-c257",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 2,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00300",
+    "ts": "2026-11-27T14:21:38.362014+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 4)",
+    "correlation_id": "req-c257",
+    "trace_id": "tr-c257",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 3,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00301",
+    "ts": "2026-11-27T14:21:38.462014+00:00",
+    "service": "checkout-api",
+    "level": "ERROR",
+    "event": "http.503",
+    "message": "Reservation failed after retries; returning 503",
+    "correlation_id": "req-c257",
+    "trace_id": "tr-c257",
+    "attributes": {
+      "status": 503
+    }
+  },
+  {
+    "id": "lg_c_00302",
+    "ts": "2026-11-27T14:21:39.832611+00:00",
+    "service": "inventory-service",
+    "level": "ERROR",
+    "event": "db.lock_timeout",
+    "message": "lock_timeout (5000 ms) updating inventory_items for SKU-HOT-42",
+    "correlation_id": "req-c258",
+    "trace_id": "tr-c258",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "error_type": "lock_timeout"
+    }
+  },
+  {
+    "id": "lg_c_00303",
+    "ts": "2026-11-27T14:21:39.932611+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 2)",
+    "correlation_id": "req-c258",
+    "trace_id": "tr-c258",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 1,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00304",
+    "ts": "2026-11-27T14:21:40.032611+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 3)",
+    "correlation_id": "req-c258",
+    "trace_id": "tr-c258",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 2,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00305",
+    "ts": "2026-11-27T14:21:40.132611+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 4)",
+    "correlation_id": "req-c258",
+    "trace_id": "tr-c258",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 3,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00306",
+    "ts": "2026-11-27T14:21:40.232611+00:00",
+    "service": "checkout-api",
+    "level": "ERROR",
+    "event": "http.503",
+    "message": "Reservation failed after retries; returning 503",
+    "correlation_id": "req-c258",
+    "trace_id": "tr-c258",
+    "attributes": {
+      "status": 503
+    }
+  },
+  {
+    "id": "lg_c_00307",
+    "ts": "2026-11-27T14:21:51.946024+00:00",
+    "service": "inventory-service",
+    "level": "ERROR",
+    "event": "db.lock_timeout",
+    "message": "lock_timeout (5000 ms) updating inventory_items for SKU-HOT-42",
+    "correlation_id": "req-c261",
+    "trace_id": "tr-c261",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "error_type": "lock_timeout"
+    }
+  },
+  {
+    "id": "lg_c_00308",
+    "ts": "2026-11-27T14:21:52.046024+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 2)",
+    "correlation_id": "req-c261",
+    "trace_id": "tr-c261",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 1,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00309",
+    "ts": "2026-11-27T14:21:52.146024+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 3)",
+    "correlation_id": "req-c261",
+    "trace_id": "tr-c261",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 2,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00310",
+    "ts": "2026-11-27T14:21:52.246024+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 4)",
+    "correlation_id": "req-c261",
+    "trace_id": "tr-c261",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 3,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00311",
+    "ts": "2026-11-27T14:21:52.346024+00:00",
+    "service": "checkout-api",
+    "level": "ERROR",
+    "event": "http.503",
+    "message": "Reservation failed after retries; returning 503",
+    "correlation_id": "req-c261",
+    "trace_id": "tr-c261",
+    "attributes": {
+      "status": 503
+    }
+  },
+  {
+    "id": "lg_c_00312",
+    "ts": "2026-11-27T14:22:15.161813+00:00",
+    "service": "inventory-service",
+    "level": "ERROR",
+    "event": "db.lock_timeout",
+    "message": "lock_timeout (5000 ms) updating inventory_items for SKU-HOT-42",
+    "correlation_id": "req-c265",
+    "trace_id": "tr-c265",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "error_type": "lock_timeout"
+    }
+  },
+  {
+    "id": "lg_c_00313",
+    "ts": "2026-11-27T14:22:15.261813+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 2)",
+    "correlation_id": "req-c265",
+    "trace_id": "tr-c265",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 1,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00314",
+    "ts": "2026-11-27T14:22:15.361813+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 3)",
+    "correlation_id": "req-c265",
+    "trace_id": "tr-c265",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 2,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00315",
+    "ts": "2026-11-27T14:22:15.461813+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 4)",
+    "correlation_id": "req-c265",
+    "trace_id": "tr-c265",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 3,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00316",
+    "ts": "2026-11-27T14:22:15.561813+00:00",
+    "service": "checkout-api",
+    "level": "ERROR",
+    "event": "http.503",
+    "message": "Reservation failed after retries; returning 503",
+    "correlation_id": "req-c265",
+    "trace_id": "tr-c265",
+    "attributes": {
+      "status": 503
+    }
+  },
+  {
+    "id": "lg_c_00317",
+    "ts": "2026-11-27T14:22:36.958831+00:00",
+    "service": "inventory-service",
+    "level": "ERROR",
+    "event": "db.lock_timeout",
+    "message": "lock_timeout (5000 ms) updating inventory_items for SKU-HOT-42",
+    "correlation_id": "req-c269",
+    "trace_id": "tr-c269",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "error_type": "lock_timeout"
+    }
+  },
+  {
+    "id": "lg_c_00318",
+    "ts": "2026-11-27T14:22:37.058831+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 2)",
+    "correlation_id": "req-c269",
+    "trace_id": "tr-c269",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 1,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00319",
+    "ts": "2026-11-27T14:22:37.158831+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 3)",
+    "correlation_id": "req-c269",
+    "trace_id": "tr-c269",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 2,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00320",
+    "ts": "2026-11-27T14:22:37.258831+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 4)",
+    "correlation_id": "req-c269",
+    "trace_id": "tr-c269",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 3,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00321",
+    "ts": "2026-11-27T14:22:37.358831+00:00",
+    "service": "checkout-api",
+    "level": "ERROR",
+    "event": "http.503",
+    "message": "Reservation failed after retries; returning 503",
+    "correlation_id": "req-c269",
+    "trace_id": "tr-c269",
+    "attributes": {
+      "status": 503
+    }
+  },
+  {
+    "id": "lg_c_00322",
+    "ts": "2026-11-27T14:22:59.663945+00:00",
+    "service": "inventory-service",
+    "level": "ERROR",
+    "event": "db.lock_timeout",
+    "message": "lock_timeout (5000 ms) updating inventory_items for SKU-HOT-42",
+    "correlation_id": "req-c274",
+    "trace_id": "tr-c274",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "error_type": "lock_timeout"
+    }
+  },
+  {
+    "id": "lg_c_00323",
+    "ts": "2026-11-27T14:22:59.763945+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 2)",
+    "correlation_id": "req-c274",
+    "trace_id": "tr-c274",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 1,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00324",
+    "ts": "2026-11-27T14:22:59.863945+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 3)",
+    "correlation_id": "req-c274",
+    "trace_id": "tr-c274",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 2,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00325",
+    "ts": "2026-11-27T14:22:59.963945+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 4)",
+    "correlation_id": "req-c274",
+    "trace_id": "tr-c274",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 3,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00326",
+    "ts": "2026-11-27T14:23:00.063945+00:00",
+    "service": "checkout-api",
+    "level": "ERROR",
+    "event": "http.503",
+    "message": "Reservation failed after retries; returning 503",
+    "correlation_id": "req-c274",
+    "trace_id": "tr-c274",
+    "attributes": {
+      "status": 503
+    }
+  },
+  {
+    "id": "lg_c_00327",
+    "ts": "2026-11-27T14:23:17.501146+00:00",
+    "service": "inventory-service",
+    "level": "ERROR",
+    "event": "db.lock_timeout",
+    "message": "lock_timeout (5000 ms) updating inventory_items for SKU-HOT-42",
+    "correlation_id": "req-c277",
+    "trace_id": "tr-c277",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "error_type": "lock_timeout"
+    }
+  },
+  {
+    "id": "lg_c_00328",
+    "ts": "2026-11-27T14:23:17.601146+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 2)",
+    "correlation_id": "req-c277",
+    "trace_id": "tr-c277",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 1,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00329",
+    "ts": "2026-11-27T14:23:17.701146+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 3)",
+    "correlation_id": "req-c277",
+    "trace_id": "tr-c277",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 2,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00330",
+    "ts": "2026-11-27T14:23:17.801146+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 4)",
+    "correlation_id": "req-c277",
+    "trace_id": "tr-c277",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 3,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00331",
+    "ts": "2026-11-27T14:23:17.901146+00:00",
+    "service": "checkout-api",
+    "level": "ERROR",
+    "event": "http.503",
+    "message": "Reservation failed after retries; returning 503",
+    "correlation_id": "req-c277",
+    "trace_id": "tr-c277",
+    "attributes": {
+      "status": 503
+    }
+  },
+  {
+    "id": "lg_c_00332",
+    "ts": "2026-11-27T14:23:21.895275+00:00",
+    "service": "inventory-service",
+    "level": "ERROR",
+    "event": "db.lock_timeout",
+    "message": "lock_timeout (5000 ms) updating inventory_items for SKU-HOT-42",
+    "correlation_id": "req-c278",
+    "trace_id": "tr-c278",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "error_type": "lock_timeout"
+    }
+  },
+  {
+    "id": "lg_c_00333",
+    "ts": "2026-11-27T14:23:21.995275+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 2)",
+    "correlation_id": "req-c278",
+    "trace_id": "tr-c278",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 1,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00334",
+    "ts": "2026-11-27T14:23:22.095275+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 3)",
+    "correlation_id": "req-c278",
+    "trace_id": "tr-c278",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 2,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00335",
+    "ts": "2026-11-27T14:23:22.195275+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 4)",
+    "correlation_id": "req-c278",
+    "trace_id": "tr-c278",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 3,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00336",
+    "ts": "2026-11-27T14:23:22.295275+00:00",
+    "service": "checkout-api",
+    "level": "ERROR",
+    "event": "http.503",
+    "message": "Reservation failed after retries; returning 503",
+    "correlation_id": "req-c278",
+    "trace_id": "tr-c278",
+    "attributes": {
+      "status": 503
+    }
+  },
+  {
+    "id": "lg_c_00337",
+    "ts": "2026-11-27T14:23:33.180023+00:00",
+    "service": "inventory-service",
+    "level": "ERROR",
+    "event": "db.lock_timeout",
+    "message": "lock_timeout (5000 ms) updating inventory_items for SKU-HOT-42",
+    "correlation_id": "req-c280",
+    "trace_id": "tr-c280",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "error_type": "lock_timeout"
+    }
+  },
+  {
+    "id": "lg_c_00338",
+    "ts": "2026-11-27T14:23:33.280023+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 2)",
+    "correlation_id": "req-c280",
+    "trace_id": "tr-c280",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 1,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00339",
+    "ts": "2026-11-27T14:23:33.380023+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 3)",
+    "correlation_id": "req-c280",
+    "trace_id": "tr-c280",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 2,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00340",
+    "ts": "2026-11-27T14:23:33.480023+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 4)",
+    "correlation_id": "req-c280",
+    "trace_id": "tr-c280",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 3,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00341",
+    "ts": "2026-11-27T14:23:33.580023+00:00",
+    "service": "checkout-api",
+    "level": "ERROR",
+    "event": "http.503",
+    "message": "Reservation failed after retries; returning 503",
+    "correlation_id": "req-c280",
+    "trace_id": "tr-c280",
+    "attributes": {
+      "status": 503
+    }
+  },
+  {
+    "id": "lg_c_00342",
+    "ts": "2026-11-27T14:23:31.835906+00:00",
+    "service": "inventory-service",
+    "level": "ERROR",
+    "event": "db.lock_timeout",
+    "message": "lock_timeout (5000 ms) updating inventory_items for SKU-HOT-42",
+    "correlation_id": "req-c281",
+    "trace_id": "tr-c281",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "error_type": "lock_timeout"
+    }
+  },
+  {
+    "id": "lg_c_00343",
+    "ts": "2026-11-27T14:23:31.935906+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 2)",
+    "correlation_id": "req-c281",
+    "trace_id": "tr-c281",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 1,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00344",
+    "ts": "2026-11-27T14:23:32.035906+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 3)",
+    "correlation_id": "req-c281",
+    "trace_id": "tr-c281",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 2,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00345",
+    "ts": "2026-11-27T14:23:32.135906+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 4)",
+    "correlation_id": "req-c281",
+    "trace_id": "tr-c281",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 3,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00346",
+    "ts": "2026-11-27T14:23:32.235906+00:00",
+    "service": "checkout-api",
+    "level": "ERROR",
+    "event": "http.503",
+    "message": "Reservation failed after retries; returning 503",
+    "correlation_id": "req-c281",
+    "trace_id": "tr-c281",
+    "attributes": {
+      "status": 503
+    }
+  },
+  {
+    "id": "lg_c_00347",
+    "ts": "2026-11-27T14:23:55.916026+00:00",
+    "service": "inventory-service",
+    "level": "ERROR",
+    "event": "db.lock_timeout",
+    "message": "lock_timeout (5000 ms) updating inventory_items for SKU-HOT-42",
+    "correlation_id": "req-c285",
+    "trace_id": "tr-c285",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "error_type": "lock_timeout"
+    }
+  },
+  {
+    "id": "lg_c_00348",
+    "ts": "2026-11-27T14:23:56.016026+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 2)",
+    "correlation_id": "req-c285",
+    "trace_id": "tr-c285",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 1,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00349",
+    "ts": "2026-11-27T14:23:56.116026+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 3)",
+    "correlation_id": "req-c285",
+    "trace_id": "tr-c285",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 2,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00350",
+    "ts": "2026-11-27T14:23:56.216026+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 4)",
+    "correlation_id": "req-c285",
+    "trace_id": "tr-c285",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 3,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00351",
+    "ts": "2026-11-27T14:23:56.316026+00:00",
+    "service": "checkout-api",
+    "level": "ERROR",
+    "event": "http.503",
+    "message": "Reservation failed after retries; returning 503",
+    "correlation_id": "req-c285",
+    "trace_id": "tr-c285",
+    "attributes": {
+      "status": 503
+    }
+  },
+  {
+    "id": "lg_c_00352",
+    "ts": "2026-11-27T14:24:00.718929+00:00",
+    "service": "inventory-service",
+    "level": "ERROR",
+    "event": "db.lock_timeout",
+    "message": "lock_timeout (5000 ms) updating inventory_items for SKU-HOT-42",
+    "correlation_id": "req-c286",
+    "trace_id": "tr-c286",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "error_type": "lock_timeout"
+    }
+  },
+  {
+    "id": "lg_c_00353",
+    "ts": "2026-11-27T14:24:00.818929+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 2)",
+    "correlation_id": "req-c286",
+    "trace_id": "tr-c286",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 1,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00354",
+    "ts": "2026-11-27T14:24:00.918929+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 3)",
+    "correlation_id": "req-c286",
+    "trace_id": "tr-c286",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 2,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00355",
+    "ts": "2026-11-27T14:24:01.018929+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 4)",
+    "correlation_id": "req-c286",
+    "trace_id": "tr-c286",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 3,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00356",
+    "ts": "2026-11-27T14:24:01.118929+00:00",
+    "service": "checkout-api",
+    "level": "ERROR",
+    "event": "http.503",
+    "message": "Reservation failed after retries; returning 503",
+    "correlation_id": "req-c286",
+    "trace_id": "tr-c286",
+    "attributes": {
+      "status": 503
+    }
+  },
+  {
+    "id": "lg_c_00357",
+    "ts": "2026-11-27T14:24:05.411753+00:00",
+    "service": "inventory-service",
+    "level": "ERROR",
+    "event": "db.lock_timeout",
+    "message": "lock_timeout (5000 ms) updating inventory_items for SKU-HOT-42",
+    "correlation_id": "req-c287",
+    "trace_id": "tr-c287",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "error_type": "lock_timeout"
+    }
+  },
+  {
+    "id": "lg_c_00358",
+    "ts": "2026-11-27T14:24:05.511753+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 2)",
+    "correlation_id": "req-c287",
+    "trace_id": "tr-c287",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 1,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00359",
+    "ts": "2026-11-27T14:24:05.611753+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 3)",
+    "correlation_id": "req-c287",
+    "trace_id": "tr-c287",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 2,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00360",
+    "ts": "2026-11-27T14:24:05.711753+00:00",
+    "service": "inventory-service",
+    "level": "WARN",
+    "event": "reservation.retry",
+    "message": "Retrying reservation for SKU-HOT-42 (attempt 4)",
+    "correlation_id": "req-c287",
+    "trace_id": "tr-c287",
+    "attributes": {
+      "sku": "SKU-HOT-42",
+      "retry_attempt": 3,
+      "backoff_ms": 0
+    }
+  },
+  {
+    "id": "lg_c_00361",
+    "ts": "2026-11-27T14:24:05.811753+00:00",
+    "service": "checkout-api",
+    "level": "ERROR",
+    "event": "http.503",
+    "message": "Reservation failed after retries; returning 503",
+    "correlation_id": "req-c287",
+    "trace_id": "tr-c287",
+    "attributes": {
+      "status": 503
+    }
+  }
+]

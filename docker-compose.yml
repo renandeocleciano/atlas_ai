@@ -1,0 +1,43 @@
+name: atlas-ai
+
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: atlas
+      POSTGRES_PASSWORD: atlas   # Local development only. Never reuse outside this compose file.
+      POSTGRES_DB: atlas
+    ports:
+      - "127.0.0.1:${ATLAS_DB_PORT:-5442}:5432"
+    volumes:
+      - atlas-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U atlas -d atlas"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  api:
+    build: .
+    command: ["uvicorn", "atlas_api.main:app", "--host", "0.0.0.0", "--port", "8080"]
+    env_file: [{path: .env, required: false}]
+    environment:
+      ATLAS_DATABASE_URL: postgresql+psycopg://atlas:atlas@db:5432/atlas
+    ports:
+      - "127.0.0.1:${ATLAS_API_PORT:-8080}:8080"
+    depends_on:
+      db: {condition: service_healthy}
+    profiles: ["app"]
+
+  worker:
+    build: .
+    command: ["python", "-m", "investigation_worker"]
+    env_file: [{path: .env, required: false}]
+    environment:
+      ATLAS_DATABASE_URL: postgresql+psycopg://atlas:atlas@db:5432/atlas
+    depends_on:
+      db: {condition: service_healthy}
+    profiles: ["app"]
+
+volumes:
+  atlas-db:

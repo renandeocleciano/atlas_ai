@@ -1,0 +1,95 @@
+{
+  "dataset_version": "incidents-v1",
+  "seed": 20261201,
+  "generator": "atlas.synthetic.incidents",
+  "scenarios": {
+    "duplicate-payment-after-timeout": {
+      "incident_id": "inc_a_duplicate_payment",
+      "counts": {
+        "logs.json": 79,
+        "spans.json": 69,
+        "payments.json": 37,
+        "ledger.json": 70,
+        "events.json": 77,
+        "metrics.json": 0,
+        "snapshots.json": 0
+      },
+      "sha256": {
+        "incident.json": "6b13e230f9b4436b170c1ac975960300b1c6d24a9c8cf8241b2e6671d8514813",
+        "logs.json": "0a5ca7f8bd9585411bb30cf54397afe1bd16fbf09f6979b69a611ee7e3767dec",
+        "spans.json": "c61a84cf5ca41fb88add6b4cd665f75142c28c3fa34e77cd940180617675a3a6",
+        "payments.json": "498c8f89833ba4aa4c2470cd2107ea181f586a88186d4b892743c97680d0a63f",
+        "ledger.json": "b48e822d5aa2b59cea7d9acbfe045654ac257cdba1757a88687dba04ec7a4f29",
+        "events.json": "b8dff077dc35931da897cbb12886422ef1f04b910ae5d43ade147cfca709af91",
+        "metrics.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+        "snapshots.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      }
+    },
+    "subscription-cancellation-out-of-order": {
+      "incident_id": "inc_b_out_of_order",
+      "counts": {
+        "logs.json": 20,
+        "spans.json": 0,
+        "payments.json": 0,
+        "ledger.json": 0,
+        "events.json": 30,
+        "metrics.json": 0,
+        "snapshots.json": 14
+      },
+      "sha256": {
+        "incident.json": "3b3797741243ba18b9316142c1e08d95ef76ecf184722ff11caaa1134975fa59",
+        "logs.json": "ef4f24eb4a268dfab07d2e94857a47c84dff7c320c1c47e7af53016b0e0c5439",
+        "spans.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+        "payments.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+        "ledger.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+        "events.json": "b844c096ca7c84f063ff32bc2631f2ae614503c1d8bbda9e9712b6ee807ba8cc",
+        "metrics.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+        "snapshots.json": "413b1b0be8d7defb6b203b6f04b18982c5ba234eb10b0b350662464d6de8d3ec"
+      }
+    },
+    "checkout-db-lock-contention": {
+      "incident_id": "inc_c_db_contention",
+      "counts": {
+        "logs.json": 361,
+        "spans.json": 960,
+        "payments.json": 0,
+        "ledger.json": 0,
+        "events.json": 0,
+        "metrics.json": 640,
+        "snapshots.json": 0
+      },
+      "sha256": {
+        "incident.json": "d7c678da586ed6c2797a57901f831369f2e1a6eaa17eafb7c53cef87c279b48c",
+        "logs.json": "1de139e91255861315b99a99a11289a837cc163cfcf95dedf485c436c3f21a11",
+        "spans.json": "5c5ad1db71155075a57b284e50c92c41986a1c6b3898c84432d1ec3cb4488a87",
+        "payments.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+        "ledger.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+        "events.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+        "metrics.json": "e326a524324bbe5f8609d7dd4eced2a9c9a590a9edbea949113c8118330d62fc",
+        "snapshots.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      }
+    },
+    "provider-latency-no-duplicate": {
+      "incident_id": "inc_d_provider_latency",
+      "counts": {
+        "logs.json": 68,
+        "spans.json": 64,
+        "payments.json": 34,
+        "ledger.json": 60,
+        "events.json": 64,
+        "metrics.json": 12,
+        "snapshots.json": 0
+      },
+      "sha256": {
+        "incident.json": "444bb69baa3dcb143544bf83b8218d0d28fdfd4e2f958787e2c627b6e5150628",
+        "logs.json": "4a3bd996d4cfbb354f23ce117237a353817226f1e64e594e99734097e9272188",
+        "spans.json": "3f210e621a28170045111988fb4cd00387c5519f9e1cced90ab85183eaedfe6a",
+        "payments.json": "2bc91cdf7e71ac674ba8c2a947e3c0ffc036f593a8e2f53c6f1dab4aeac410fd",
+        "ledger.json": "f9e1dee0aac13aea6127907510cec8065f1d4fb4ea0c28ca2fd232fbc40356f5",
+        "events.json": "a2753d983711c7388e3a7d1aa8b25077a07b68d4f17f93391e9237763b76ebbf",
+        "metrics.json": "554741dd51dcb9db885852fce19f2df6872d347e232c8e33a0c1216c3b43e92b",
+        "snapshots.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      }
+    }
+  }
+}

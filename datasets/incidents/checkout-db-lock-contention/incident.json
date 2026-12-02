@@ -1,0 +1,13 @@
+{
+  "id": "inc_c_db_contention",
+  "slug": "checkout-db-lock-contention",
+  "title": "Checkout latency spike and 503s during flash sale",
+  "description": "During the 14:10 UTC flash sale, checkout requests slowed to 10+ seconds and a share returned HTTP 503. The orders database CPU was moderate. Inventory service pods were healthy and not restarting.",
+  "service": "inventory-service",
+  "reported_at": "2026-11-27T14:35:00+00:00",
+  "reported_severity": "SEV2",
+  "tags": [
+    "database",
+    "checkout"
+  ]
+}
